@@ -27,8 +27,8 @@ export const siteConfig = {
     sizeMb: 24,
     /** SHA-256 of the setup .exe and the .msi, published so a download from
      *  anywhere can be checked against this site. Update with every release. */
-    sha256Exe: '825986a9c2b8c942a877ffb0d2ab593598b5f4ff44a7bb16c8a135267b846af3',
-    sha256Msi: 'c0010cb43ac8c16f8853a9848c1140998bd48feda682e1892572829ad756cbbf',
+    sha256Exe: 'c005298025e394cb348cf25bf39f22b88564f5e2de8294a63215f31b296a61a7',
+    sha256Msi: '9cd1516b24bce3acfe27a31beea0bb377eaba08598a9a558742f4cbf2bcc55d3',
     msiUrl:
       'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.0/streamerOS_1.0.0_x64_en-US.msi',
   },
