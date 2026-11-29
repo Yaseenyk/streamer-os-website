@@ -46,9 +46,22 @@ export default function SupportChatWindow({ isOpen, onClose }: { isOpen: boolean
   // useChat (v3) no longer manages the input field, so we keep a local one.
   const [input, setInput] = useState('');
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, error, clearError } = useChat({
     transport: new DefaultChatTransport({ api: CHAT_API }),
   });
+
+  // The chat service refuses with JSON { error, message } (rate limit, daily
+  // cap, too long). Show its message; never show raw technical text.
+  const errorText = (() => {
+    if (!error) return '';
+    try {
+      const body = JSON.parse(error.message) as { message?: unknown };
+      if (typeof body.message === 'string') return body.message;
+    } catch {
+      /* not JSON — a network failure */
+    }
+    return 'The assistant could not be reached. Please try again in a moment.';
+  })();
 
   const isLoading = status === 'submitted' || status === 'streaming';
   const [stage, setStage] = useState(0);
@@ -82,6 +95,7 @@ export default function SupportChatWindow({ isOpen, onClose }: { isOpen: boolean
     e.preventDefault();
     const text = input.trim();
     if (!text || isLoading) return;
+    if (error) clearError();
     startedAt.current = Date.now();
     setStage(0);
     sendMessage({ text });
@@ -183,6 +197,12 @@ export default function SupportChatWindow({ isOpen, onClose }: { isOpen: boolean
             )}
           </div>
 
+          {errorText && (
+            <p role="alert" className="mx-3 mb-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs leading-relaxed text-amber-100">
+              {errorText}
+            </p>
+          )}
+
           {/* Input bar */}
           <form onSubmit={handleSubmit} className="border-t border-white/10 p-3">
             <div className="flex items-center gap-2">
@@ -191,6 +211,7 @@ export default function SupportChatWindow({ isOpen, onClose }: { isOpen: boolean
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about streamerOS setup, requirements..."
+                maxLength={800}
                 aria-label="Message"
                 className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-zinc-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400"
               />

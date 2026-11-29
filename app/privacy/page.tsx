@@ -231,7 +231,13 @@ export default function PrivacyPage() {
               questions you type into the chat widget are sent to our support
               service, which uses Google&apos;s AI to search our documentation and
               OpenAI to write the answer. Please don&apos;t type personal or
-              sensitive information into it.
+              sensitive information into it. To stop abuse, the chat service
+              limits how many questions each network can ask per minute and per
+              day. For that it keeps a one-way keyed hash of your IP address
+              (never the address itself), your country as reported by our
+              hosting provider, and a count of your questions; these are deleted
+              after two days, except a temporary block, which lasts 24 hours.
+              The text of your questions is not stored by the chat service.
             </li>
           </ul>
           <h3 className={H3}>Your choices</h3>

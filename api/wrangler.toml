@@ -2,3 +2,33 @@ name = "streameros-chatbot"
 main = "src/index.ts"
 compatibility_date = "2026-06-08"
 compatibility_flags = ["nodejs_compat"]
+
+# Plain settings (not secrets). Secrets — OPENAI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY,
+# UPSTASH_VECTOR_REST_URL/TOKEN, IP_HASH_SECRET, ADMIN_TOKEN — are set with
+# `npx wrangler secret put <NAME>`.
+[vars]
+ENVIRONMENT = "production"
+CHAT_ENABLED = "true"          # "false" = kill switch, bot answers with a contact message
+PER_IP_DAILY = "40"            # questions per IP per UTC day
+GLOBAL_DAILY_REQUESTS = "3000" # all visitors combined, per UTC day
+GLOBAL_DAILY_TOKENS = "1500000" # model tokens per UTC day — the spend ceiling
+MAX_OUTPUT_TOKENS = "600"      # longest single answer
+
+# Edge burst limit: 8 requests per 60 s per (hashed) IP, enforced at Cloudflare's
+# edge before any model call.
+[[ratelimits]]
+name = "BURST"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# Abuse + spend ledger (per-IP daily counts, strikes, bans, global token budget).
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "ChatGuard"
+
+[[migrations]]
+tag = "v1-chatguard"
+new_sqlite_classes = ["ChatGuard"]
+
+[observability]
+enabled = true
