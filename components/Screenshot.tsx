@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { versioned } from '@/lib/assetVersion';
 import path from 'node:path';
 import Image from 'next/image';
 
@@ -36,7 +37,7 @@ export function Screenshot({
     <figure className="mx-auto mt-12 w-full max-w-5xl px-6">
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] shadow-[0_0_60px_-15px_rgba(34,211,238,0.25)]">
         <Image
-          src={src}
+          src={versioned(src)}
           alt={alt}
           width={width}
           height={height}

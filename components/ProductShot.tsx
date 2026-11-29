@@ -1,3 +1,4 @@
+import { versioned } from '@/lib/assetVersion';
 export interface ShotSource {
   /** Path under /public, e.g. "/screenshots/dashboard.webp" */
   src: string;
@@ -58,9 +59,9 @@ export function ProductShot({
         className={`overflow-hidden border border-white/10 bg-white/[0.02] shadow-[0_0_70px_-25px_rgba(34,211,238,0.35)] [aspect-ratio:var(--shot-ar-m)] sm:[aspect-ratio:var(--shot-ar)] ${rounded}`}
       >
         <picture>
-          {m ? <source media="(max-width: 639px)" srcSet={m.src} width={m.width} height={m.height} /> : null}
+          {m ? <source media="(max-width: 639px)" srcSet={versioned(m.src)} width={m.width} height={m.height} /> : null}
           <img
-            src={shot.src}
+            src={versioned(shot.src)}
             alt={shot.alt}
             width={shot.width}
             height={shot.height}
