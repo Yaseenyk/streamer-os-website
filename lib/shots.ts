@@ -13,6 +13,8 @@ import type { Shot } from '@/components/ProductShot';
 // hand a ProductShot a shot whose PNG is already in public/screenshots/.
 export const SHOTS = {
   dashboard: {
+    name: 'Live Cockpit',
+    callouts: [{ x: 22, y: 46, label: 'Chat sorted: viewers, members, Super Chats', side: 'right' }, { x: 43, y: 18.5, label: 'Super Chats tallied live', side: 'right' }, { x: 72.5, y: 31, label: 'Chat mood, read on your PC', side: 'left' }, { x: 70, y: 90, label: 'One-click OBS scenes', side: 'left' }],
     src: '/screenshots/dashboard.webp',
     width: 1600,
     height: 1000,
@@ -20,6 +22,8 @@ export const SHOTS = {
     caption: 'The cockpit, mid-stream',
   },
   autoDirector: {
+    name: 'Auto-Hype Director',
+    callouts: [{ x: 65, y: 27, label: 'Trigger: chat speed above 5', side: 'right' }, { x: 60, y: 56, label: 'Logic: AND', side: 'right' }, { x: 65, y: 83, label: 'Action: cut to Hype Cam', side: 'right' }],
     src: '/screenshots/auto-director.webp',
     width: 1600,
     height: 1000,
@@ -27,6 +31,7 @@ export const SHOTS = {
     caption: 'Trigger, logic, action — no scripting',
   },
   viralMoments: {
+    name: 'Viral Moments',
     src: '/screenshots/viral-moments.webp',
     width: 1600,
     height: 685,
@@ -35,6 +40,8 @@ export const SHOTS = {
     mobile: { src: '/screenshots/viral-moments-m.webp', width: 880, height: 730 },
   },
   obsBridge: {
+    name: 'OBS Bridge',
+    callouts: [{ x: 63, y: 50, label: 'Live scene marked', side: 'right' }],
     src: '/screenshots/obs-bridge.webp',
     width: 1600,
     height: 413,
@@ -42,6 +49,8 @@ export const SHOTS = {
     caption: 'Connected over WebSocket v5',
   },
   clipLibrary: {
+    name: 'Clip Library',
+    callouts: [{ x: 10, y: 35, label: 'Ranked by hype score', side: 'right' }],
     src: '/screenshots/clip-library.webp',
     width: 1600,
     height: 467,
@@ -49,6 +58,8 @@ export const SHOTS = {
     caption: 'Ranked by what chat actually did',
   },
   sponsorCrm: {
+    name: 'Sponsor Connector',
+    callouts: [{ x: 22, y: 25, label: 'Deals by stage', side: 'right' }, { x: 86, y: 11.5, label: 'Open pipeline total', side: 'left' }],
     src: '/screenshots/sponsor-crm.webp',
     width: 1600,
     height: 1000,
@@ -56,6 +67,8 @@ export const SHOTS = {
     caption: 'Every deal, every stage',
   },
   chatArchive: {
+    name: 'Chat Archive',
+    callouts: [{ x: 22, y: 20, label: 'Every stream saved locally', side: 'right' }, { x: 91, y: 25, label: 'Search, filter, export', side: 'left' }],
     src: '/screenshots/chat-archive.webp',
     width: 1600,
     height: 1000,
@@ -63,6 +76,8 @@ export const SHOTS = {
     caption: 'Your chat history, on your disk',
   },
   aura: {
+    name: 'Aura Studio',
+    callouts: [{ x: 52, y: 44, label: 'Starting Soon screens', side: 'right' }, { x: 84, y: 31, label: 'Subscriber goal bar', side: 'left' }],
     src: '/screenshots/aura.webp',
     width: 1600,
     height: 1000,
@@ -72,6 +87,7 @@ export const SHOTS = {
 
   // Panel-level detail — the individual widgets, cropped out of the cockpit.
   chatTriage: {
+    name: 'Chat Triage',
     src: '/screenshots/panel-chat-triage.webp',
     width: 481,
     height: 831,
@@ -79,6 +95,7 @@ export const SHOTS = {
     caption: 'Chat, tagged as it lands',
   },
   sentiment: {
+    name: 'Sentiment Horizon',
     src: '/screenshots/panel-sentiment.webp',
     width: 481,
     height: 281,
@@ -86,6 +103,7 @@ export const SHOTS = {
     caption: 'The mood of the room, live',
   },
   revenue: {
+    name: 'Stream Revenue',
     src: '/screenshots/panel-revenue.webp',
     width: 481,
     height: 139,
@@ -93,6 +111,7 @@ export const SHOTS = {
     caption: 'Super Chats, tallied live',
   },
   topChatters: {
+    name: 'Top Chatters',
     src: '/screenshots/panel-top-chatters.webp',
     width: 481,
     height: 253,
@@ -100,6 +119,7 @@ export const SHOTS = {
     caption: 'Who is actually talking',
   },
   sceneSwitcher: {
+    name: 'OBS Scene Switcher',
     src: '/screenshots/panel-scene-switcher.webp',
     width: 481,
     height: 429,
@@ -107,6 +127,7 @@ export const SHOTS = {
     caption: 'Scenes, one click away',
   },
   obsConnection: {
+    name: 'OBS Connection',
     src: '/screenshots/panel-obs-connection.webp',
     width: 321,
     height: 152,
@@ -114,6 +135,7 @@ export const SHOTS = {
     caption: '1.8% CPU in the developer’s benchmark',
   },
   streamDeck: {
+    name: 'Stream Deck',
     src: '/screenshots/panel-stream-deck.webp',
     width: 1137,
     height: 320,
@@ -121,6 +143,7 @@ export const SHOTS = {
     caption: 'Your scenes as a deck',
   },
   velocityStats: {
+    name: 'Viral Moments',
     src: '/screenshots/panel-velocity-stats.webp',
     width: 1400,
     height: 478,

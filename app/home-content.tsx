@@ -16,6 +16,7 @@ import { siteConfig } from '@/config/site';
 import { ProductShot, type Shot } from '@/components/ProductShot';
 import Pricing from '@/components/Pricing';
 import FeatureFaq from '@/components/FeatureFaq';
+import HowItWorksFlow from '@/components/HowItWorksFlow';
 import { Reveal } from '@/components/Reveal';
 import { SHOTS } from '@/lib/shots';
 import { FEATURE_COUNT } from '@/lib/features';
@@ -146,6 +147,24 @@ function Problem() {
   );
 }
 
+function HowItWorks() {
+  return (
+    <section className="relative overflow-hidden border-t border-white/5">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[900px] max-w-[200vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(34,211,238,0.10),transparent_70%)]" />
+      <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">How it works</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Chat in. Decisions on your PC. OBS acts.</h2>
+          <p className="mt-3 text-zinc-400">No cloud in the middle — the whole loop runs on the machine you stream from.</p>
+        </Reveal>
+        <Reveal className="mt-12">
+          <HowItWorksFlow />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 interface Block {
   eyebrow: string;
   title: string;
@@ -218,7 +237,16 @@ function Features() {
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </Reveal>
-            <Reveal className={i % 2 === 1 ? 'lg:order-1' : ''}>
+            <Reveal className={`relative ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+              {/* Colour field behind each capture so it sits in light, not on flat black. */}
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] blur-3xl ${
+                  i % 2 === 0
+                    ? 'bg-[radial-gradient(ellipse_at_30%_30%,rgba(34,211,238,0.22),transparent_60%),radial-gradient(ellipse_at_80%_80%,rgba(168,85,247,0.18),transparent_60%)]'
+                    : 'bg-[radial-gradient(ellipse_at_70%_30%,rgba(168,85,247,0.22),transparent_60%),radial-gradient(ellipse_at_20%_80%,rgba(34,211,238,0.18),transparent_60%)]'
+                }`}
+              />
               <ProductShot shot={b.shot} sizes="(max-width: 1024px) 100vw, 560px" />
             </Reveal>
           </div>
@@ -444,6 +472,7 @@ export default async function HomeContent() {
     <main>
       <Hero />
       <Problem />
+      <HowItWorks />
       <Features />
       <Proof />
       <Compare />
