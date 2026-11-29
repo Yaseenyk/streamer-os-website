@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
         Privacy Policy
       </h1>
-      <p className="mt-3 text-sm text-zinc-500">Last updated: November 24, 2026</p>
+      <p className="mt-3 text-sm text-zinc-500">Last updated: November 29, 2026</p>
 
       <p className="mt-5 leading-relaxed text-zinc-300">
         Every claim on this page can be checked from outside the app — the{' '}
@@ -133,8 +133,8 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className={P}>
-            Licensing needs no connection at all. You buy in your browser, and the
-            key is verified offline against your PC&apos;s Installation ID — an
+            Licensing needs no connection at all. You order through the form on
+            this website or by email, and the key you receive is verified offline against your PC&apos;s Installation ID — an
             anonymous code derived on your machine that is safe to share. The
             hardware identifier it is derived from never leaves the computer.
           </p>
@@ -211,9 +211,9 @@ export default function PrivacyPage() {
               deleted automatically.
             </li>
             <li>
-              <strong className="text-zinc-200">Pre-registration and the contact
-              form</strong> — what you submit, such as your email address and
-              message, is saved in the site owner&apos;s own database (a Cloudflare
+              <strong className="text-zinc-200">The contact and order forms, and
+              pre-registrations made before launch</strong> — what you submit, such
+              as your email address, message and (for an order) your Installation ID, is saved in the site owner&apos;s own database (a Cloudflare
               Worker and D1 database he runs, pulse.yaseenyk.workers.dev), together
               with where your visit came from (the page you sent it from and the
               referring site or campaign the visit counter noted for that browser
@@ -223,8 +223,8 @@ export default function PrivacyPage() {
                 {siteConfig.contactEmail}
               </a>
               . A copy is also emailed to our inbox through EmailJS as a
-              notification. We use it only to reply and to tell you when streamerOS
-              launches.
+              notification. We use it only to reply, to fulfil your order and, if you
+              pre-registered, to send you streamerOS news such as new releases.
             </li>
             <li>
               <strong className="text-zinc-200">The support chat</strong> —
@@ -236,7 +236,7 @@ export default function PrivacyPage() {
           </ul>
           <h3 className={H3}>Your choices</h3>
           <p className={P}>
-            To remove your pre-registration or ask what we hold about you, write to
+            To remove your email from our list or ask what we hold about you, write to
             us through the{' '}
             <Link href="/contact" className="text-cyan-400 hover:underline">
               contact page
@@ -315,7 +315,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className={H2}>How long we keep things</h2>
           <p className={P}>
-            Pre-registration emails and contact messages are kept for up to 24
+            Pre-registration emails, orders and contact messages are kept for up to 24
             months (spam for 30 days), or until you ask for them to be deleted if
             that comes first. The visit counter deletes its rows after 90 days. Google
             Analytics and Microsoft Clarity keep data under their own retention

@@ -59,7 +59,7 @@ One more story, because it saved me time later. On 10 June I chased a reported b
 5. **Test the disabled-server case on purpose.** It is the one most people only meet at 8 p.m. on stream day.
 6. **Restart both ends** before a long debugging session.
 
-streamerOS uses this connection for [scene automation](/features/obs-bridge), locally and with no account. It launches in February 2027, and the box below is the pre-registration list.
+streamerOS uses this connection for [scene automation](/features/obs-bridge), locally and with no account. It is available now, and the box below links to the free trial.
 
 ## Frequently asked questions
 

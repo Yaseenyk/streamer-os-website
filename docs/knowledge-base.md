@@ -2,8 +2,9 @@
 
 > Authoritative support reference for streamerOS tier-1 customer support. The
 > website support chat answers only from this document, so every statement here
-> must be true of the launch build. Rewritten 2026-09-11 against the product
-> repository (API specification, feature code and licence gates).
+> must be true of the released build (v1.0.0, launched 2026-11-29). Rewritten
+> 2026-09-11 against the product repository (API specification, feature code and
+> licence gates); launch, pricing and buying facts updated 2026-11-29.
 >
 > After editing, re-ingest it into the support index (`api/scripts/ingest.ts`) —
 > the chat widget reads the index, not this file.
@@ -14,8 +15,9 @@
 
 ### What streamerOS Is and Who streamerOS Is For
 
-streamerOS is a desktop cockpit for live streamers on YouTube Live and Twitch.
-It runs natively on Windows 10 and 11 and sits alongside OBS Studio: it reads
+streamerOS is a desktop cockpit for live streamers on YouTube Live, Twitch and
+Kick. Version 1.0 was released on 29 November 2026 and can be downloaded at
+https://streamerosai.com/download. It runs natively on Windows 10 and 11 and sits alongside OBS Studio: it reads
 your chat, measures what your audience is doing, drives OBS for you, and helps
 with the work around the stream — clips, Shorts, upload titles, sponsors. It is
 built in Rust (on Tauri) so it can run next to a game and OBS on one machine.
@@ -72,21 +74,29 @@ Sentiment Horizon, Viral Engine) run on the GPU through Ollama.
 
 ### How the Trial and Licence Work
 
-- **Free trial:** 7 days with every feature and no credit card. People who
-  pre-register before the February 2027 launch get 3 months.
-- **Founding Streamers program:** working Windows streamers (Twitch or YouTube,
-  streaming at least weekly; small and mid-sized channels especially) can apply at
-  https://streamerosai.com/streamers to use the earliest beta builds on real
-  streams. Accepted streamers get a free licence including the next major
-  version and a direct line to the developer. Promotion is never required; the
-  affiliate programme opens at launch with terms published then.
-- **Founding members:** everyone who pre-registers before the February 2027
-  launch. They get the beta before the public launch, a 3-month trial, the next
-  major version included in their $29 licence, a 14-day no-questions refund, and
-  a short build-log email about once a month until launch.
-- **Licence:** $29, paid once. Not a subscription; it does not expire or renew.
-  It includes every feature, including Shorts Factory, Brand Guard and Creator
-  Memory.
+- **Free trial:** 7 days with every feature, no credit card and no account.
+  Download at https://streamerosai.com/download.
+- **Licence:** $29, paid once and kept forever. Not a subscription; it does not
+  expire or renew. It includes every feature, including Shorts Factory, Brand
+  Guard and Creator Memory, and covers the version you buy plus its bug-fix
+  updates.
+- **Care Plan (optional):** $100 a year. Covers new versions released during
+  your year, priority email support and prioritised feature requests. It does
+  not auto-renew, and the licence keeps working if you stop.
+- **How to buy:** there is no online checkout. Order through the form at
+  https://streamerosai.com/buy or email contact@streamerosai.com with your
+  Installation ID; you pay against the details sent back and receive the key by
+  email.
+- **Founding members:** everyone who pre-registered before the 29 November 2026
+  launch. They keep what they were promised: a 3-month trial code on request by
+  email, the next major version included in their $29 licence, and a 14-day
+  no-questions refund.
+- **Founding Streamers program:** working Windows streamers (YouTube, Twitch or
+  Kick, streaming at least weekly; small and mid-sized channels especially) can
+  apply at https://streamerosai.com/streamers to use streamerOS on real streams
+  and give honest feedback. Accepted streamers get a free licence including the
+  next major version and a direct line to the developer. Promotion is never
+  required. There is no affiliate programme.
 
 ### What Happens When the Trial Ends
 
@@ -108,10 +118,11 @@ needs the internet to stay licensed.
 
 Each key is made for one computer:
 
-1. Open streamerOS and go to the activation screen. It shows this PC's
-   **Installation ID** (for example `A1B2-C3D4-E5F6-7890`). The ID is an
+1. Open streamerOS and click **Enter key** on the trial banner. The activation
+   screen shows this PC's **Installation ID** (for example `A1B2-C3D4-E5F6-7890`). The ID is an
    anonymous code derived on the machine and is safe to share.
-2. Send the Installation ID with the order.
+2. Send the Installation ID with the order (https://streamerosai.com/buy or
+   contact@streamerosai.com).
 3. Enter the key you receive. It activates on that PC only, and the app shows
    "Licensed to" with the name on the order.
 
@@ -394,25 +405,40 @@ replies in English, and Brand Guard's speech model is English-focused.
 
 ### Q: Can I get a refund?
 
-A: Founding members — anyone who pre-registered before the February 2027
+A: Founding members — anyone who pre-registered before the 29 November 2026
 launch — can get a full refund within 14 days of purchase, no questions asked:
 write to contact@streamerosai.com from the email used to buy. For everyone
 else, purchases are final except where local consumer law requires a refund,
 because the 7-day trial lets you use every feature before paying.
 
-### Q: What do I get if I pre-register?
+### Q: Is streamerOS out? Where do I download it?
 
-A: Pre-registering is free, needs no card, and makes you a founding member:
-the beta before the public launch in February 2027, a 3-month trial instead of
-7 days, the next major version included in your $29 licence, a 14-day
-no-questions refund, and a short build-log email about once a month until
-launch. Pre-register at https://streamerosai.com/download.
+A: Yes. Version 1.0 was released on 29 November 2026. Download it at
+https://streamerosai.com/download — the 7-day trial has every feature and needs
+no card and no account. The installer is not code-signed yet, so Windows
+SmartScreen shows a warning; choose More info, then Run anyway, after checking
+the file's SHA-256 against the one published on the download page.
 
-### Q: Is there a beta or a program for streamers?
+### Q: How do I buy a licence?
+
+A: There is no online checkout. Click **Enter key** on the app's trial banner
+to see your Installation ID, then send it through the order form at
+https://streamerosai.com/buy or by email to contact@streamerosai.com. You get
+payment details back, and after payment a licence key made for that PC. The
+licence is $29 once; the optional Care Plan is $100 a year and does not
+auto-renew.
+
+### Q: I pre-registered before launch. What do I get?
+
+A: You are a founding member, and the promises stand: email
+contact@streamerosai.com for a 3-month trial code, the next major version is
+included in your $29 licence, and you can get a full refund within 14 days of
+purchase, no questions asked.
+
+### Q: Is there a program for streamers?
 
 A: Yes. Working Windows streamers can apply to the Founding Streamers program
-at https://streamerosai.com/streamers to use the earliest beta builds on real
-streams before launch. Accepted streamers get a free licence (including the
+at https://streamerosai.com/streamers to use streamerOS on real streams and
+give honest feedback. Accepted streamers get a free licence (including the
 next major version) and a direct line to the developer. Promotion is never
-required. Founding members who pre-register also get the beta before the
-public launch.
+required.

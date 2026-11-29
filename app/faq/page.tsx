@@ -26,8 +26,8 @@ const FAQ_ITEMS: FaqItem[] = [
     a: 'Yes. streamerOS is zero-cloud by architecture: there is no account and no backend. Your chat, audio and stream history are processed and stored on your own PC and never uploaded to us. The app only connects out for things you switch on — reading Twitch chat, your own YouTube channel stats if you add an API key, AI model downloads, Google Fonts in an overlay, a Discord webhook you set up, and opt-in update checks. The privacy policy lists every one.',
   },
   {
-    q: 'Does it work with YouTube Live and Twitch?',
-    a: 'Both. YouTube Live chat is read from the stream page open in your own browser, so there is no YouTube API key or Google sign-in to set up. Twitch chat is read through an anonymous, read-only connection. Very fast chats — 20 or more messages a second — can outrun the YouTube browser reader, so a few messages may be missed, though chat velocity and hype detection keep working.',
+    q: 'Does it work with YouTube Live, Twitch and Kick?',
+    a: 'Yes, all three. YouTube Live chat is read from the stream page open in your own browser, so there is no YouTube API key or Google sign-in to set up. Twitch chat is read through an anonymous, read-only connection, and Kick chat is supported as well. Very fast chats — 20 or more messages a second — can outrun the YouTube browser reader, so a few messages may be missed, though chat velocity and hype detection keep working.',
   },
   {
     q: 'Why is it Windows-only right now?',
@@ -39,7 +39,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'What does streamerOS cost?',
-    a: 'Free for 7 days with every feature and no card. After that a licence is $29 once — not a subscription, no account, verified offline on your PC. Pre-register before the February 2027 launch and you become a founding member: the beta before the public launch, a 3-month trial, the next major version included and a 14-day refund. If you do not buy, your own data stays readable and a free tier keeps working: the dashboard, Clip Library, Chat Archive, your last stream’s report and 10 AI chat messages a day.',
+    a: 'Free for 7 days with every feature and no card. After that a licence is $29 once — not a subscription, no account, verified offline on your PC, and it covers the version you buy plus its bug-fix updates. An optional Care Plan at $100 a year adds new versions released during your year, priority email support and prioritised feature requests; it does not auto-renew, and your licence keeps working if you stop. There is no online checkout: you order through the form on the buy page or by email. Founding members who pre-registered before the 29 November 2026 launch keep what they were promised: a 3-month trial code on request, the next major version included and a 14-day refund. If you do not buy, your own data stays readable and a free tier keeps working: the dashboard, Clip Library, Chat Archive, your last stream’s report and 10 AI chat messages a day.',
   },
   {
     q: 'Will it slow down my game?',
@@ -75,11 +75,11 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'Who builds streamerOS, and is the download safe?',
-    a: 'Yaseen Khatib, an independent developer, has been building it since May 2026. There is no public build yet — v1.0 launches in February 2027 — so any site offering a streamerOS installer today is not us. At launch the SHA-256 checksum of every installer will be published on the trust page so you can verify what you downloaded.',
+    a: 'Yaseen Khatib, an independent developer, has been building it since May 2026. v1.0 was released on 29 November 2026, and the only official download is streamerosai.com/download, which publishes the SHA-256 checksum of every installer so you can verify what you downloaded. The installer is not code-signed yet, so Windows SmartScreen warns about it the first time you run it.',
   },
   {
     q: 'Is streamerOS related to other products called StreamerOS?',
-    a: 'No. streamerOS at streamerosai.com is a Windows desktop app for Twitch and YouTube streamers, built by Yaseen Khatib, that automates OBS from live chat on your own PC. It is not affiliated with other projects or websites that use a similar name, such as the StreamerOS hackathon project on Devpost, streameros.com or getstreameros.com.',
+    a: 'No. streamerOS at streamerosai.com is a Windows desktop app for YouTube, Twitch and Kick streamers, built by Yaseen Khatib, that automates OBS from live chat on your own PC. It is not affiliated with other projects or websites that use a similar name, such as the StreamerOS hackathon project on Devpost, streameros.com or getstreameros.com.',
   },
   {
     q: 'How do I get help or report a bug?',

@@ -24,7 +24,7 @@ const DESCRIPTION =
   'streamerOS is a Windows desktop app (not an operating system) for Twitch and YouTube streamers: it automates OBS scenes from live chat and runs on your own PC.';
 // Punchier social-share copy, kept distinct from the page-level description.
 const OG_DESCRIPTION =
-  'Local OBS automation driven by your chat, with no cloud round-trip. Windows app, launching February 2027.';
+  'Local OBS automation driven by your chat, with no cloud round-trip. Windows app — free 7-day trial, then $29 once.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -136,14 +136,14 @@ const jsonLd = {
       screenshot: `${SITE_URL}/screenshots/dashboard.png`,
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Windows 10, Windows 11',
-      softwareVersion: '1.0',
-      // Pre-launch: the offer is a pre-order and the app is not downloadable
-      // yet, so the date and the PreOrder availability below have to agree.
-      releaseDate: '2027-02-01',
+      softwareVersion: siteConfig.release.version,
+      // Launched 29 Nov 2026; the date and InStock availability below agree.
+      releaseDate: siteConfig.release.date,
+      downloadUrl: `${SITE_URL}/download`,
       softwareRequirements: 'OBS Studio with OBS WebSocket v5; Ollama for the optional local AI features',
       isAccessibleForFree: false,
       description:
-        'A Windows desktop companion app for OBS Studio — not an operating system. Local, zero-cloud stream automation and workflow orchestration for live broadcasters, built on OBS WebSocket v5. Version 1.0 launches February 2027.',
+        'A Windows desktop companion app for OBS Studio — not an operating system. Local, zero-cloud stream automation and workflow orchestration for live broadcasters, built on OBS WebSocket v5. Version 1.0 launched 29 November 2026: free 7-day trial, then a $29 one-time licence.',
       // Same audience, similar name: keep search engines from merging the entities.
       disambiguatingDescription:
         'streamerOS (streamerosai.com) is an OBS Studio companion app. It is not the StreamOS overlay pack or any other product named StreamOS.',
@@ -155,17 +155,16 @@ const jsonLd = {
       // match /pricing — a mismatch makes the rich result ineligible.
       offers: {
         '@type': 'Offer',
-        price: '29.00',
+        price: `${siteConfig.licencePrice}.00`,
         priceCurrency: 'USD',
         category: 'One-time licence, free 7-day trial',
-        availability: 'https://schema.org/PreOrder',
-        availabilityStarts: '2027-02-01',
+        availability: 'https://schema.org/InStock',
         url: `${SITE_URL}/pricing`,
       },
       // Keep in step with lib/features.ts — the catalog the menus and /features use.
       featureList: [
         'Live Cockpit — chat triage, Super Chat revenue, top chatters and scene control on one screen',
-        'Super Chat revenue ledger with per-currency and approximate ₹ totals',
+        'Super Chat revenue ledger with per-currency totals',
         'Sentiment Horizon — local AI chat mood, including Hinglish',
         'Viral Moments — live hype-spike markers with CSV export',
         'Chat Archive — every stream’s chat saved locally and searchable',

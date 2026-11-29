@@ -14,12 +14,32 @@ export const siteConfig = {
    *  the browser (static export of the app repo's `npm run build:demo`, no
    *  backend, nothing connected). Opens in a new tab. Empty → demo CTAs hide. */
   demoUrl: 'https://demo.streamerosai.com',
-  /** Windows installer, once a signed release exists. Empty → CTAs fall back to
-   *  pre-registration, which is the correct ask before the November launch. */
-  downloadUrl: '',
-  /** Checkout for the $29 one-time licence. Empty → the pricing CTA falls back
-   *  to pre-registration instead of linking at a product that does not exist. */
+  /** Windows installer (v1.0, released 29 Nov 2026). Hosted as a GitHub Release
+   *  asset on this public site repo — the app repo is private, and GitHub Pages
+   *  is a poor place for a 24 MB binary that changes every version. Not
+   *  code-signed yet: the download page explains SmartScreen and the checksum. */
+  downloadUrl:
+    'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.0/streamerOS_1.0.0_x64-setup.exe',
+  /** Current release, shown on the download and trust pages and in JSON-LD. */
+  release: {
+    version: '1.0.0',
+    date: '2026-11-29',
+    sizeMb: 24,
+    /** SHA-256 of the setup .exe and the .msi, published so a download from
+     *  anywhere can be checked against this site. Update with every release. */
+    sha256Exe: '825986a9c2b8c942a877ffb0d2ab593598b5f4ff44a7bb16c8a135267b846af3',
+    sha256Msi: 'c0010cb43ac8c16f8853a9848c1140998bd48feda682e1892572829ad756cbbf',
+    msiUrl:
+      'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.0/streamerOS_1.0.0_x64_en-US.msi',
+  },
+  /** No checkout yet: buying goes through the contact form on `/buy`. Keys are
+   *  made per PC from the Installation ID, so the buyer sends that and gets a
+   *  key back by email. Set this to a real checkout URL when one exists. */
   supporterCheckoutUrl: '',
+  /** One-time licence, and the optional yearly Care plan (new versions,
+   *  priority support, feature requests). Change prices here only. */
+  licencePrice: 29,
+  carePlanPrice: 100,
   /** Socials. Every one of these was a dead link at audit on 2026-09-10 (the
    *  Discord invite returned "Unknown Invite", the GitHub org is not ours).
    *  Set each only once the account genuinely exists. */

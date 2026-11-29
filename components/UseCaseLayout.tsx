@@ -148,8 +148,8 @@ export default function UseCaseLayout({
               <Link href="/trust" className="text-cyan-400 hover:underline">
                 trust page
               </Link>{' '}
-              carries the rest of the caveats, including what cannot be verified
-              before launch, and{' '}
+              carries the rest of the caveats, including what you can check for
+              yourself and what you cannot, and{' '}
               <Link href="/vs" className="text-cyan-400 hover:underline">
                 the comparisons
               </Link>{' '}
@@ -172,7 +172,7 @@ export default function UseCaseLayout({
             </div>
             <p className="mt-4 flex items-center justify-center gap-2 text-sm text-zinc-500">
               <Check className="h-4 w-4 text-cyan-400" aria-hidden />
-              Pre-register: the beta first, then a 3-month trial
+              7 days with every feature, no card, no account
             </p>
           </Reveal>
         </div>

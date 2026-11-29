@@ -1,24 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Download, ShieldCheck } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { LaunchBadge } from '@/components/PreRegisterModal';
 import { ScreenshotStrip } from '@/components/ScreenshotStrip';
 import { SHOTS } from '@/lib/shots';
-import InlineSignup from '@/components/InlineSignup';
 import { siteConfig } from '@/config/site';
 
+const { release } = siteConfig;
+
 export const metadata: Metadata = {
-  title: { absolute: 'streamerOS Early Access: Join the Waitlist (Not Released Yet)' },
-  description:
-    'streamerOS is not released yet and there is no download. Join the free early-access list for the Windows app, planned for February 2027.',
+  title: { absolute: 'Download streamerOS — OBS Scene Switcher & Chat Overlays (Free Trial)' },
+  description: `Download streamerOS ${release.version} for Windows: auto OBS scene switching, chat overlays for YouTube, Twitch and Kick, and a local AI sidekick. Free for 7 days, then $${siteConfig.licencePrice} once — a Streamlabs alternative with no subscription.`,
   alternates: { canonical: 'https://streamerosai.com/download' },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 // The "recommended" profile is streamerOS's documented target hardware.
-// These are the documented target specs; certified minimums are set at launch.
 // Split so the low-CPU claim and the hardware list stop contradicting each
 // other: the app itself needs Windows and OBS; the GPU is for the optional AI.
 const REQUIREMENTS = [
@@ -29,18 +26,27 @@ const REQUIREMENTS = [
 
 const STEPS = [
   {
-    title: 'Get the installer at launch',
-    body: 'When streamerOS ships in February 2027, you’ll download a Windows installer that sets it up for your user account — no administrator prompt.',
+    title: 'Download the installer',
+    body: `One file, about ${release.sizeMb} MB. It installs for your user account — no administrator prompt.`,
   },
   {
-    title: 'Run the installer',
-    body: 'Double-click and follow the prompts. streamerOS installs in a few seconds.',
+    title: 'Get past SmartScreen',
+    body: 'The installer is not code-signed yet, so Windows may say it “protected your PC”. Click “More info”, then “Run anyway”. Check the SHA-256 below first if you want to be sure the file is ours.',
   },
   {
-    title: 'Launch the cockpit',
-    body: 'Open streamerOS, connect OBS, and you’re live. No account, no sign-up, no sync.',
+    title: 'Launch and connect',
+    body: 'Open streamerOS, then connect OBS and your chat (YouTube, Twitch or Kick). Your 7-day trial starts on first launch, with every feature unlocked.',
+  },
+  {
+    title: 'Keep it',
+    body: `Click “Enter key” on the trial banner to see your Installation ID, then buy a licence for $${siteConfig.licencePrice} once. Your key is made for your PC and checked offline.`,
   },
 ];
+
+const BTN =
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A]';
+
+const A = 'text-cyan-400 underline underline-offset-2';
 
 export default function DownloadPage() {
   return (
@@ -51,18 +57,19 @@ export default function DownloadPage() {
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[720px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[130px]" />
         <div className="relative mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">Early access · no download yet</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">
+              Version {release.version} · Windows 10 &amp; 11
+            </p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-              streamerOS isn’t out yet. Get it first.
+              Download streamerOS. Free for 7 days.
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              It launches February 2027 for Windows. Pre-register and we’ll
-              send you the beta before the public launch, with a 3-month trial instead of
-              7 days. After that it’s $29 once, no subscription.
+              Every feature, no card, no account. If it earns its place on your stream, keep it for $
+              {siteConfig.licencePrice} once.
             </p>
           </Reveal>
         </div>
@@ -73,20 +80,30 @@ export default function DownloadPage() {
         <Reveal>
           <div className="rounded-2xl border border-cyan-400/30 bg-white/[0.03] p-8 text-center shadow-[0_0_60px_-20px_rgba(34,211,238,0.4)] sm:p-10">
             <LaunchBadge />
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight">Become a founding member</h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Beta before launch · 3-month trial · 14-day refund · no account required
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight">Start your free trial</h2>
+            <p className="mt-2 text-sm text-zinc-400">7 days · every feature · no card · no account</p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <a
+                href={siteConfig.downloadUrl}
+                className={`${BTN} bg-cyan-400 text-[#05070A] hover:bg-cyan-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)]`}
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                Download for Windows
+              </a>
+              <Link href="/buy" className={`${BTN} border border-white/15 text-zinc-100 hover:border-white/30 hover:bg-white/5`}>
+                Buy a licence — ${siteConfig.licencePrice}
+              </Link>
+            </div>
+            <p className="mt-4 text-xs text-zinc-500">
+              setup.exe · {release.sizeMb} MB · released {release.date} · need an MSI?{' '}
+              <a href={release.msiUrl} className={A}>
+                Download the .msi
+              </a>
             </p>
-            <InlineSignup variant="bare" source="download" className="mt-6" />
             {siteConfig.demoUrl && (
               <p className="mt-4 text-sm text-zinc-400">
-                Want to see it first?{' '}
-                <a
-                  href={siteConfig.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-cyan-400 underline underline-offset-2"
-                >
+                Not ready to install?{' '}
+                <a href={siteConfig.demoUrl} target="_blank" rel="noopener noreferrer" className={`font-semibold ${A}`}>
                   Try the live demo in your browser
                 </a>{' '}
                 — sample data, nothing to install.
@@ -95,11 +112,46 @@ export default function DownloadPage() {
           </div>
         </Reveal>
 
+        {/* Verify */}
+        <Reveal>
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-zinc-100">
+              <ShieldCheck className="h-4 w-4 text-cyan-400" aria-hidden />
+              Check the file is ours
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              The installer is not code-signed yet, so Windows SmartScreen may warn about it. Before
+              running it, compare its SHA-256 with the value below. In PowerShell, in your Downloads
+              folder:
+            </p>
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-black/40 px-4 py-3 font-mono text-xs text-zinc-300">
+              {`Get-FileHash .\\streamerOS_${release.version}_x64-setup.exe`}
+            </pre>
+            <dl className="mt-4 space-y-3 text-xs">
+              <div>
+                <dt className="font-mono uppercase tracking-widest text-zinc-500">setup.exe</dt>
+                <dd className="mt-1 break-all font-mono text-zinc-200">{release.sha256Exe}</dd>
+              </div>
+              <div>
+                <dt className="font-mono uppercase tracking-widest text-zinc-500">.msi</dt>
+                <dd className="mt-1 break-all font-mono text-zinc-200">{release.sha256Msi}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-xs leading-relaxed text-zinc-500">
+              A streamerOS download offered anywhere else, or with a different hash, did not come
+              from this site. More on{' '}
+              <Link href="/trust" className={A}>
+                how to verify what it does
+              </Link>
+              .
+            </p>
+          </div>
+        </Reveal>
       </div>
 
       <ScreenshotStrip
         heading="What lands on your desktop."
-        blurb="The build you get on launch day, captured running on Windows."
+        blurb={`streamerOS ${release.version}, captured running on Windows.`}
         shots={[SHOTS.dashboard, SHOTS.autoDirector, SHOTS.obsBridge, SHOTS.viralMoments, SHOTS.sponsorCrm]}
       />
 
@@ -108,19 +160,14 @@ export default function DownloadPage() {
         <Reveal>
           <h2 className="text-xl font-semibold tracking-tight">System requirements</h2>
           <p className="mt-2 text-sm text-zinc-400">
-            The core app measured about 1.8% CPU in the developer’s own benchmark. Without a GPU or Ollama, everything
-            except the local AI features (AI Sidekick, Sentiment Horizon, Viral
+            The core app measured about 1.8% CPU in the developer’s own benchmark. Without a GPU or
+            Ollama, everything except the local AI features (AI Sidekick, Sentiment Horizon, Viral
             Engine) still works.
           </p>
           <div className="mt-4 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
             {REQUIREMENTS.map((req) => (
-              <div
-                key={req.label}
-                className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-                  {req.label}
-                </span>
+              <div key={req.label} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">{req.label}</span>
                 <span className="text-sm text-zinc-200">{req.value}</span>
               </div>
             ))}
@@ -132,10 +179,7 @@ export default function DownloadPage() {
           <h2 className="text-xl font-semibold tracking-tight">Installing</h2>
           <ol className="mt-4 space-y-4">
             {STEPS.map((step, i) => (
-              <li
-                key={step.title}
-                className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5"
-              >
+              <li key={step.title} className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 font-mono text-sm font-semibold text-cyan-400">
                   {i + 1}
                 </span>
@@ -148,49 +192,34 @@ export default function DownloadPage() {
           </ol>
         </Reveal>
 
-        {/* What pre-registering means */}
+        {/* After the trial */}
         <Reveal>
-          <h2 className="text-xl font-semibold tracking-tight">What pre-registering means</h2>
+          <h2 className="text-xl font-semibold tracking-tight">When the trial ends</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-400">
             <p>
-              Pre-registering is free and is not a purchase. You give an email address and
-              nothing else. It puts you on the list for the beta builds before the public
-              launch, a 3-month trial instead of the standard 7 days, the next major version
-              included in the $29 licence, a 14-day no-questions refund, and a short
-              build-log email about once a month until launch. The address is used only for
-              that and is deleted if you ask, as the{' '}
-              <Link href="/privacy" className="text-cyan-400 underline underline-offset-2">
-                privacy policy
+              Nothing is deleted. The dashboard, Clip Library, Chat Archive and your last
+              stream&apos;s report stay open, and the AI Sidekick keeps answering up to 10 messages a
+              day. The live features lock until you{' '}
+              <Link href="/buy" className={A}>
+                buy a licence
               </Link>{' '}
-              describes.
+              (${siteConfig.licencePrice} once). The optional{' '}
+              <Link href="/pricing" className={A}>
+                Care Plan
+              </Link>{' '}
+              (${siteConfig.carePlanPrice}/year) adds every new version and priority support.
             </p>
             <p>
-              No installer exists yet, and streamerOS is built by one developer, so the
-              February 2027 date is a plan, not a guarantee. If it moves, the changelog and
-              this page say so. A streamerOS download offered anywhere else did not come
-              from this site. To judge the product before launch, use the live demo, read
-              the{' '}
-              <Link href="/features" className="text-cyan-400 underline underline-offset-2">
-                feature pages
-              </Link>
-              , or read{' '}
-              <Link href="/trust" className="text-cyan-400 underline underline-offset-2">
-                how to verify what it does
-              </Link>
-              . Working streamers who want earlier access can apply to the{' '}
-              <Link href="/streamers" className="text-cyan-400 underline underline-offset-2">
-                Founding Streamers program
-              </Link>
-              .
+              Pre-registered before launch? Email us for your founding-member 3-month trial code — it
+              goes in the same “Enter key” box.
             </p>
           </div>
         </Reveal>
 
-        {/* Footnote */}
         <Reveal>
           <p className="text-center text-sm text-zinc-500">
-            Follow what is being built for v1.0 in the{' '}
-            <Link href="/changelog" className="text-cyan-400 underline underline-offset-2">
+            What changed in each version is in the{' '}
+            <Link href="/changelog" className={A}>
               changelog
             </Link>
             .

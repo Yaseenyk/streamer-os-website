@@ -118,7 +118,7 @@ We already published deeper scripts and negotiation tactics here: Sponsors for S
 
 ## One tool section: how streamerOS helps with sponsors
 
-streamerOS includes two features tailored to this job: a Sponsor CRM to track prospects, status, deal value and notes on your PC, and a Media Kit Generator that imports your YouTube and Twitch analytics exports to build a sponsor‑ready PDF you save locally. It runs on Windows 10/11, sits next to OBS, and reads your Twitch/YouTube chat locally but never posts to it. After the free trial, the licence is $29 once; no subscription. It launches February 2027. Limits: Windows only; local data; chat is read‑only; it does not upload or post Shorts. See a live demo in your browser (nothing to install): https://demo.streamerosai.com. Founding members—anyone who pre‑registers at [pre-register](/download) before launch—get the beta first.
+streamerOS includes two features tailored to this job: a Sponsor CRM to track prospects, status, deal value and notes on your PC, and a Media Kit Generator that imports your YouTube and Twitch analytics exports to build a sponsor‑ready PDF you save locally. It runs on Windows 10/11, sits next to OBS, and reads your Twitch/YouTube chat locally but never posts to it. After the free trial, the licence is $29 once; no subscription. It is available now. Limits: Windows only; local data; chat is read‑only; it does not upload or post Shorts. See a live demo in your browser (nothing to install): https://demo.streamerosai.com, or [download the free trial](/download).
 
 ## Frequently Asked Questions
 

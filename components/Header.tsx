@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowRight, ChevronDown, IndianRupee, Menu, Play, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { SignalLogo } from '@/components/SignalLogo';
-import { usePreRegister } from '@/components/PreRegisterModal';
 import { FEATURE_COUNT, FOUNDATIONS, featuresByCategory } from '@/lib/features';
 
 // The menu lists every feature, grouped. It used to carry four links — one of
@@ -13,10 +12,10 @@ import { FEATURE_COUNT, FOUNDATIONS, featuresByCategory } from '@/lib/features';
 // nav concluded the product was an OBS scene switcher and nothing else.
 const GROUPS = featuresByCategory();
 
-// The site's free reading comes first (19 Nov 2026): the app is not released
-// yet, so the guides lead and the app sits in one labelled menu at the end.
-// Pricing, download and comparison pages are pre-launch and left out of the nav.
+// v1.0 launched 29 Nov 2026: pricing sits in the nav next to the guides, and
+// the primary CTA is the download.
 const NAV_LINKS = [
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Guides', href: '/blog' },
   { label: 'Playbook', href: '/playbook' },
   { label: 'Docs', href: '/docs' },
@@ -25,7 +24,7 @@ const NAV_LINKS = [
 ];
 
 const APP_MENU_LABEL = 'streamerOS app';
-const APP_STATUS = 'Coming February 2027 · not released yet';
+const APP_STATUS = 'v1.0 out now · 7-day free trial';
 
 const INDIA_LINK = { label: 'For Indian streamers', href: '/for/indian-streamers' };
 
@@ -33,7 +32,6 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
   const [isMobileFeaturesOpen, setIsMobileFeaturesOpen] = useState(false);
-  const { open: openPreRegister } = usePreRegister();
 
   const closeMenu = () => {
     setIsMobileMenuOpen(false);
@@ -204,13 +202,12 @@ export default function Header() {
             )}
 
             {/* Desktop CTA */}
-            <button
-              type="button"
-              onClick={openPreRegister}
+            <Link
+              href="/download"
               className="hidden cursor-pointer items-center rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#05070A] transition-all duration-200 hover:bg-cyan-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 lg:inline-flex"
             >
-              Early access
-            </button>
+              Download free
+            </Link>
 
             {/* Mobile toggle */}
             <button
@@ -341,16 +338,13 @@ export default function Header() {
                 </a>
               )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenu();
-                  openPreRegister();
-                }}
+              <Link
+                href="/download"
+                onClick={closeMenu}
                 className="mt-4 inline-flex cursor-pointer items-center justify-center rounded-lg bg-cyan-400 px-4 py-3 text-sm font-semibold text-[#05070A] transition-all duration-200 hover:bg-cyan-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
               >
-                Join the early-access list
-              </button>
+                Download free trial
+              </Link>
             </nav>
           </div>
         )}

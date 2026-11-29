@@ -297,14 +297,14 @@ export default function MediaKitGuidePage() {
               Pitch sponsors from your own machine.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              The Media Kit Generator ships with streamerOS v1.0 in February
-              2027 — import your exports, and a branded PDF is minutes away.
+              The Media Kit Generator is in streamerOS v1.0, available now —
+              import your exports, and a branded PDF is minutes away.
               Everything runs locally.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

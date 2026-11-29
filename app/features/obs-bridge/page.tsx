@@ -419,17 +419,17 @@ export default function ObsBridgeGuidePage() {
         <div className="mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Ships with v1.0 in February 2027.
+              Available now in v1.0.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              The OBS Bridge ships in streamerOS v1.0 — native WebSocket control,
+              The OBS Bridge is part of streamerOS v1.0 — native WebSocket control,
               no plugins to install into OBS, and a live status badge that never
               lies about what&rsquo;s on air.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

@@ -65,7 +65,7 @@ export default function VTubersPage() {
           'No VTube Studio integration. There are no hotkey triggers, expressions or model parameters driven by streamerOS. If an automation rule needs to fire an expression, that is not supported.',
           'No rigging, no model editing, no asset marketplace.',
           'It reads chat and never posts to it — no bot commands, no auto-replies, no moderation.',
-          'Windows only, and not released until February 2027.',
+          'Windows 10 and 11 only. There is no macOS or Linux build.',
         ],
       }}
       faq={[
@@ -88,7 +88,7 @@ export default function VTubersPage() {
       ]}
       cta={{
         heading: 'Keep your hands on the character',
-        body: 'streamerOS v1.0 arrives in February 2027 for Windows 10 and 11.',
+        body: 'streamerOS v1.0 is out now for Windows 10 and 11. Try every feature free for 7 days, then $29 once.',
       }}
     />
   );

@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import HomeContent from './home-content';
 import { SITE_URL } from '@/config/site';
 
-// Since 19 Nov 2026 the home page is the guides hub; the unreleased app has one
-// labelled section on it, and the title and description say so. No page-level
-// structured data: the WebSite, Organization and SoftwareApplication nodes in
-// the root layout describe the brand and the app.
-const TITLE = 'streamerOS: Free OBS and Streaming Guides for Twitch and YouTube';
+// Since the v1.0 launch (29 Nov 2026) the home page is the sales page. Title and
+// description lead with the buyer's terms found in keyword research (OBS
+// automation, overlays, stream deck) and the one-time price. No page-level
+// SoftwareApplication node: the root layout carries it; the FAQ block on the
+// page emits its own FAQPage data.
+const TITLE = 'streamerOS: OBS Automation, Overlays & Stream Deck for Windows — $29 Once';
 const DESCRIPTION =
-  'Free guides for Twitch and YouTube streamers: OBS settings, dropped frames, scene switching, chat, clips and sponsorships, plus a playbook, glossary and docs.';
+  'One Windows app instead of five streaming subscriptions: auto OBS scene switching, overlays and Starting Soon screens, a software stream deck, Super Chat tracking, clips and sponsors. Free 7-day trial.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

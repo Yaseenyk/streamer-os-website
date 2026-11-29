@@ -84,9 +84,9 @@ Tools that watch those signals for you let you glance at chat at the right momen
 instead of constantly. streamerOS is one: it sorts Super Chats and members out of
 the stream of messages, shows how fast chat is moving and its mood, and can switch
 your OBS scene when chat spikes. It is a Windows app that runs alongside OBS (so
-on one monitor it is another window, not an in-game overlay) and launches in
-February 2027; you can [try the live demo](https://demo.streamerosai.com) in your
-browser today. For the reasoning behind watching chat speed, see
+on one monitor it is another window, not an in-game overlay), available now with
+a [free trial](/download); you can also [try the live demo](https://demo.streamerosai.com)
+in your browser. For the reasoning behind watching chat speed, see
 [what chat velocity is](/blog/what-is-chat-velocity).
 
 ## Which option should you pick?

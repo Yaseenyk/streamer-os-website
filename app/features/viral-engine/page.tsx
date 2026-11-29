@@ -61,14 +61,14 @@ const FAQ_ITEMS: FaqEntry[] = [
     q: 'Does Thumbnail Lab make the thumbnail image?',
     a: 'No. It writes a three-point plan — where the subject sits in the 16:9 frame, two or three contrasting colours that read on OLED and phone screens, and a bold two-to-four-word text hook. You or your editor build the thumbnail from that plan in your usual tool.',
   },
-  // A small local model writes these. Set the expectation before launch day.
+  // A small local model writes these. Set the expectation up front.
   {
     q: 'Are the titles ready to post as they are?',
     a: 'They are written to fit — each is 70 characters or fewer — and to be specific to your game and chat. But they come from a small local model, so treat them as three strong starting points: pick one, read it once, tweak it if needed.',
   },
   {
     q: 'What do I need, and what does it cost?',
-    a: 'Viral Engine uses the same local AI engine as the AI Sidekick, so Ollama needs to be installed on your PC. It ships at launch in streamerOS, which is free for 7 days, then $29 once. After the trial, Viral Engine is part of the $29 licence.',
+    a: 'Viral Engine uses the same local AI engine as the AI Sidekick, so Ollama needs to be installed on your PC. It is part of streamerOS v1.0, which is free for 7 days, then $29 once. After the trial, Viral Engine is part of the $29 licence.',
   },
 ];
 
@@ -584,13 +584,13 @@ export default function ViralEngineGuidePage() {
               Stop staring at a blank title box.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Viral Engine ships at launch in streamerOS, running on the local AI
+              Viral Engine is in streamerOS v1.0, available now, running on the local AI
               engine on your own PC. Free for 7 days, then $29 once.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

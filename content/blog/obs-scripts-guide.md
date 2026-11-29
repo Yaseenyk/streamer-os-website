@@ -112,7 +112,7 @@ SAMMI and [streamerOS](/features/obs-bridge) work: the logic runs in its own
 process, OBS just receives "switch to this scene". streamerOS in particular
 reads chat and [switches scenes when chat spikes](/features/scene-switcher)
 without a script or plugin inside OBS; it is a Windows app, $29 once after a
-free trial, launching February 2027. If what you want is a timer or a clock,
+free trial, available now. If what you want is a timer or a clock,
 you do not need any of that — load the bundled script and move on.
 
 ## Frequently Asked Questions

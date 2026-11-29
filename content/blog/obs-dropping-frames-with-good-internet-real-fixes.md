@@ -107,7 +107,7 @@ If the Stats window stays green across all three counters for 10 minutes of game
 - Your OS ping/trace or WinMTR: confirm packet loss/jitter while you stream.
 
 ### How streamerOS fits in here (one honest minute)
-streamerOS keeps overhead tiny while you automate and monitor, so you don’t add new causes of render/encoding lag while fixing them. It runs alongside OBS on Windows 10/11, controls OBS locally over WebSocket, reads chat locally (it reads chat but never posts to it), and is engineered to sit around 1.8% CPU for the cockpit and automation. That helps you keep GPU/CPU headroom for the encoder and avoid browser-based add-ons that spike usage at the worst moment. Honest limits: Windows only, $29 once after the trial, and it launches in February 2027. See it in the live demo (https://demo.streamerosai.com). Founding members—anyone who pre-registers at [pre-register](/download) before launch—get the beta first.
+streamerOS keeps overhead tiny while you automate and monitor, so you don’t add new causes of render/encoding lag while fixing them. It runs alongside OBS on Windows 10/11, controls OBS locally over WebSocket, reads chat locally (it reads chat but never posts to it), and is engineered to sit around 1.8% CPU for the cockpit and automation. That helps you keep GPU/CPU headroom for the encoder and avoid browser-based add-ons that spike usage at the worst moment. Honest limits: Windows only, $29 once after the trial. See it in the live demo (https://demo.streamerosai.com), or [download the free trial](/download).
 
 ### A test flow you can run in 10 minutes
 1) Start a private or unlisted stream; open OBS Stats.

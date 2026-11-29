@@ -1,8 +1,11 @@
 import { gaEvent } from './ga';
 import { sendToInbox } from './inbox';
 
-// Pre-registration capture. Shared by the modal (components/PreRegisterModal)
-// and the inline forms embedded in blog posts and the hero, so there is exactly
+// Email-list capture. Before the 29 Nov 2026 launch this was the
+// pre-registration list (those signups are the "founding members"); since launch
+// the site's CTAs go to /download, and this remains for the release-news dialog
+// (components/PreRegisterDialog) and the optional signup-profile answers. The
+// exported names are kept so existing imports keep working. There is exactly
 // one place that knows how a signup is delivered.
 //
 // Every signup is saved first in the owner's form inbox (lib/inbox.ts), his own
@@ -11,12 +14,12 @@ import { sendToInbox } from './inbox';
 //
 // List delivery: NEXT_PUBLIC_PREREGISTER_ENDPOINT. Point it at a real list
 // provider (ConvertKit, Buttondown, Loops, MailerLite…) so subscribers land in a
-// list that can be segmented and mailed on launch day, and so they get a
+// list that can be segmented and mailed when a release ships, and so they get a
 // confirmation of their own. It receives {email, source} as JSON. Inlined at
 // build time, like every NEXT_PUBLIC_ value on a static export.
 //
 // Without it: EmailJS to the contact inbox, as a notification. It captures the address, but an inbox
-// is not a list — there is nothing to send from at launch except copy-paste, and
+// is not a list — there is nothing to send from except copy-paste, and
 // the subscriber gets no receipt, so a typo'd address is lost silently. The
 // public key is safe to expose; that's EmailJS's design.
 const PREREGISTER_ENDPOINT = process.env.NEXT_PUBLIC_PREREGISTER_ENDPOINT ?? '';
@@ -30,7 +33,7 @@ export const SIGNUP_ERROR =
   'Something went wrong — you weren’t added to the list. Please try again in a moment.';
 
 /**
- * Send one pre-registration. `source` records which surface converted (e.g.
+ * Send one email signup (named for its pre-launch use). `source` records which surface converted (e.g.
  * `blog:best-obs-settings-for-low-cpu-streaming`, `hero`, `modal`) so the
  * inbox shows which pages actually earn signups — otherwise every lead looks
  * identical and there is no way to tell what is working.

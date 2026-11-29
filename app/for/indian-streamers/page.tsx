@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: { absolute: 'streamerOS for Indian Streamers — Hinglish & ₹ Super Chats' },
   description:
     'Chat sentiment that reads Hinglish, Super Chats totalled in ₹ and YouTube ' +
-    'Live chat with no API key — on your own PC. Ships February 2027.',
+    'Live chat with no API key — on your own PC. Free 7-day trial, available now.',
   alternates: { canonical: `${SITE_URL}/for/indian-streamers` },
 };
 
@@ -55,7 +55,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Can I pay in rupees? What does it cost?',
-    a: 'The licence is priced in US dollars: free for 7 days, then $29 once — not a subscription. There is no separate rupee price. Pre-register before the February 2027 launch and your trial runs 3 months instead of 7 days. The ₹ you see in the revenue panel is a display currency for your Super Chat totals, not the price of the app.',
+    a: 'The licence is priced in US dollars: free for 7 days, then $29 once — not a subscription. There is no separate rupee price. An optional Care Plan ($100 a year) adds new versions and priority support, and does not auto-renew. The ₹ you see in the revenue panel is a display currency for your Super Chat totals, not the price of the app.',
   },
   {
     q: 'What PC do I need?',
@@ -261,12 +261,12 @@ export default function IndianStreamersPage() {
           <Reveal delay={0.24}>
             <div className="mt-8 flex flex-col items-center gap-4">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <LaunchBadge />
               <p className="text-xs text-zinc-500">
-                Free for 7 days at launch, then $29 once — not a subscription.
+                Free for 7 days, no card, then $29 once — not a subscription.
               </p>
             </div>
           </Reveal>
@@ -433,7 +433,7 @@ export default function IndianStreamersPage() {
           shot that exists renders full-width. */}
       <ScreenshotStrip
         heading="Hinglish chat, rupees and the whole cockpit."
-        blurb="Captures of streamerOS running on Windows — the same build that ships in February 2027."
+        blurb="Captures of streamerOS running on Windows — the same build you can download today."
         shots={[
           SHOTS.dashboard,
           SHOTS.hinglishChat,
@@ -451,18 +451,17 @@ export default function IndianStreamersPage() {
         <div className="mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Get the beta before launch.
+              Try it on your next stream.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              streamerOS ships in February 2027. Pre-register now and you get the beta
-              first, then a trial of three months instead of seven days — enough streams
-              to know if it fits.
-              After that it is $29 once, not a subscription.
+              streamerOS v1.0 is out for Windows 10 and 11. The trial runs seven days
+              with every feature, no card and no account — enough streams to know if
+              it fits. After that it is $29 once, not a subscription.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

@@ -80,7 +80,7 @@ If you’re already live with OBS, keeping replay saves inside OBS is simpler �
 
 ## Automate saves from chat spikes (with streamerOS)
 
-If you want “auto-clip when chat explodes,” streamerOS’s Auto-Hype Director can press Save Replay for you when chat velocity spikes or when a Super Chat crosses an amount you set. It runs locally on Windows 10/11, controls OBS on the same PC, reads chat but never posts to it, and costs $29 once after the trial. It launches in February 2027. Honest limits: Windows only, chat monitoring is read-only, and it saves replays using your existing OBS settings. [Try the live demo](https://demo.streamerosai.com) in your browser — nothing to install — and [pre-register](/download) to get the beta first as a founding member.
+If you want “auto-clip when chat explodes,” streamerOS’s Auto-Hype Director can press Save Replay for you when chat velocity spikes or when a Super Chat crosses an amount you set. It runs locally on Windows 10/11, controls OBS on the same PC, reads chat but never posts to it, and costs $29 once after the trial. It is available now. Honest limits: Windows only, chat monitoring is read-only, and it saves replays using your existing OBS settings. [Try the live demo](https://demo.streamerosai.com) in your browser — nothing to install — or [download the free trial](/download).
 
 ### Related reading
 

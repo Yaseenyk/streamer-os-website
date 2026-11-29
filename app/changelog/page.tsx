@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/Reveal';
+import Link from 'next/link';
 import { PreRegisterButton } from '@/components/PreRegisterModal';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Changelog',
   description:
-    'What is in the streamerOS launch build, and a development log of when each part of the cockpit first landed.',
+    'streamerOS v1.0.0 release notes (29 November 2026), and a development log of when each part of the cockpit first landed.',
   alternates: { canonical: 'https://streamerosai.com/changelog' },
 };
 
@@ -18,17 +20,23 @@ interface Release {
   current?: boolean;
 }
 
-// The pre-launch entries are a development log taken from the product repo's
-// history (the month each piece first landed), not invented release numbers.
-// The page previously showed a "v0.9 closed beta" and a "v1.0-RC" that never
-// existed — a changelog is exactly the page a sceptical buyer checks.
+// v1.0.0 (29 Nov 2026) is the first public release. The entries below it are a
+// development log taken from the product repo's history (the month each piece
+// first landed), not invented release numbers. The page once showed a "v0.9
+// closed beta" and a "v1.0-RC" that never existed — a changelog is exactly the
+// page a sceptical buyer checks.
 const RELEASES: Release[] = [
   {
-    version: 'v1.0',
-    date: 'February 2027',
-    tag: 'Planned launch',
-    summary: 'General availability for Windows 10 and 11 — the whole cockpit, free for 7 days, then $29 once.',
+    version: 'v1.0.0',
+    date: '2026-11-29',
+    tag: 'Launch',
+    summary: `First public release for Windows 10 and 11 — the whole cockpit, free for 7 days with every feature, then $${siteConfig.licencePrice} once.`,
     changes: [
+      'Windows installer (.exe and .msi), with SHA-256 checksums published on the download page. Not code-signed yet, so SmartScreen warns on first run',
+      '7-day free trial with every feature — no card, no account',
+      `$${siteConfig.licencePrice} one-time licence, made for one PC from its Installation ID and verified offline; covers v1.0 and its bug-fix updates`,
+      `Optional Care Plan, $${siteConfig.carePlanPrice} a year: new versions released during your year, priority email support, prioritised feature requests. No auto-renewal`,
+      'Live chat from YouTube, Twitch and Kick',
       'Live Cockpit: Chat Triage, Super Chat revenue, Top Chatters, Sentiment Horizon and the OBS scene switcher on one screen',
       'Auto-Hype Director, OBS Bridge, Aura Studio overlays and the Aura Scene Builder',
       'Viral Moments, Clip Library and Shorts Factory for turning streams into clips',
@@ -97,14 +105,13 @@ export default function ChangelogPage() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              What ships at launch, and a log of when each part of the cockpit first
+              What is in v1.0.0, and a log of when each part of the cockpit first
               landed during development.
             </p>
             <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-500">
-              streamerOS has not been released yet. v1.0 is the planned launch in
-              February 2027; every entry below it is a development log — the month
-              that work landed in the codebase, not a public release. There has
-              never been a public streamerOS build.
+              v1.0.0, released on 29 November 2026, is the first public streamerOS
+              build. Every entry below it is a development log — the month that work
+              landed in the codebase, not a public release.
             </p>
           </Reveal>
         </div>
@@ -152,10 +159,13 @@ export default function ChangelogPage() {
 
         <Reveal>
           <p className="mt-4 text-center text-sm text-zinc-500">
-            Want it the moment it ships?{' '}
             <PreRegisterButton className="text-cyan-400 hover:underline">
-              Pre-register for launch
-            </PreRegisterButton>
+              Download the free trial
+            </PreRegisterButton>{' '}
+            or{' '}
+            <Link href="/buy" className="text-cyan-400 hover:underline">
+              buy a licence
+            </Link>
             .
           </p>
         </Reveal>

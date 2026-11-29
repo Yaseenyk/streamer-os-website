@@ -139,10 +139,15 @@ export default function AboutPage() {
         <Reveal delay={0.08}>
           <div className="mt-6 max-w-prose space-y-4 leading-relaxed text-slate-300">
             <p>
-              streamerOS has not been released. Version 1.0 for Windows 10 and 11 is
-              planned for February 2027 and there is no public download yet, which is
-              why the download page asks you to pre-register rather than offering an
-              installer. Until launch you can{' '}
+              Version 1.0 for Windows 10 and 11 was released on 29 November 2026.
+              You can{' '}
+              <Link href="/download" className={LINK}>
+                download it
+              </Link>{' '}
+              and run every feature free for 7 days, with no card and no account.
+              The installer is not code-signed yet, so Windows SmartScreen will warn
+              about it; the download page publishes its SHA-256 so you can check the
+              file. If you would rather look first, you can{' '}
               <a href={siteConfig.demoUrl} className={LINK}>
                 try the live demo
               </a>
@@ -159,9 +164,11 @@ export default function AboutPage() {
               numbers.
             </p>
             <p>
-              When it ships it costs $29 once, with a 7-day free trial, because a tool
-              you buy outright owes its answers to you rather than to a renewal date.
-              Details are on the{' '}
+              A licence costs ${siteConfig.licencePrice} once and is yours to keep,
+              because a tool you buy outright owes its answers to you rather than to
+              a renewal date. An optional Care Plan (${siteConfig.carePlanPrice} a
+              year) adds new versions and priority support; it does not auto-renew,
+              and the licence keeps working without it. Details are on the{' '}
               <Link href="/pricing" className={LINK}>
                 pricing page
               </Link>

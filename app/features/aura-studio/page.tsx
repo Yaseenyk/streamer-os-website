@@ -378,8 +378,8 @@ export default function AuraStudioGuidePage() {
 
       <Screenshot
         src="/screenshots/aura.webp"
-        alt="The Aura engine shifting the overlay with the state of the game"
-        caption="The room reacts to the game"
+        alt="The Aura Studio templates board with Starting Soon screens, name lower thirds, a subscriber goal bar and a like-and-subscribe reminder"
+        caption="Scenes and overlays, ready for OBS"
       />
 
       <FeatureFaq items={FAQ_ITEMS} />
@@ -398,13 +398,13 @@ export default function AuraStudioGuidePage() {
               Light that runs on your machine.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Aura Studio ships with streamerOS v1.0 in February 2027, running
+              Aura Studio is in streamerOS v1.0, available now, running
               entirely on your machine with no cloud in the loop.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

@@ -15,9 +15,6 @@ export const metadata: Metadata = {
   description:
     'SAMMI is a free, no-code stream automation toolkit. streamerOS is a paid, ready-made cockpit with local AI chat sentiment. Both run on Windows, side by side.',
   alternates: { canonical: 'https://streamerosai.com/vs/sammi' },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 type Verdict = 'yes' | 'no' | 'partial';
@@ -51,7 +48,7 @@ const ROWS: Row[] = [
   },
   {
     label: 'Platforms it watches',
-    streameros: { verdict: 'partial', note: 'Twitch and YouTube' },
+    streameros: { verdict: 'partial', note: 'YouTube, Twitch and Kick' },
     sammi: { verdict: 'partial', note: 'Twitch and YouTube Live' },
   },
   {
@@ -86,7 +83,7 @@ const ROWS: Row[] = [
   },
   {
     label: 'Proven, with a community behind it',
-    streameros: { verdict: 'no', note: 'Pre-launch — no users yet' },
+    streameros: { verdict: 'no', note: 'New — released 29 Nov 2026' },
     sammi: { verdict: 'yes', note: 'Established, with extensions and guides' },
   },
 ];
@@ -171,7 +168,8 @@ export default function VsSammiPage() {
                 triage, Super Chat revenue, local AI reading the mood of your chat,
                 hype spikes marked for clipping, a searchable archive of every
                 stream, and your OBS scenes — on one screen, on your own PC. It is
-                $29 once, and it has not launched yet.
+                $29 once after a 7-day free trial, and it is new — v1.0 was released
+                on 29 November 2026.
               </p>
               <p className="leading-relaxed">
                 <strong className="text-zinc-200">Or run both.</strong> SAMMI for
@@ -223,8 +221,7 @@ export default function VsSammiPage() {
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-6 text-xs leading-relaxed text-zinc-500">
-              streamerOS launches February 2027; rows describing it reflect v1.0 as
-              built. Rows describing SAMMI reflect what its own site documents and
+              Rows describing streamerOS reflect v1.0, released 29 November 2026. Rows describing SAMMI reflect what its own site documents and
               may change — check sammi.solutions before deciding. streamerOS is not
               affiliated with SAMMI in any way.
             </p>
@@ -259,8 +256,8 @@ export default function VsSammiPage() {
               If you would rather it came assembled
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              streamerOS v1.0 arrives in February 2027. Pre-register and your trial
-              runs three months instead of seven days — and read the{' '}
+              streamerOS v1.0 is out now. Try every feature free for seven days, no
+              card and no account — and read the{' '}
               <Link href="/trust" className="text-cyan-400 hover:underline">
                 trust page
               </Link>{' '}

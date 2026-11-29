@@ -113,9 +113,9 @@ The same steps work for a Twitch VOD: download it from your Video Producer page,
 
 Shorts Factory crops a 16:9 stream recording to vertical 9:16 and encodes an MP4 on your PC. It uses your own hype timeline (from Viral Moments, which marks chat‑velocity spikes while you’re live) so you can jump straight to likely clips, and the Clip Library ranks your recordings by what chat did to help you choose. Exports land in your Shorts workspace folder. It doesn’t upload or post anywhere.
 
-Honest limits: Windows only. It reads chat but never posts to it. It’s $29 once after the trial, not a subscription. Launches February 2027.
+Honest limits: Windows only. It reads chat but never posts to it. It’s $29 once after the trial, not a subscription. Available now.
 
-Two easy next steps: try the live demo in your browser at https://demo.streamerosai.com (nothing to install). Founding members — anyone who pre‑registers at [pre-register](/download) before launch — get the beta first.
+Two easy next steps: try the live demo in your browser at https://demo.streamerosai.com (nothing to install), or [download the free trial](/download) — 7 days, every feature, no card.
 
 ## Frequently Asked Questions
 

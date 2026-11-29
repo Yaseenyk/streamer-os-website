@@ -65,7 +65,7 @@ export default function SoloStreamersPage() {
           'It does not moderate. There are no timeouts, no bans, no auto-mod rules. If you need moderation while you stream alone, you still need a bot or a human — Streamer.bot is free and does this well.',
           'It does not handle alerts, tipping or donation overlays. Keep whatever you already use for those.',
           'It will not talk to your chat when you go quiet. Nothing here fills a silence for you.',
-          'Windows only, and not released until February 2027.',
+          'Windows 10 and 11 only. There is no macOS or Linux build.',
         ],
       }}
       faq={[
@@ -88,7 +88,7 @@ export default function SoloStreamersPage() {
       ]}
       cta={{
         heading: 'Hand the production half over',
-        body: 'streamerOS v1.0 arrives in February 2027 for Windows 10 and 11.',
+        body: 'streamerOS v1.0 is out now for Windows 10 and 11. Try every feature free for 7 days, then $29 once.',
       }}
     />
   );

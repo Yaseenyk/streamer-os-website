@@ -119,11 +119,11 @@ Rules — every one is mandatory:
 4. Close with ONE short section, near the end, on how streamerOS solves this
    problem — the sales point of the post. Tie it to the specific streamerOS
    feature from the KNOWLEDGE BASE that solves the reader's problem, state its
-   honest limits (Windows only, $29 once after the trial, reads chat but never
-   posts to it, launches February 2027), and end that section with two offers:
-   the live demo ({DEMO_URL}, runs in the browser, nothing to install) and that
-   founding members — anyone who pre-registers at /download before launch — get
-   the beta first. Do not mention streamerOS anywhere else in the post.
+   honest limits (Windows 10/11 only, $29 once after a 7-day free trial, reads
+   chat but never posts to it, installer not code-signed yet), and end that
+   section with two offers: the free 7-day trial at /download (every feature, no
+   card, no account) and the live demo ({DEMO_URL}, runs in the browser,
+   nothing to install). Do not mention streamerOS anywhere else in the post.
 5. Every fact about streamerOS must come from the KNOWLEDGE BASE below. Never
    invent a feature, trigger, button name, menu path, number or benchmark. The
    Auto-Hype Director's only triggers are chat velocity and Super Chat amount.
@@ -167,7 +167,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿️]")
 def link_bare_paths(body: str) -> str:
     """Turn bare '/blog/slug' and '/download' text into real links, titled from the post."""
     titles = {f"/blog/{f.stem}": post_title(f) for f in OUT_DIR.glob("*.md")}
-    titles["/download"] = "pre-register"
+    titles["/download"] = "download the free trial"
     def repl(m: re.Match) -> str:
         path = m.group(2)
         return f"{m.group(1)}[{titles.get(path, path)}]({path})" if path in titles else m.group(0)

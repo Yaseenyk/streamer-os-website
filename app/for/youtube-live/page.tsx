@@ -65,8 +65,8 @@ export default function YouTubeLivePage() {
           'Channel statistics such as subscriber count are the one part that does use the YouTube Data API, and only if you add your own key. Without one, you get chat and Super Chats but not channel stats.',
           'It is not a YouTube channel manager. No uploading, no scheduling, no thumbnails published for you, no replying to comments on your VODs.',
           'It reads chat and never posts to it — no bot commands, no auto-replies, no moderation.',
-          'Twitch and YouTube only. Kick is not supported; Streamer.bot is, and it is free.',
-          'Windows only, and not released until February 2027.',
+          'YouTube, Twitch and Kick chat only. Other platforms are not supported.',
+          'Windows 10 and 11 only. There is no macOS or Linux build.',
         ],
       }}
       faq={[
@@ -83,13 +83,13 @@ export default function YouTubeLivePage() {
           a: 'That is what Shorts Factory does, and it runs on your machine rather than uploading your VOD anywhere. Hype spikes are marked while you are live so the moments worth cutting are already flagged, and a 16:9 recording is cropped to 9:16 and encoded locally.',
         },
         {
-          q: 'Does it work with both Twitch and YouTube at once?',
-          a: 'Yes, both are supported. Twitch chat is read over an anonymous, read-only connection, and YouTube chat from the live chat page in your browser. Kick is not supported.',
+          q: 'Does it work with Twitch and YouTube at once?',
+          a: 'Yes. Twitch chat is read over an anonymous, read-only connection, and YouTube chat from the live chat page in your browser. Kick chat is supported too.',
         },
       ]}
       cta={{
         heading: 'Know what the stream made before you close OBS',
-        body: 'streamerOS v1.0 arrives in February 2027 for Windows 10 and 11.',
+        body: 'streamerOS v1.0 is out now for Windows 10 and 11. Try every feature free for 7 days, then $29 once.',
       }}
     />
   );

@@ -10,13 +10,12 @@ interface FooterLink {
 }
 
 // Layout: a brand block on the left (a third of the width) with the one call
-// to action that matters before launch, and four link columns of six to
+// to action (the download), and four link columns of six to
 // eight items on the right. Legal lives in the bottom bar, so no column is a
 // two-link stub and no column is twice the height of its neighbours.
 
-// Free reading first (19 Nov 2026). The app is unreleased, so its pages sit in
-// one column labelled pre-launch; pricing, comparisons and the early-access
-// list are noindex and appear only here, never in the header.
+// v1.0 launched 29 Nov 2026: the app column carries download, pricing and
+// buying alongside the feature pages.
 const GUIDES: FooterLink[] = [
   { label: 'All guides', href: '/blog' },
   { label: 'Streamer’s Playbook', href: '/playbook' },
@@ -33,10 +32,13 @@ const APP: FooterLink[] = [
   { label: 'Live Cockpit', href: '/features/live-cockpit' },
   { label: 'Auto-Hype Director', href: '/features/auto-hype' },
   { label: 'Zero-Cloud Privacy', href: '/features/zero-cloud' },
-  { label: 'Pricing (pre-launch)', href: '/pricing' },
-  { label: 'Compare (pre-launch)', href: '/vs' },
-  { label: 'Founding Streamers (beta)', href: '/streamers' },
-  { label: 'Early-access list', href: '/download' },
+  { label: 'Download free trial', href: '/download' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Buy a licence', href: '/buy' },
+  { label: 'OBS overlays', href: '/obs-overlays' },
+  { label: 'Stream deck alternative', href: '/stream-deck-alternative' },
+  { label: 'Compare', href: '/vs' },
+  { label: 'Founding Streamers', href: '/streamers' },
 ];
 
 const FOR_YOU: FooterLink[] = [
@@ -109,17 +111,17 @@ export default function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-zinc-400">
               Free, sourced guides for Twitch and YouTube streamers: OBS settings, scene switching,
               chat, clips and sponsorships. Written by the developer of streamerOS, a Windows
-              companion app for OBS that is not released yet.
+              companion app for OBS — free for 7 days, then $29 once.
             </p>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
-              streamerOS app · coming February 2027
+              streamerOS v{siteConfig.release.version} · out now
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/download"
                 className="inline-flex items-center rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
-                Join the early-access list
+                Download free trial
               </Link>
               <a href={`mailto:${siteConfig.contactEmail}`} className={linkClass}>
                 {siteConfig.contactEmail}
@@ -130,7 +132,7 @@ export default function Footer() {
           {/* Link columns */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8">
             <FooterColumn title="Guides" links={GUIDES} />
-            <FooterColumn title="App · pre-launch" links={APP} />
+            <FooterColumn title="App" links={APP} />
             <FooterColumn title="For you" links={FOR_YOU} />
             <FooterColumn title="Company" links={COMPANY} />
           </div>

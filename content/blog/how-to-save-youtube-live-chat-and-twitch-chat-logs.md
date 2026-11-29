@@ -65,7 +65,7 @@ Ways to do that:
   stream, so you can search by message or username, label streams, remove a
   single message and export a stream's chat as a file. Nothing is uploaded. It
   records from the moment it is running, so it cannot recover streams from before
-  you started using it. It is a Windows app launching in February 2027 — the
+  you started using it. It is a Windows app, available now — the
   [Chat Archive page](/features/chat-archive) has the details.
 
 ## What to do with saved chat

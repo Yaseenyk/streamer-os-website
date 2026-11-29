@@ -62,7 +62,7 @@ The moment I stopped debugging code and measured the signal, the problem shrank 
 5. **Raise gain in small steps,** and look at the noise as well as the voice.
 6. **Re-test with real speech,** at the volume and distance you will actually use on stream.
 
-streamerOS is a Windows app launching in February 2027, and [Brand Guard](/features/brand-guard) transcribes locally on your PC. The signup box below is the pre-registration list. If you are setting up OBS for the first time, [what streamerOS asks of your PC](/features/performance) is a good place to see how much headroom to leave.
+streamerOS is a Windows app, available now, and [Brand Guard](/features/brand-guard) transcribes locally on your PC. The box below links to the free trial. If you are setting up OBS for the first time, [what streamerOS asks of your PC](/features/performance) is a good place to see how much headroom to leave.
 
 ## Frequently asked questions
 

@@ -29,6 +29,8 @@ interface ContactFormProps {
   messagePlaceholder?: string;
   submitLabel?: string;
   successText?: string;
+  /** Pre-filled message body (e.g. the licence order template on /buy). */
+  defaultMessage?: string;
 }
 
 export default function ContactForm({
@@ -39,6 +41,7 @@ export default function ContactForm({
   messagePlaceholder = 'Tell us more…',
   submitLabel = 'Send message',
   successText = 'Transmission received. We’ll be in touch.',
+  defaultMessage,
 }: ContactFormProps = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -188,6 +191,7 @@ export default function ContactForm({
           rows={5}
           required
           placeholder={messagePlaceholder}
+          defaultValue={defaultMessage}
           className={`${FIELD_CLASS} resize-y`}
         />
       </div>

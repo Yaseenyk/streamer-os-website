@@ -6,7 +6,7 @@ author: "Yaseen Khatib"
 tags: ["Guides", "Local AI", "Ollama", "Privacy"]
 ---
 
-> **Availability:** the local Ollama-backed [AI Sidekick](/features/ai-sidekick), including Creator Memory — facts you ask it to remember, kept on your own disk — ships in the **February 2027 launch build**.
+> **Availability:** the local Ollama-backed [AI Sidekick](/features/ai-sidekick), including Creator Memory — facts you ask it to remember, kept on your own disk — is in **v1.0, released 29 November 2026**.
 
 If you've ever pasted your stream numbers into a chatbot to ask "was that a good night?", you already know the friction. You wait for a reply, you pay per token, and your data takes a trip to a server you'll never see. For something that's supposed to sit next to you while you go live, that's a lot of overhead.
 

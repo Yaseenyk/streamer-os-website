@@ -1,14 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useState, type FormEvent } from 'react';
-import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
-import {
-  SIGNUP_ERROR,
-  submitPreRegistration,
-  submitSignupProfile,
-  type SignupProfile,
-} from '@/lib/preregister';
+import { useState } from 'react';
+import { ArrowRight, Download, ShieldCheck } from 'lucide-react';
+import { submitSignupProfile, type SignupProfile } from '@/lib/preregister';
 
 /**
  * The trust line under every email field. It answers the three objections a
@@ -20,7 +15,7 @@ export function SignupTrustLine({ centered = false }: { centered?: boolean }) {
     <p className={`mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-zinc-400 ${centered ? 'mx-auto max-w-md' : ''}`}>
       <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
       <span>
-        No card, no account. Built by one developer,{' '}
+        Free for 7 days, no card, no account. Built by one developer,{' '}
         <Link href="/about" className="text-zinc-300 underline underline-offset-2">
           Yaseen Khatib
         </Link>
@@ -108,128 +103,51 @@ interface InlineSignupProps {
 }
 
 /**
- * Email capture rendered directly in the page — no modal in the way.
- *
- * The modal costs a click before anyone even sees a field, which is fine for a
- * visitor who already came to sign up but wastes the reader who just finished a
- * guide. Search traffic lands almost entirely on blog posts, so those readers
- * need the field in front of them, in context, at the moment the post pays off.
+ * The end-of-content CTA. Pre-launch this was an email capture for the
+ * pre-registration list; since the v1.0 launch (29 Nov 2026) the product
+ * exists, so it sends readers to the download page instead. Same props as
+ * before so every call site (blog posts, home, download, blog index) keeps
+ * working; `source` is kept for analytics tagging of the click.
  */
 export default function InlineSignup({
   source,
   heading,
   blurb,
-  cta = 'Get the beta',
+  cta = 'Download free trial',
   variant = 'card',
   className = '',
 }: InlineSignupProps) {
   const isBare = variant === 'bare';
-  const fieldId = useId();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [email, setEmail] = useState('');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setErrorMessage(null);
-
-    const formData = new FormData(e.currentTarget);
-    // Honeypot — bots fill this hidden field. Report success without sending.
-    if (formData.get('_gotcha')) {
-      setIsSuccess(true);
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      const value = String(formData.get('email') ?? '');
-      await submitPreRegistration(value, source);
-      setEmail(value);
-      setIsSuccess(true);
-    } catch {
-      setErrorMessage(SIGNUP_ERROR);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const shell = isBare
     ? ''
     : 'rounded-2xl border border-cyan-400/20 bg-[linear-gradient(135deg,rgba(34,211,238,0.07),rgba(168,85,247,0.05))] p-6 sm:p-8';
 
   return (
     <aside className={`${shell} ${className}`.trim()}>
-      {isSuccess ? (
-        <div role="status" className={`flex items-start gap-3 ${isBare ? 'justify-center text-left' : ''}`}>
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/10 text-cyan-300">
-            <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-          </span>
-          <div>
-            <p className="text-base font-semibold text-zinc-100">You’re a founding member.</p>
-            <p className="mt-1 text-sm text-zinc-400">
-              You’ll get the beta before the public launch, a 3-month trial, and a short build-log
-              email about once a month until launch.
-            </p>
-            {email && <SignupProfileQuestion email={email} source={source} />}
-          </div>
-        </div>
-      ) : (
-        <>
-          {heading && (
-            <h2 className="text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl">
-              {heading}
-            </h2>
-          )}
-          {blurb && <p className="mt-2 text-sm leading-relaxed text-zinc-400">{blurb}</p>}
-
-          <form onSubmit={handleSubmit} data-clarity-mask="true" className={heading || blurb ? 'mt-5' : ''}>
-            {/* Honeypot: hidden from humans, bots tend to fill it in. */}
-            <input
-              type="text"
-              name="_gotcha"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              style={{ display: 'none' }}
-            />
-
-            {errorMessage && (
-              <p
-                role="alert"
-                className="mb-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300"
-              >
-                {errorMessage}
-              </p>
-            )}
-
-            <div className={`flex flex-col gap-2.5 sm:flex-row ${isBare ? 'mx-auto max-w-md' : ''}`}>
-              <label htmlFor={fieldId} className="sr-only">
-                Email address
-              </label>
-              <input
-                id={fieldId}
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-white/10 bg-[#05070A]/60 px-3.5 py-3 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-colors focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60 ${INTERACTIVE}`}
-              >
-                {isSubmitting ? 'Joining…' : cta}
-                {!isSubmitting && <ArrowRight className="h-4 w-4" aria-hidden />}
-              </button>
-            </div>
-
-            <SignupTrustLine centered={isBare} />
-          </form>
-        </>
+      {heading && (
+        <h2 className="text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl">{heading}</h2>
       )}
+      {blurb && <p className="mt-2 text-sm leading-relaxed text-zinc-400">{blurb}</p>}
+
+      <div className={`flex flex-col gap-2.5 sm:flex-row ${heading || blurb ? 'mt-5' : ''} ${isBare ? 'justify-center' : ''}`}>
+        <Link
+          href="/download"
+          data-cta-source={source}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300 ${INTERACTIVE}`}
+        >
+          <Download className="h-4 w-4" aria-hidden />
+          {cta}
+        </Link>
+        <Link
+          href="/pricing"
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-100 transition hover:border-white/30 hover:bg-white/5 ${INTERACTIVE}`}
+        >
+          $29 once to keep it
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+
+      <SignupTrustLine centered={isBare} />
     </aside>
   );
 }

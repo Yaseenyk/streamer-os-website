@@ -15,9 +15,6 @@ export const metadata: Metadata = {
     'Streamlabs needs an account and runs on the cloud. streamerOS runs entirely ' +
     'on your PC for $29 once. An honest comparison, including what you give up.',
   alternates: { canonical: `${SITE_URL}/vs/streamlabs` },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 const FAQ_ITEMS: FaqEntry[] = [
@@ -35,7 +32,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Is streamerOS cheaper than Streamlabs Ultra?',
-    a: 'It is a different model rather than a cheaper tier. streamerOS is $29 paid once, with no renewal. A subscription costs less on day one and more every month after that, and it stops working when you stop paying. streamerOS does not.',
+    a: 'It is a different model rather than a cheaper tier. streamerOS is $29 paid once, with no renewal. A subscription costs less on day one and more every month after that, and it stops working when you stop paying. streamerOS does not: the optional Care Plan ($100 a year, for new versions and priority support) never auto-renews, and the licence keeps working without it.',
   },
   {
     q: 'What does Streamlabs do that streamerOS does not?',
@@ -238,8 +235,7 @@ export default function VsStreamlabsPage() {
               , the free, more established automation toolkit.
             </p>
             <p className="mt-3 text-xs text-zinc-500">
-              streamerOS launches February 2027; rows describing it reflect v1.0 as
-              built. Streamlabs rows describe its published product model and may
+              Rows describing streamerOS reflect v1.0, released 29 November 2026. Streamlabs rows describe its published product model and may
               change — check their site before deciding on price.
             </p>
           </Reveal>
@@ -324,13 +320,13 @@ export default function VsStreamlabsPage() {
               Try it against your own Task Manager.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Pre-register before the February 2027 launch and the trial runs three months
-              instead of seven days — long enough to decide properly. Then $29 once.
+              The trial runs seven days with every feature, no card and no account —
+              stream with it and watch the numbers yourself. Then $29 once.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4">
               <LaunchBadge />
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
             </div>

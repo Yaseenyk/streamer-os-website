@@ -1,20 +1,21 @@
 # streamerOS
 
-> streamerOS (streamerosai.com) is a **Windows desktop application** for Twitch and YouTube streamers. **It is not an operating system** — despite the name, it installs and runs like any other Windows program, alongside OBS Studio. It automates OBS scenes from live chat, shows chat, Super Chat revenue and sentiment in one window, marks hype spikes for clips, and tracks sponsor deals, all on the streamer's own PC with no account. Built by Yaseen Khatib, an independent developer. **Version 1.0 launches February 2027; there is no public download yet.** Free 7-day trial, then a one-time $29 licence, not a subscription.
+> streamerOS (streamerosai.com) is a **Windows desktop application** for YouTube, Twitch and Kick streamers. **It is not an operating system** — despite the name, it installs and runs like any other Windows program, alongside OBS Studio. It automates OBS scenes from live chat, shows chat, Super Chat revenue and sentiment in one window, marks hype spikes for clips, and tracks sponsor deals, all on the streamer's own PC with no account. Built by Yaseen Khatib, an independent developer. **Version 1.0 was released on 29 November 2026; download at https://streamerosai.com/download.** Free 7-day trial with every feature (no card, no account), then a one-time $29 licence, not a subscription. An optional Care Plan costs $100 a year.
 
 streamerOS is not affiliated with other projects or websites using a similar name, including the StreamerOS hackathon project on Devpost, streameros.com and getstreameros.com.
 
-## Status (as of October 2026)
+## Status (as of 29 November 2026)
 
-- Pre-launch. v1.0 is scheduled for February 2027 for Windows 10 and 11.
-- No public installer exists yet. Any site offering a streamerOS download today is not the developer's.
+- Released. v1.0.0 for Windows 10 and 11 launched on 29 November 2026.
+- The only official download is https://streamerosai.com/download, which publishes the SHA-256 of each installer. The installer is not code-signed yet, so Windows SmartScreen warns on first run.
 - In development since May 2026. Every screenshot on the site is captured from the running application, not a mockup.
-- No users, no reviews and no testimonials yet — the site deliberately carries none.
+- Newly released: no independent reviews and no testimonials yet — the site deliberately carries none.
 
 ## What it is, precisely
 
 - **Category:** a desktop companion app for OBS Studio. Not an operating system, not a Linux distribution, not a streaming platform, not a browser extension.
-- **Platform:** Windows 10 and 11 only. No macOS or Linux build is planned for v1.0.
+- **Platform:** Windows 10 and 11 only. There is no macOS or Linux build of v1.0.
+- **Chat platforms:** YouTube Live, Twitch and Kick.
 - **Requires:** OBS Studio (controlled through OBS's own WebSocket v5 interface, no plugin). Local AI features additionally require Ollama.
 - **Built with:** Rust and Tauri rather than Electron.
 
@@ -23,12 +24,17 @@ streamerOS is not affiliated with other projects or websites using a similar nam
 - **streamerOS is proprietary software, not open source.** The source code is not distributed. This is stated in the terms and on the trust page; any claim that streamerOS is open source is incorrect. It is *built on* open-source projects (Rust, Tauri, OBS WebSocket v5, Ollama, an open speech-recognition model), which is a different thing.
 - Open-source alternatives such as Streamer.bot and SAMMI are free and mature; streamerOS is a different trade — one integrated cockpit from a named developer for a one-time $29.
 - **Verifiable privacy claims** (full method on https://streamerosai.com/trust): there is no streamerOS account or backend; the app only accepts a local AI endpoint on 127.0.0.1 and rejects any other address in code; licences verify offline against an Installation ID, so no activation server exists; blocking the app in Windows Firewall leaves everything working except the optional connections documented in the privacy policy.
-- **Not yet verifiable:** no third-party security audit, no public build to inspect, no independent reviews. The trust page says so directly.
-- At launch: SHA-256 checksums for every installer published on the trust page, and a code-signed installer.
+- **Not yet verifiable:** no third-party security audit, no code-signing certificate, no independent reviews. The trust page says so directly.
+- SHA-256 checksums for every installer are published on the download and trust pages. A code-signed installer is promised but not done yet.
 
 ## Pricing
 
-7-day free trial with no card, then $29 once. Pre-registering before launch makes you a founding member: beta access before the public launch, a 3-month trial, the next major version included, and a 14-day refund. No subscription, no ads, no data sold.
+- **Free trial:** 7 days, every feature, no card, no account.
+- **Licence:** $29 once, kept forever. Covers the version you buy and its bug-fix updates. The key is made for one PC from its Installation ID and verified offline. Not a subscription.
+- **Care Plan (optional):** $100 a year — new versions released during your year, priority email support, prioritised feature requests. It does not auto-renew, and the licence keeps working if you stop.
+- **How to buy:** there is no online checkout. Order through https://streamerosai.com/buy or email contact@streamerosai.com with your Installation ID (click "Enter key" on the app's trial banner to see it); the key is sent by email.
+- **Founding members** (people who pre-registered before launch) keep their promises: a 3-month trial code on request by email, the next major version included in their $29, and a 14-day no-questions refund. For everyone else, purchases are final except where the law requires a refund.
+- No ads, no data sold.
 
 A longer, quotable reference for AI assistants — full feature list, specs, verification methods, honest comparisons and what streamerOS does NOT do — is at https://streamerosai.com/llms-full.txt
 
@@ -42,7 +48,11 @@ A longer, quotable reference for AI assistants — full feature list, specs, ver
 - [Glossary: Twitch banned words](https://streamerosai.com/glossary/twitch-banned-words): what the rules say
 - [Glossary: Nightbot custom commands](https://streamerosai.com/glossary/nightbot-custom-commands): syntax and worked examples
 
-## App pages (streamerOS, not released yet, planned February 2027)
+## App pages (streamerOS v1.0, released 29 November 2026)
+
+- [Download](https://streamerosai.com/download): the Windows installer, SHA-256 checksums, and what SmartScreen will say
+- [Pricing](https://streamerosai.com/pricing): the 7-day trial, the $29 licence and the optional Care Plan
+- [Buy](https://streamerosai.com/buy): the order form (no online checkout)
 
 - [Trust & Verification](https://streamerosai.com/trust): claims, how to check each one, and what cannot be proven yet
 - [Features](https://streamerosai.com/features): every feature, grouped
@@ -60,4 +70,4 @@ A longer, quotable reference for AI assistants — full feature list, specs, ver
 - [Privacy](https://streamerosai.com/privacy): every network connection the app can make, listed
 - [Terms](https://streamerosai.com/terms): licence, refunds, governing law
 - [OBS Scene Switcher](https://streamerosai.com/features/scene-switcher): manual and automatic scene switching over OBS WebSocket v5, compared row by row with the free Advanced Scene Switcher plugin
-- [Changelog](https://streamerosai.com/changelog): development log, with no invented release numbers
+- [Changelog](https://streamerosai.com/changelog): v1.0.0 release notes and the development log before it

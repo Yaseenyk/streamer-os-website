@@ -59,7 +59,7 @@ If OBS shows the warning about encoding being overloaded, [this fix guide](/blog
 5. **Log CPU and memory during a long run.** Twenty minutes of data beat a gut feeling.
 6. **Fix the cause, not the symptom.** Capping the stall made it better; batching the work made it right.
 
-streamerOS reads one chat source at a time, on your machine, and launches in February 2027. The signup box below is the pre-registration list, and the [performance page](/features/performance) states the CPU figures I am willing to publish.
+streamerOS reads one chat source at a time, on your machine, and is available now. The box below links to the free trial, and the [performance page](/features/performance) states the CPU figures I am willing to publish.
 
 ## Frequently asked questions
 

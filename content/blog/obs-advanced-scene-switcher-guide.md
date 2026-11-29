@@ -113,10 +113,9 @@ set, for Twitch and YouTube (YouTube without an API key). It runs on your PC nex
 to OBS and works alongside Advanced Scene Switcher — keep the plugin for your
 machine-side rules; the row-by-row comparison is on the
 [OBS scene switcher page](/features/scene-switcher). It is Windows-only, $29 once after a free trial, and it reads
-chat but never posts to it; it launches in February 2027. You can
-[try the live demo](https://demo.streamerosai.com) in your browser now, and
-founding members — everyone who [pre-registers](/download) before launch — get
-the beta first.
+chat but never posts to it; it is available now. You can
+[try the live demo](https://demo.streamerosai.com) in your browser, or
+[download the free trial](/download) — 7 days, every feature, no card.
 
 ## Frequently Asked Questions
 

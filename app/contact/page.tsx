@@ -25,7 +25,8 @@ export default function ContactPage() {
           <p className={P}>
             One person. streamerOS has no company support desk, so messages are read
             and answered by the developer, Yaseen Khatib, when he is at his desk in
-            India (UTC+5:30). There is no promised response time; if you have not
+            India (UTC+5:30). Care Plan holders are answered first, but there is no
+            promised response time for anyone; if you have not
             heard back after a week, write again, because spam filters do eat
             replies. Everything is also described on the{' '}
             <Link href="/about" className={A}>
@@ -37,6 +38,16 @@ export default function ContactPage() {
         <div>
           <h2 className={H2}>What to write about</h2>
           <ul className={LI}>
+            <li>
+              <strong className="text-zinc-200">Buying a licence.</strong> There is
+              no online checkout. Use the{' '}
+              <Link href="/buy" className={A}>
+                order form
+              </Link>{' '}
+              or email, and include your Installation ID — click &ldquo;Enter
+              key&rdquo; on the app&apos;s trial banner to see it. The key comes back
+              by email.
+            </li>
             <li>
               <strong className="text-zinc-200">Pricing, licensing and refunds.</strong>{' '}
               The{' '}
@@ -52,7 +63,8 @@ export default function ContactPage() {
             <li>
               <strong className="text-zinc-200">Bug reports.</strong> Say what you
               did, what you expected, what happened, your Windows version and OBS
-              version, and whether it is the live demo or a pre-release build. A
+              version, and whether it is the live demo or the installed app (and which
+              version — it is shown in the app). A
               screenshot helps.
             </li>
             <li>
@@ -62,7 +74,7 @@ export default function ContactPage() {
             </li>
             <li>
               <strong className="text-zinc-200">Privacy requests.</strong> To remove
-              a pre-registration or ask what is held about you, write from the email
+              your email from our list or ask what is held about you, write from the email
               address in question. See the{' '}
               <Link href="/privacy" className={A}>
                 privacy policy
@@ -70,8 +82,8 @@ export default function ContactPage() {
               .
             </li>
             <li>
-              <strong className="text-zinc-200">Beta access.</strong> Working
-              streamers can apply on the{' '}
+              <strong className="text-zinc-200">A free licence for feedback.</strong>{' '}
+              Working streamers can apply on the{' '}
               <Link href="/streamers" className={A}>
                 Founding Streamers page
               </Link>

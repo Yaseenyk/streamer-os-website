@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   description:
     'How streamerOS compares with Streamlabs, Streamer.bot, SAMMI, Firebot, Mix It Up and VPE, including where each one is the better choice.',
   alternates: { canonical: 'https://streamerosai.com/vs' },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 interface Comparison {
@@ -43,7 +40,7 @@ const COMPARISONS: Comparison[] = [
     summary:
       'A free automation toolkit you build with, against a cockpit that arrives assembled.',
     theirStrength:
-      'Streamer.bot wins on custom automation: free, established, Kick support, Stream Deck, and C# when you need it.',
+      'Streamer.bot wins on custom automation: free, established, a chat bot that posts, Stream Deck, and C# when you need it.',
   },
   {
     name: 'streamerOS vs SAMMI',
@@ -119,7 +116,7 @@ const UNRELATED: Unrelated[] = [
 const FAQ_ITEMS: FaqEntry[] = [
   {
     q: 'Which StreamerOS is this?',
-    a: 'This is streamerOS at streamerosai.com: a Windows desktop app for Twitch and YouTube streamers that automates OBS from live chat, built by Yaseen Khatib, launching February 2027. It is not the StreamerOS hackathon project on Devpost, not streameros.com, and not getstreameros.com. Those are separate projects by other people and are not affiliated with this one.',
+    a: 'This is streamerOS at streamerosai.com: a Windows desktop app for YouTube, Twitch and Kick streamers that automates OBS from live chat, built by Yaseen Khatib, released on 29 November 2026. It is not the StreamerOS hackathon project on Devpost, not streameros.com, and not getstreameros.com. Those are separate projects by other people and are not affiliated with this one.',
   },
   {
     q: 'Is streamerOS an operating system?',
@@ -127,7 +124,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'What is the best free alternative to streamerOS?',
-    a: 'Streamer.bot and SAMMI are both free, both run locally on Windows and both control OBS. Streamer.bot is the stronger choice for custom automation and also covers Kick; SAMMI is a no-code builder for decks and buttons. Neither offers local AI chat sentiment, a searchable chat archive or hype-ranked clip tooling, which is where streamerOS differs.',
+    a: 'Streamer.bot and SAMMI are both free, both run locally on Windows and both control OBS. Streamer.bot is the stronger choice for custom automation and can post to chat; SAMMI is a no-code builder for decks and buttons. Neither offers local AI chat sentiment, a searchable chat archive or hype-ranked clip tooling, which is where streamerOS differs.',
   },
 ];
 
@@ -234,7 +231,7 @@ export default function VsIndexPage() {
               <strong className="text-zinc-200">
                 streamerOS is the Windows desktop app at streamerosai.com
               </strong>
-              , built by Yaseen Khatib and launching in February 2027. It is not
+              , built by Yaseen Khatib and released on 29 November 2026. It is not
               affiliated with, endorsed by or connected to any of the following,
               and nothing here is a criticism of them — they are simply different
               things with similar names.
@@ -255,9 +252,12 @@ export default function VsIndexPage() {
           </div>
           <Reveal delay={0.2}>
             <p className="mt-6 text-sm leading-relaxed text-zinc-500">
-              There is no public streamerOS download before February 2027. If a
-              site offers you a streamerOS installer today, it did not come from
-              us — see the{' '}
+              The only official streamerOS download is on the{' '}
+              <Link href="/download" className="text-cyan-400 hover:underline">
+                download page
+              </Link>
+              , which publishes each installer&apos;s SHA-256. If another site
+              offers you a streamerOS installer, it did not come from us — see the{' '}
               <Link href="/trust" className="text-cyan-400 hover:underline">
                 trust page
               </Link>
@@ -294,8 +294,8 @@ export default function VsIndexPage() {
               Still think it is the one you want?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Pre-register and your trial runs three months instead of seven days
-              when streamerOS launches in February 2027.
+              Try every feature free for seven days — no card, no account — then
+              decide. If it is not the one, nothing is charged.
             </p>
             <div className="mt-8 flex justify-center">
               <PreRegisterButton />

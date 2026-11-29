@@ -54,7 +54,7 @@ If you use the Advanced Scene Switcher plugin, our [macro guide](/blog/obs-advan
 5. **Read the log before the settings.** Two lines in a log told me more than an hour of clicking.
 6. **Expect revert logic to need the same test:** trigger, hold, end, and watch for the scene to return.
 
-streamerOS does this switching from chat speed, locally, over OBS's WebSocket connection. It is a Windows app launching in February 2027; the [OBS Bridge page](/features/obs-bridge) explains the connection and the signup box below is the pre-registration list. It reads one chat source at a time, which is worth knowing before you build a setup around it.
+streamerOS does this switching from chat speed, locally, over OBS's WebSocket connection. It is a Windows app, available now; the [OBS Bridge page](/features/obs-bridge) explains the connection and the box below links to the free trial. It reads one chat source at a time, which is worth knowing before you build a setup around it.
 
 ## Frequently asked questions
 

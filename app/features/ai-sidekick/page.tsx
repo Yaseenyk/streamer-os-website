@@ -596,13 +596,13 @@ export default function AiSidekickGuidePage() {
               An assistant that never leaves your PC.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              The AI Sidekick ships at launch in streamerOS, running on the local
-              AI engine on your own hardware. Free for 7 days, then $29 once.
+              The AI Sidekick is in streamerOS v1.0, available now, running on the
+              local AI engine on your own hardware. Free for 7 days, then $29 once.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

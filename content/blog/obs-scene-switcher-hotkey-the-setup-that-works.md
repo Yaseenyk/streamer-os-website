@@ -81,7 +81,7 @@ Hotkeys are perfect for deliberate cuts and when timing is part of your style. A
 ## How streamerOS helps with scene switching (Windows only)
 streamerOS sits next to OBS on Windows 10/11 and controls scenes over OBS WebSocket v5. In its live cockpit, your OBS scenes show up with the live one highlighted, and one click switches — no extra dock. Its Auto-Hype Director can also switch scenes automatically on two honest triggers you set: chat velocity or Super Chat amount. The app reads your chat locally and never posts to it.
 
-Limits and details: Windows only; launches February 2027. After the trial, a licence is $29 one time — not a subscription. Want to see it first? Try the live demo in your browser at https://demo.streamerosai.com. Founding members — anyone who pre-registers at [pre-register](/download) before launch — get the beta first.
+Limits and details: Windows only; available now. After the trial, a licence is $29 one time — not a subscription. Want to see it first? Try the live demo in your browser at https://demo.streamerosai.com, or [download the free trial](/download).
 
 ## Frequently Asked Questions
 

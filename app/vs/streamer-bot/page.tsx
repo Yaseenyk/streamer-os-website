@@ -17,9 +17,6 @@ export const metadata: Metadata = {
   description:
     'Streamer.bot is a free automation toolkit you build with. streamerOS is a paid, ready-made cockpit with local AI chat sentiment. Both run locally, together.',
   alternates: { canonical: 'https://streamerosai.com/vs/streamer-bot' },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 type Verdict = 'yes' | 'no' | 'partial';
@@ -53,8 +50,8 @@ const ROWS: Row[] = [
   },
   {
     label: 'Platforms it watches',
-    streameros: { verdict: 'partial', note: 'Twitch and YouTube' },
-    streamerbot: { verdict: 'yes', note: 'Twitch, YouTube and Kick' },
+    streameros: { verdict: 'yes', note: 'YouTube, Twitch and Kick (read-only)' },
+    streamerbot: { verdict: 'yes', note: 'Twitch, YouTube, Kick and more' },
   },
   {
     label: 'Controls OBS without plugins',
@@ -88,7 +85,7 @@ const ROWS: Row[] = [
   },
   {
     label: 'Proven, with a community behind it',
-    streameros: { verdict: 'no', note: 'Pre-launch — no users yet' },
+    streameros: { verdict: 'no', note: 'New — released 29 Nov 2026' },
     streamerbot: { verdict: 'yes', note: 'Established, with years of users and guides' },
   },
 ];
@@ -96,7 +93,7 @@ const ROWS: Row[] = [
 const FAQ_ITEMS: FaqEntry[] = [
   {
     q: 'Is Streamer.bot better than streamerOS?',
-    a: 'For custom automation, Streamer.bot is the stronger and safer choice today: it is free, established, supports Twitch, YouTube and Kick, and lets you write C# for anything it does not do out of the box. streamerOS is for a different person — someone who wants chat sentiment, revenue, clips and OBS control already assembled on one screen rather than built by hand, and who has not launched yet so has no community to lean on.',
+    a: 'For custom automation, Streamer.bot is the stronger and safer choice today: it is free, established, supports Twitch, YouTube, Kick and more, and lets you write C# for anything it does not do out of the box. streamerOS is for a different person — someone who wants chat sentiment, revenue, clips and OBS control already assembled on one screen rather than built by hand, and accepts that a product released on 29 November 2026 has no community to lean on yet.',
   },
   {
     q: 'Can I use streamerOS and Streamer.bot together?',
@@ -169,8 +166,8 @@ export default function VsStreamerBotPage() {
               <p className="leading-relaxed">
                 <strong className="text-zinc-200">Pick Streamer.bot</strong> if you
                 want to build your own automation and have it do precisely what you
-                imagine. It is free, it has been doing this for years, it covers
-                Kick as well as Twitch and YouTube, it drives an Elgato Stream Deck,
+                imagine. It is free, it has been doing this for years, it can post
+                to chat as a bot, it drives an Elgato Stream Deck,
                 and when it cannot do something you can write C# until it can. For
                 trigger-and-action automation it is the better tool, and we are not
                 going to pretend otherwise.
@@ -181,8 +178,8 @@ export default function VsStreamerBotPage() {
                 triage, Super Chat revenue, local AI reading your chat&apos;s mood,
                 hype spikes marked for clipping, a searchable archive of every
                 stream and your OBS scenes, on one screen. The trade is that it
-                costs $29 once, does less outside that lane, and has not launched
-                yet.
+                costs $29 once, does less outside that lane, and is new — v1.0 was
+                released on 29 November 2026.
               </p>
               <p className="leading-relaxed">
                 <strong className="text-zinc-200">Or run both.</strong> They are
@@ -238,8 +235,7 @@ export default function VsStreamerBotPage() {
 
           <Reveal delay={0.15}>
             <p className="mt-6 text-xs leading-relaxed text-zinc-500">
-              streamerOS launches February 2027; rows describing it reflect v1.0 as
-              built. Rows describing Streamer.bot reflect what its own site
+              Rows describing streamerOS reflect v1.0, released 29 November 2026. Rows describing Streamer.bot reflect what its own site
               documents and may change — check streamer.bot before deciding.
               streamerOS is not affiliated with Streamer.bot in any way.
             </p>
@@ -276,8 +272,8 @@ export default function VsStreamerBotPage() {
               If the assembled version is what you want
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              streamerOS v1.0 arrives in February 2027. Pre-register and your trial
-              runs three months instead of seven days — and read the{' '}
+              streamerOS v1.0 is out now. Try every feature free for seven days, no
+              card and no account — and read the{' '}
               <Link href="/trust" className="text-cyan-400 hover:underline">
                 trust page
               </Link>{' '}

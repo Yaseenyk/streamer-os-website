@@ -47,7 +47,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Is 1.8% CPU measured or estimated?',
-    a: 'The 1.8% is a sustained CPU figure recorded on the developer’s own RTX 3060 test PC, for the core app only. It is one machine measured by one person, not an independent audit. The formal capture in the developer’s RTX 3060 benchmark, defined in the project’s benchmark protocol, is part of the pre-launch checklist and its result will be published whichever way it comes out. Idle-desktop numbers are meaningless for a streaming tool, which is why the protocol requires a game running.',
+    a: 'The 1.8% is a sustained CPU figure recorded on the developer’s own RTX 3060 test PC, for the core app only. It is one machine measured by one person, not an independent audit. The formal capture in the developer’s RTX 3060 benchmark, defined in the project’s benchmark protocol, has not been published yet; its result will be published whichever way it comes out. Idle-desktop numbers are meaningless for a streaming tool, which is why the protocol requires a game running.',
   },
 ];
 
@@ -274,7 +274,7 @@ export default function PerformanceGuidePage() {
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

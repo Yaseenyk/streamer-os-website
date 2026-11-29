@@ -68,7 +68,7 @@ export default function FeaturesPage() {
               {FEATURE_COUNT} tools in one lightweight Windows app — a live chat
               cockpit, OBS automation, hype-ranked clips and Shorts, a local AI that
               acts for you, overlays and sponsor tooling. Every one of them runs on
-              your PC, and every one ships in the February 2027 launch build.
+              your PC, and every one is in v1.0, available now.
             </p>
           </Reveal>
           <Reveal delay={0.22}>
@@ -89,7 +89,7 @@ export default function FeaturesPage() {
 
       <ScreenshotStrip
         heading="Not a mockup. This is the build."
-        blurb="Every screen here is a capture of streamerOS running on Windows — the same cockpit that ships in February 2027."
+        blurb="Every screen here is a capture of streamerOS running on Windows — the same cockpit you download today."
         shots={[
           SHOTS.dashboard,
           SHOTS.autoDirector,
@@ -211,13 +211,13 @@ export default function FeaturesPage() {
               See it run on your machine.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Free for 7 days with every feature, then $29 once. Pre-register for the
-              launch and your trial runs three months instead.
+              Free for 7 days with every feature — no card, no account — then $29
+              once, kept forever.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4">
               <LaunchBadge />
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
             </div>

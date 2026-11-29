@@ -365,8 +365,8 @@ export default async function BlogPostPage({ params }: { params: PageParams }) {
           claims hold up, and what the free alternatives are. */}
       <Reveal>
         <p className="mt-6 text-center text-sm leading-relaxed text-zinc-400">
-          streamerOS is a Windows desktop app for Twitch and YouTube streamers,
-          launching February 2027 —{' '}
+          streamerOS is a Windows desktop app for YouTube, Twitch and Kick
+          streamers, out now with a 7-day free trial —{' '}
           <Link href="/pricing" className="text-cyan-400 underline underline-offset-2">
             what it costs
           </Link>

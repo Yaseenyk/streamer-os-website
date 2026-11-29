@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, faqPageJsonLd, type FaqEntry } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
 
 // This page exists because streamerOS asks for money and for access to a
-// streamer's machine before anyone can inspect a build — and because the
+// streamer's machine from a brand-new, unsigned installer — and because the
 // product is not open source, so "read the code" is not an answer we can give.
 // Everything here is either checkable by the reader on their own PC or marked
 // plainly as a promise we have not kept yet. Nothing on this page may describe
@@ -75,7 +75,7 @@ const NEVER = [
   'No cloud backend that receives your chat, microphone audio, OBS layout or stream statistics.',
   'No analytics SDK, crash reporter or usage tracking inside the application.',
   'No advertising, no data brokers, and nothing about you offered for sale — not now, and not as a later change of policy.',
-  'No subscription, no auto-renewal, and no card stored to start a trial.',
+  'No subscription required: the licence is one-time, the optional Care Plan never auto-renews, and no card is needed to start a trial.',
   'No background service that keeps running after you close the app.',
 ];
 
@@ -94,7 +94,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Is the installer signed, and can I verify the download?',
-    a: 'There is no public build yet — streamerOS v1.0 launches in February 2027. When it ships, the SHA-256 checksum of every installer will be published on this page so you can verify the file you downloaded is the file we built. Until a code-signing certificate is in place, Windows SmartScreen may warn about the installer because it is new, and we would rather say so here than have you discover it mid-install.',
+    a: 'Not signed yet. streamerOS v1.0 was released on 29 November 2026, and the SHA-256 checksum of every installer is published on this page and on the download page so you can verify the file you downloaded is the file we built. Until a code-signing certificate is in place, Windows SmartScreen will warn about the installer because it is new and unsigned, and we would rather say so here than have you discover it mid-install.',
   },
   {
     q: 'Who builds streamerOS?',
@@ -122,7 +122,7 @@ export default function TrustPage() {
         take that on faith. It sets out what the app does, what it never does,
         how to check each claim yourself — and what we cannot prove yet.
       </p>
-      <p className="mt-3 text-sm text-zinc-500">Last updated: October 10, 2026</p>
+      <p className="mt-3 text-sm text-zinc-500">Last updated: November 29, 2026</p>
 
       <div className="mt-14 space-y-14">
         <Reveal>
@@ -134,15 +134,18 @@ export default function TrustPage() {
             </p>
             <ul className={LI}>
               <li>
-                <strong className="text-zinc-200">streamerOS has not launched.</strong>{' '}
-                v1.0 is scheduled for <strong className="text-zinc-200">February 2027</strong>,
+                <strong className="text-zinc-200">v1.0 launched on 29 November 2026</strong>,
                 for Windows 10 and 11.
               </li>
               <li>
-                <strong className="text-zinc-200">There is no public download yet.</strong>{' '}
-                Anything offering a streamerOS installer today is not from us.
-                The only thing this site collects right now is an email address
-                for launch day.
+                <strong className="text-zinc-200">The only official download is on this site.</strong>{' '}
+                The{' '}
+                <Link href="/download" className="text-cyan-400 hover:underline">
+                  download page
+                </Link>{' '}
+                is the one source; a streamerOS installer offered anywhere else is
+                not from us. The installer is not code-signed yet, so check its
+                checksum (below) before you run it.
               </li>
               <li>
                 <strong className="text-zinc-200">It is a desktop app, not an operating system.</strong>{' '}
@@ -260,15 +263,38 @@ export default function TrustPage() {
 
         <Reveal>
           <section>
-            <h2 className={H2}>What we commit to at launch</h2>
+            <h2 className={H2}>Verify the installer</h2>
             <p className={P}>
-              These have not happened yet. They are promises, listed here so you
-              can hold us to them:
+              SHA-256 checksums for streamerOS v{siteConfig.release.version}{' '}
+              (released {siteConfig.release.date}). In PowerShell, run{' '}
+              <code className="font-mono text-zinc-300">Get-FileHash .\&lt;file&gt;</code>{' '}
+              on the file you downloaded and compare the result with the line below.
+              If it does not match, do not run it.
+            </p>
+            <dl className="mt-4 space-y-3 text-sm">
+              <div>
+                <dt className="text-zinc-300">Setup (.exe)</dt>
+                <dd className="mt-1 break-all font-mono text-xs text-zinc-400">{siteConfig.release.sha256Exe}</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-300">Windows Installer (.msi)</dt>
+                <dd className="mt-1 break-all font-mono text-xs text-zinc-400">{siteConfig.release.sha256Msi}</dd>
+              </div>
+            </dl>
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section>
+            <h2 className={H2}>What we still commit to</h2>
+            <p className={P}>
+              Some of these are not done yet. They are promises, listed here so
+              you can hold us to them:
             </p>
             <ul className="mt-5 space-y-3">
               {[
-                'The SHA-256 checksum of every installer published on this page, so you can verify the file you downloaded.',
-                'A code-signed installer, so Windows can show you who published it.',
+                'The SHA-256 checksum of every installer published on this page and the download page, for every release.',
+                'A code-signed installer, so Windows can show you who published it. Not done yet: v1.0 is unsigned.',
                 'Release notes for every version, including anything that changes what the app connects to.',
                 'This page updated in the same release as any change to the list above — not afterwards.',
               ].map((line) => (
@@ -296,14 +322,16 @@ export default function TrustPage() {
                 written to work without trusting us.
               </li>
               <li>
-                <strong className="text-zinc-200">No public build to inspect.</strong>{' '}
-                Until February 2027 there is nothing for you — or a security
-                researcher, or VirusTotal — to examine.
+                <strong className="text-zinc-200">No code-signing certificate yet.</strong>{' '}
+                The v1.0 installer is unsigned, so Windows cannot tell you who
+                published it. The checksums above are the substitute; you can also
+                upload the installer to VirusTotal before running it.
               </li>
               <li>
                 <strong className="text-zinc-200">No independent reviews, and no user testimonials.</strong>{' '}
-                The product has no users yet. You will not find invented quotes
-                from streamers on this site, because there are none to quote.
+                v1.0 only launched on 29 November 2026. You will not find invented
+                quotes from streamers on this site, and we will not add any we
+                cannot attribute.
               </li>
               <li>
                 <strong className="text-zinc-200">One developer.</strong> Support
@@ -313,7 +341,7 @@ export default function TrustPage() {
               </li>
               <li>
                 <strong className="text-zinc-200">Windows only.</strong> There is
-                no macOS or Linux build, and none planned for v1.0.
+                no macOS or Linux build of v1.0.
               </li>
             </ul>
           </section>
@@ -324,8 +352,8 @@ export default function TrustPage() {
             <h2 className={H2}>Money</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {[
-                { icon: Scale, title: '$29, once', body: 'A one-time licence. Not a subscription, no renewal, no price that climbs later.' },
-                { icon: Wrench, title: 'Trial first', body: 'Seven days with every feature and no card — three months if you pre-register before launch.' },
+                { icon: Scale, title: `$${siteConfig.licencePrice}, once`, body: `A one-time licence you keep. Not a subscription. An optional Care Plan ($${siteConfig.carePlanPrice} a year) adds new versions and priority support; it never auto-renews.` },
+                { icon: Wrench, title: 'Trial first', body: 'Seven days with every feature, no card and no account.' },
               ].map((card) => (
                 <div
                   key={card.title}
@@ -340,7 +368,8 @@ export default function TrustPage() {
             <p className={P}>
               You run the whole product before paying anything, so purchases are
               final except where the law that applies to you says otherwise —
-              and if something is wrong, write to us. The{' '}
+              and if something is wrong, write to us. Founding members, who
+              pre-registered before launch, keep their 14-day no-questions refund. The{' '}
               <Link href="/terms" className="text-cyan-400 hover:underline">
                 terms
               </Link>{' '}

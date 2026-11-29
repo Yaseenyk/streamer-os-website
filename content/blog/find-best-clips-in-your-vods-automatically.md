@@ -7,7 +7,7 @@ tags: ["Guides", "Clipping", "Content", "Workflow"]
 seeAlso: auto-clip-twitch-highlights
 ---
 
-> **Availability:** live hype-spike marking, CSV export and vertical clip export with [Shorts Factory](/features/shorts-factory) all ship in the **February 2027 launch build**.
+> **Availability:** live hype-spike marking, CSV export and vertical clip export with [Shorts Factory](/features/shorts-factory) are all in **v1.0, released 29 November 2026**.
 
 Your best clips are your growth engine. One 30-second moment that lands can pull in more new followers than a week of solid streaming.
 

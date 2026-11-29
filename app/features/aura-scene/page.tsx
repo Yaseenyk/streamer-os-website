@@ -61,7 +61,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Is Aura Scene Builder included in the price?',
-    a: 'Yes. streamerOS is free for 7 days, then $29 once, and the licence includes Aura Scene Builder. It is not an add-on or a separate tier. It ships at launch in February 2027.',
+    a: 'Yes. streamerOS is free for 7 days, then $29 once, and the licence includes Aura Scene Builder. It is not an add-on or a separate tier, and it is in v1.0, available now.',
   },
 ];
 
@@ -414,14 +414,14 @@ export default function AuraSceneGuidePage() {
               Your overlays, built where you stream.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Aura Scene Builder ships at launch in February 2027. Free for 7
+              Aura Scene Builder is in streamerOS v1.0, available now. Free for 7
               days, then $29 once — the builder is included, and your assets stay
               on your PC.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

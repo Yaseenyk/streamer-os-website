@@ -47,7 +47,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'What does it cost, and what is the catch?',
-    a: 'A free 7-day trial with every feature, then $29 once; pre-registering before the February 2027 launch extends the trial to three months. The honest limits: it is Windows 10/11 only, it needs OBS Studio 28 or later, and chat-driven switching only helps if your chat is active enough to have a baseline.',
+    a: 'A free 7-day trial with every feature, then $29 once, with no card and no account needed to start the trial. The honest limits: it is Windows 10/11 only, it needs OBS Studio 28 or later, and chat-driven switching only helps if your chat is active enough to have a baseline.',
   },
 ];
 
@@ -317,8 +317,8 @@ export default function SceneSwitcherPage() {
             </p>
             <p className="mt-3 text-xs text-zinc-500">
               Plugin rows reflect its forum resource page as read on 23 October 2026 and
-              may change with new releases. streamerOS rows describe v1.0, launching
-              February 2027.
+              may change with new releases. streamerOS rows describe v1.0, released
+              29 November 2026.
             </p>
           </Reveal>
         </div>
@@ -399,13 +399,13 @@ export default function SceneSwitcherPage() {
               Let chat call the scene.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Free for 7 days with every feature, then $29 once. Pre-register before the
-              February 2027 launch and the trial runs three months.
+              Free for 7 days with every feature — no card, no account — then $29
+              once.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

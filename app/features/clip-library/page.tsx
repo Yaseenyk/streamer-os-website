@@ -51,7 +51,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Can I turn a top-scoring recording into a Short inside streamerOS?',
-    a: 'Yes. Stage it from the Clip Library and it is copied into your workspace — the original recording stays untouched — ready for Shorts Factory, which crops a 16:9 moment to a vertical 9:16 .mp4 on your PC. Both ship in the February 2027 launch build.',
+    a: 'Yes. Stage it from the Clip Library and it is copied into your workspace — the original recording stays untouched — ready for Shorts Factory, which crops a 16:9 moment to a vertical 9:16 .mp4 on your PC. Both are in streamerOS v1.0, available now.',
   },
 ];
 
@@ -338,14 +338,14 @@ export default function ClipLibraryGuidePage() {
               Let your VODs sort themselves out.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Clip Library ships in the February 2027 launch build — scoring every
+              Clip Library is in streamerOS v1.0, available now — scoring every
               recording against local telemetry, entirely on your own machine,
               and handing the best ones straight to Shorts Factory.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

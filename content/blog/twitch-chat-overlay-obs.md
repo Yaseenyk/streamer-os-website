@@ -122,8 +122,8 @@ spikes, and [Aura Studio overlays](/features/aura-studio) that shift from Calm t
 Hype with chat's energy — those *are* Browser Sources, served from your own PC.
 
 So the overlay above shows your viewers the chat; streamerOS is the thing that
-watches it for you. It is a Windows app, $29 once after a free trial, launching
-February 2027.
+watches it for you. It is a Windows app, $29 once after a free trial, available
+now.
 
 ## Frequently Asked Questions
 
@@ -158,4 +158,4 @@ features.
   [Twitch emotes glossary entry](/glossary/twitch-emotes) explains it.
 - **Curious what a chat-reading tool looks like?** The
   [streamerOS live demo](https://demo.streamerosai.com/) runs in your browser on
-  sample chat. The app itself is not released yet; it is due in February 2027.
+  sample chat. The app itself (v1.0) has a [7-day free trial](/download).

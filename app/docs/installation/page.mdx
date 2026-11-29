@@ -34,7 +34,7 @@ export const howToJsonLd = {
     {
       '@type': 'HowToStep',
       name: 'Download and run the streamerOS installer',
-      text: 'When v1.0 ships (planned February 2027), run the .exe or .msi installer. There is no account to create and no sign-in — streamerOS is local-first.',
+      text: 'Download the v1.0 installer from streamerosai.com/download and run the .exe or .msi. There is no account to create and no sign-in — streamerOS is local-first, and the 7-day free trial starts on first launch.',
     },
     {
       '@type': 'HowToStep',
@@ -63,8 +63,8 @@ streamerOS installs in minutes and connects to OBS Studio over **OBS WebSocket
 v5** — the official control interface that ships inside OBS. There is no
 account, no plugin, and no cloud service in the loop.
 
-> 📅 streamerOS v1.0 launches **February 2027** for Windows.
-> [Pre-register on the download page](/download) to get the release the day it ships.
+> streamerOS v1.0 for Windows was released on **29 November 2026**.
+> [Download the free trial](/download) — 7 days with every feature, no card, no account.
 
 ## System requirements
 
@@ -84,14 +84,14 @@ local machine only, so there are no third-party plugins to install.
 
 ### 2. Install streamerOS
 
-streamerOS is not released yet: v1.0 is planned for February 2027, and people who
-pre-register get the beta first. When it ships, the Windows build comes as two
+Download it from the [download page](/download). The Windows build comes as two
 installer formats, an `.exe` installer that installs for your Windows user only
 (no administrator rights needed) and an `.msi` package for people who prefer that
 format. Pick one; they install the same app.
 
 The installer is not code-signed yet, so Windows SmartScreen may warn that the
-publisher is unknown. The [trust page](/trust) explains how to check the file is
+publisher is unknown. The [download page](/download) publishes the SHA-256 of
+each installer, and the [trust page](/trust) explains how to check the file is
 the real one before you run it. No account is created during setup, and there is
 no sign-in screen when the app first opens. The 7-day trial starts on first launch
 ([how the trial and licence work](/docs#trial-and-licence)).
@@ -139,7 +139,7 @@ not in the app's settings file.
 | OBS not found | OBS is closed or the WebSocket server is off | Start OBS, enable the server in Tools → WebSocket Server Settings |
 | OBS not found, server is on | OBS uses a port other than 4455 | Enter the port shown in Show Connect Info in the manual form |
 | AI panels say offline | Ollama is not running | Start Ollama; the app reconnects on its next request |
-| SmartScreen warning | The installer is not code-signed yet | Check the file on the [trust page](/trust), then choose Run anyway |
+| SmartScreen warning | The installer is not code-signed yet | Check the file's SHA-256 against the [download page](/download), then choose More info → Run anyway |
 
 For anything else, the [contact page](/contact) lists what to include in a bug
 report.

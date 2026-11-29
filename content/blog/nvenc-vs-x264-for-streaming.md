@@ -110,7 +110,7 @@ Check what else is running before blaming the encoder; the full list of settings
 that cut CPU use is in [Best OBS Settings for Low-CPU Streaming](/blog/best-obs-settings-for-low-cpu-streaming).
 If you add a companion app, pick one that stays out of the way: streamerOS, for
 example, runs its chat monitoring and scene automation at under 2% CPU, though it
-is Windows-only and launches in February 2027.
+is Windows-only.
 
 ## Frequently Asked Questions
 

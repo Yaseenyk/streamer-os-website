@@ -164,8 +164,13 @@ export default function TermsPage() {
         <section>
           <h2 className={H2}>Payment and refunds</h2>
           <p className={P}>
-            A licence costs $29 once. Founding members — anyone who
-            pre-registered before the February 2027 launch — can get a full
+            A licence costs $29 once. The optional Care Plan costs $100 a year
+            and covers new versions released during that year, priority email
+            support and prioritised feature requests; it does not renew unless
+            you ask, and your licence keeps working if you stop. There is no
+            online checkout: you order through the contact form or by email and
+            pay against the details we send back. Founding members — anyone who
+            pre-registered before the 29 November 2026 launch — can get a full
             refund within 14 days of purchase, no questions asked: write to us
             from the email you bought with. Otherwise, because the trial lets you
             run every feature before paying, purchases are final except where a

@@ -1,432 +1,457 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, FileText, HelpCircle, Library, Play } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Cpu,
+  Download,
+  Layers,
+  Play,
+  Receipt,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  X,
+} from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import InlineSignup from '@/components/InlineSignup';
-import { ProductShot } from '@/components/ProductShot';
+import { ProductShot, type Shot } from '@/components/ProductShot';
+import Pricing from '@/components/Pricing';
+import FeatureFaq from '@/components/FeatureFaq';
+import { Reveal } from '@/components/Reveal';
 import { SHOTS } from '@/lib/shots';
-import { GLOSSARY } from '@/lib/glossary';
-import { getAllPostMeta, type PostMeta } from '@/lib/posts';
+import { FEATURE_COUNT } from '@/lib/features';
+import type { FaqEntry } from '@/lib/seo';
+import { getAllPostMeta } from '@/lib/posts';
 
-// Server component. Since 19 Nov 2026 the home page leads with the site's free
-// guides; the streamerOS app is unreleased (planned February 2027) and gets one
-// labelled section near the end. Motion is plain CSS (sos-* in globals.css);
-// the h1 is plain server HTML with a transform-only animation, so it paints
-// at first render (it is the LCP element). Only InlineSignup is a client island.
+// Server component. Rebuilt 29 Nov 2026 as the sales page for v1.0.
+//
+// The order follows what buyers actually said and searched for (treg research,
+// 29 Nov 2026): the loudest Reddit threads were small streamers tired of paying
+// for several tools and surprise monthly charges, then streaming software
+// lagging their PC. The feature blocks map to searches with real volume and low
+// difficulty — stream overlays / starting-soon screens, stream deck
+// alternative, OBS auto scene switching, sponsorships. Every claim here must
+// stay true of the shipped app; prices come from siteConfig.
 
-// Fixed 2px bar that fills as the page scrolls (CSS scroll-driven animation).
-function ScrollProgress() {
-  return (
-    <div
-      aria-hidden
-      className="sos-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-[linear-gradient(to_right,#22d3ee,#a855f7)]"
-    />
-  );
-}
+const { licencePrice, carePlanPrice, release } = siteConfig;
 
-// Slow-drifting radial blobs behind the hero.
-const BLOBS = [
-  'sos-blob-a left-[-12%] top-[-22%] h-[460px] w-[460px] bg-cyan-500/20',
-  'sos-blob-b right-[-8%] top-[2%] h-[420px] w-[420px] bg-purple-600/20',
-];
+const BTN =
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070A]';
+const BTN_PRIMARY = `${BTN} bg-cyan-400 text-[#05070A] hover:bg-cyan-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.35)]`;
+const BTN_GHOST = `${BTN} border border-white/15 text-zinc-100 hover:border-white/30 hover:bg-white/5`;
 
-function MeshBackground() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {BLOBS.map((cls) => (
-        <div key={cls} className={`absolute rounded-full blur-[120px] ${cls}`} />
-      ))}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Guide topics. Slugs only: titles and descriptions come from the posts, and a
-// slug that is not an indexable post (missing, or noindexed with `seeAlso`) is
-// skipped. Any indexable post not listed here lands in "More guides".
-// ---------------------------------------------------------------------------
-const TOPICS: { id: string; label: string; blurb: string; slugs: string[] }[] = [
-  {
-    id: 'obs-settings',
-    label: 'OBS settings and performance',
-    blurb: 'Encoder, bitrate and preset choices, and how to find what is costing you frames.',
-    slugs: [
-      'best-obs-settings-for-low-cpu-streaming',
-      'obs-encoding-overloaded-fix',
-      'obs-dropped-frames-find-the-cpu-hog',
-      'nvenc-vs-x264-for-streaming',
-      'obs-bitrate-settings-for-twitch',
-      'obs-cpu-usage-preset-explained',
-      'obs-psycho-visual-tuning-explained',
-      'obs-high-cpu-usage-busy-chat-companion-apps',
-      'obs-mic-too-quiet-measure-before-you-boost',
-      'obs-replay-buffer-settings-the-setup-that-works',
-    ],
-  },
-  {
-    id: 'scenes',
-    label: 'Scene switching, plugins and automation',
-    blurb: 'Hotkeys, Advanced Scene Switcher, scripts, OBS WebSocket, and what to automate first.',
-    slugs: [
-      'auto-switch-obs-scenes-guide',
-      'obs-advanced-scene-switcher-guide',
-      'obs-scene-switcher-hotkey-the-setup-that-works',
-      'obs-automatic-scene-switcher-not-switching',
-      'obs-websocket-setup-guide',
-      'obs-websocket-connection-failed-three-failures',
-      'optimizing-desktop-ipc-obs-websocket-latency',
-      'obs-scripts-guide',
-      'obs-timer-plugin',
-      'stream-automation-101',
-    ],
-  },
-  {
-    id: 'chat',
-    label: 'Live chat',
-    blurb: 'Reading chat on one monitor, chat docks and overlays, saving logs, and reading the mood.',
-    slugs: [
-      'how-to-read-chat-while-streaming-one-monitor',
-      'obs-chat-dock-missing',
-      'twitch-chat-overlay-obs',
-      'how-to-save-youtube-live-chat-and-twitch-chat-logs',
-      'what-is-chat-velocity',
-      'how-to-read-chat-sentiment-in-real-time',
-    ],
-  },
-  {
-    id: 'clips',
-    label: 'Clips, Shorts and files',
-    blurb: 'Finding highlights, cutting vertical Shorts, and keeping VODs where you can find them.',
-    slugs: [
-      'auto-clip-twitch-highlights',
-      'how-to-make-youtube-shorts-from-a-live-stream',
-      'streaming-workspace-folder-setup',
-    ],
-  },
-  {
-    id: 'money',
-    label: 'Sponsors, Super Chats and growth',
-    blurb: 'Getting a first sponsor, pricing a deal, media kits, Super Chat rules and platform choice.',
-    slugs: [
-      'sponsors-for-small-streamers',
-      'how-much-to-charge-for-stream-sponsorships',
-      'how-to-make-a-streamer-media-kit',
-      'how-to-track-sponsor-deals-as-a-streamer',
-      'youtube-super-chat-requirements-eligibility-and-setup',
-      'how-to-track-super-chat-revenue',
-      'twitch-vs-youtube-for-new-streamers',
-    ],
-  },
-  {
-    id: 'ai-privacy',
-    label: 'Local AI, privacy and tool choice',
-    blurb: 'Running Ollama on Windows, free AI setups, what cloud tools send, and the alternatives.',
-    slugs: [
-      'run-ollama-on-windows-guide',
-      'ai-tools-for-streamers-the-setup-that-works',
-      'ai-co-host-for-streaming-the-setup-that-works',
-      'what-stream-tools-send-to-the-cloud',
-      'streamlabs-alternative-local-first',
-    ],
-  },
-];
-
-function groupPosts(posts: PostMeta[]) {
-  const bySlug = new Map(posts.map((p) => [p.slug, p]));
-  const used = new Set<string>();
-  const groups = TOPICS.map((topic) => {
-    const items = topic.slugs.flatMap((slug) => {
-      const post = bySlug.get(slug);
-      if (!post) return [];
-      used.add(slug);
-      return [post];
-    });
-    return { ...topic, items };
-  }).filter((g) => g.items.length > 0);
-  const rest = posts.filter((p) => !used.has(p.slug));
-  if (rest.length > 0) {
-    groups.push({ id: 'more', label: 'More guides', blurb: 'Newest first.', slugs: [], items: rest });
-  }
-  return groups;
-}
-
-// ---------------------------------------------------------------------------
-// Hero: what the site is for a reader today.
-// ---------------------------------------------------------------------------
-function Hero({ guideCount }: { guideCount: number }) {
+function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <MeshBackground />
-      <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-24 sm:pt-28">
-        <span className="sos-rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-          {guideCount} free guides · no sign-up to read
-        </span>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[-120px] h-[420px] w-[900px] max-w-[200vw] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[140px]" />
 
-        <h1 className="sos-rise max-w-4xl text-balance text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl">
-          OBS and streaming guides for{' '}
-          <span className="bg-[linear-gradient(to_right,#22d3ee,#a855f7)] bg-clip-text text-transparent">
-            Twitch and YouTube
-          </span>{' '}
-          streamers.
-        </h1>
-
-        <p className="sos-rise mt-6 max-w-2xl text-lg text-zinc-400">
-          Step-by-step answers to the problems streamers search for: OBS encoder, bitrate and
-          low-CPU settings, dropped frames, scene switching, reading chat on one monitor, clips
-          and Shorts, and sponsorships for small channels. Plus a playbook of stream automations,
-          a glossary of chat terms, and setup docs.
-        </p>
-
-        <div className="sos-rise mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#guides"
-            className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#05070A] transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-          >
-            Browse the guides
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
-          <Link
-            href="/playbook"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition-colors hover:border-cyan-400/40 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-          >
-            Read the playbook
-          </Link>
-        </div>
-
-        <p className="mt-6 max-w-2xl text-sm text-zinc-500">
-          Written by{' '}
-          <Link
-            href="/about"
-            className="text-zinc-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-cyan-300"
-          >
-            Yaseen Khatib
-          </Link>
-          , an independent developer building streamerOS, a Windows companion app for OBS that
-          is not released yet.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Guides by topic: every indexable post, grouped.
-// ---------------------------------------------------------------------------
-function GuideTopics({ groups }: { groups: ReturnType<typeof groupPosts> }) {
-  return (
-    <section id="guides" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 sm:py-20">
-      <div className="max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">Guides by topic</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Pick the problem you have.
-        </h2>
-      </div>
-
-      <nav aria-label="Guide topics" className="mt-6 flex flex-wrap gap-2">
-        {groups.map((g) => (
-          <a
-            key={g.id}
-            href={`#${g.id}`}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
-          >
-            {g.label}
-          </a>
-        ))}
-      </nav>
-
-      <div className="mt-12 space-y-14">
-        {groups.map((g) => (
-          <div key={g.id} id={g.id} className="sos-reveal scroll-mt-24">
-            <h3 className="text-xl font-semibold tracking-tight text-zinc-100">{g.label}</h3>
-            <p className="mt-1 text-sm text-zinc-400">{g.blurb}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {g.items.map((post) => (
-                <li key={post.slug}>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="group flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-cyan-400/30 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                  >
-                    <span className="text-sm font-semibold leading-snug text-zinc-100 group-hover:text-cyan-300">
-                      {post.title}
-                    </span>
-                    <span className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-400">
-                      {post.description}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <p className="mt-12 text-sm text-zinc-400">
-        <Link href="/blog" className="inline-flex items-center gap-1.5 font-semibold text-cyan-400 hover:text-cyan-300">
-          All guides, newest first
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      </p>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Reference: playbook, glossary, docs, FAQ.
-// ---------------------------------------------------------------------------
-const REFERENCE = [
-  {
-    icon: BookOpen,
-    title: 'The Streamer’s Playbook',
-    body: 'Five stream moments written up as automation rules: a facecam push-in on a hype spike, a Super Chat celebration, a focus cut, a BRB break and a saved clip.',
-    href: '/playbook',
-  },
-  {
-    icon: Library,
-    title: 'Glossary',
-    body: 'Sourced definitions of terms streamers meet in chat and in moderation settings.',
-    href: '/glossary',
-  },
-  {
-    icon: FileText,
-    title: 'Docs',
-    body: 'System requirements, connecting OBS WebSocket, running a local model with Ollama, and where data is kept.',
-    href: '/docs',
-  },
-  {
-    icon: HelpCircle,
-    title: 'FAQ',
-    body: 'Short answers about the app: how it connects to OBS, privacy, requirements, cost and licensing.',
-    href: '/faq',
-  },
-];
-
-function Reference() {
-  return (
-    <section className="border-t border-white/5">
-      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">Reference</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Playbook, glossary and docs.</h2>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {REFERENCE.map(({ icon: Icon, title, body, href }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-cyan-400/30 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-cyan-400">
-                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-              </span>
-              <span className="mt-4 text-base font-semibold text-zinc-100 group-hover:text-cyan-300">{title}</span>
-              <span className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</span>
+      <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-cyan-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden />
+            v{release.version} out now · Windows 10 &amp; 11
+          </p>
+          <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+            One app instead of five streaming subscriptions.
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-balance text-lg leading-relaxed text-zinc-400">
+            streamerOS runs next to OBS and handles the busywork: it switches scenes when chat
+            explodes, puts overlays and Starting Soon screens on stream, tracks Super Chats, finds
+            your clips and keeps your sponsor deals — on your own PC, at about 1.8% CPU.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/download" className={BTN_PRIMARY}>
+              <Download className="h-4 w-4" aria-hidden />
+              Download free trial
             </Link>
-          ))}
-        </div>
-
-        <div className="mt-10">
-          <h3 className="text-sm font-semibold text-zinc-200">Glossary entries</h3>
-          <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
-            {GLOSSARY.map((entry) => (
-              <li key={entry.slug}>
-                <Link
-                  href={`/glossary/${entry.slug}`}
-                  className="text-zinc-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-400/50"
-                >
-                  {entry.term}
-                </Link>
+            <Link href="/pricing" className={BTN_GHOST}>
+              ${licencePrice} once — see pricing
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-500">
+            {['7 days, every feature', 'No card, no account', 'YouTube · Twitch · Kick', 'Works with OBS 28+'].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-cyan-400" strokeWidth={2.5} aria-hidden />
+                {t}
               </li>
             ))}
           </ul>
         </div>
+
+        <div className="relative mx-auto mt-14 max-w-5xl">
+          <ProductShot shot={SHOTS.dashboard} priority caption={false} sizes="(max-width: 1024px) 100vw, 1024px" />
+          {siteConfig.demoUrl && (
+            <p className="mt-4 text-center text-sm text-zinc-500">
+              <a href={siteConfig.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300">
+                <Play className="h-3.5 w-3.5" aria-hidden />
+                Click around the real UI in your browser
+              </a>{' '}
+              — sample data, nothing to install.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
 }
 
-// ---------------------------------------------------------------------------
-// The app: one clearly labelled section. It is not released; nothing here
-// offers a download.
-// ---------------------------------------------------------------------------
-function AppComingSoon() {
-  return (
-    <section id="app" className="border-t border-white/5 scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">
-              Coming February 2027 · not released yet
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              streamerOS app: coming February 2027
-            </h2>
-            <p className="mt-4 text-zinc-400">
-              The developer of these guides is building streamerOS, a Windows 10 and 11 app that
-              runs next to OBS Studio (an app, not an operating system). It reads Twitch or
-              YouTube chat on your own PC, can switch OBS scenes when chat activity or a Super
-              Chat crosses a threshold you set, and marks moments for clipping. No account and no
-              cloud service.
-            </p>
-            <p className="mt-3 text-sm text-zinc-500">
-              There is no download yet. February 2027 is the planned launch, built by one
-              developer, so it is a plan rather than a promise; the{' '}
-              <Link href="/changelog" className="text-zinc-300 underline decoration-white/20 underline-offset-4 hover:text-cyan-300">
-                changelog
-              </Link>{' '}
-              says if it moves.
-            </p>
+const PAINS = [
+  {
+    icon: Receipt,
+    title: 'The tool bills add up',
+    body: 'An overlay subscription, a bot, a clip tool, a deck. At $5 a month, one tool is $60 a year — every year. Most streamers pay for several.',
+  },
+  {
+    icon: Cpu,
+    title: 'Your stream lags when it runs',
+    body: 'Heavy all-in-one streaming suites eat the CPU your game needs. Dropped frames are the price of having widgets.',
+  },
+  {
+    icon: Layers,
+    title: 'You still do it all by hand',
+    body: 'Switching scenes, reading every chat line, noting the moment to clip, chasing sponsor emails — while you are trying to play.',
+  },
+];
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              {siteConfig.demoUrl && (
-                <a
-                  href={siteConfig.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-4 py-2.5 text-sm font-semibold text-cyan-300 transition-colors hover:bg-cyan-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                >
-                  <Play className="h-4 w-4" aria-hidden />
-                  Try the browser demo
-                  <span className="font-normal text-cyan-300/60">· sample data</span>
-                </a>
-              )}
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-1.5 font-mono text-sm text-cyan-400 transition-colors hover:text-cyan-300"
-              >
-                What it will do
+function Problem() {
+  return (
+    <section className="border-t border-white/5">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">Sound familiar?</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Streaming tools cost too much, run too heavy, and still leave you doing the work.
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {PAINS.map(({ icon: Icon, title, body }) => (
+            <Reveal key={title}>
+              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                <Icon className="h-5 w-5 text-purple-300" aria-hidden />
+                <h3 className="mt-4 font-semibold text-zinc-100">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <p className="mx-auto mt-10 max-w-2xl text-center text-zinc-300">
+            streamerOS puts that stack in one Windows app, runs it locally, and costs{' '}
+            <strong className="text-white">${licencePrice}, once</strong>.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+interface Block {
+  eyebrow: string;
+  title: string;
+  body: string;
+  points: string[];
+  shot: Shot;
+  href: string;
+  link: string;
+}
+
+const BLOCKS: Block[] = [
+  {
+    eyebrow: 'Auto scene switching',
+    title: 'OBS switches scenes for you when chat goes off.',
+    body: 'Draw a rule once — trigger, logic, action — and the Auto-Hype Director cuts to your hype cam when chat speed spikes or a Super Chat lands. No scripts, no plugins to babysit.',
+    points: ['Triggers on chat speed and Super Chats', 'Native OBS WebSocket v5 — no plugin to install', 'Turn any rule off mid-stream'],
+    shot: SHOTS.autoDirector,
+    href: '/features/auto-hype',
+    link: 'How auto switching works',
+  },
+  {
+    eyebrow: 'Overlays & screens',
+    title: 'Starting Soon screens, lower thirds and goal bars, ready for OBS.',
+    body: 'Aura Studio is a board of ready-made scenes and overlays. Pick one, change the text and colours, and send it to OBS as a browser source. Effects can react to the mood of your chat.',
+    points: ['Starting Soon, BRB and end screens', 'Name lower thirds, subscriber goal, like & subscribe', 'Looks from Neon Cyber to Soft Minimal'],
+    shot: SHOTS.aura,
+    href: '/obs-overlays',
+    link: 'See the overlays',
+  },
+  {
+    eyebrow: 'Stream deck, in software',
+    title: 'A stream deck without buying the hardware.',
+    body: 'Every OBS scene becomes a big button. Click to cut live, rename in place, and see which scene is on air — in the same window as your chat.',
+    points: ['Your OBS scenes as a deck, synced live', 'The live scene clearly marked', 'Works on the PC you already have'],
+    shot: SHOTS.obsBridge,
+    href: '/stream-deck-alternative',
+    link: 'Compare with a hardware deck',
+  },
+  {
+    eyebrow: 'Clips & sponsors',
+    title: 'Find the clip-worthy moments. Close the sponsor deals.',
+    body: 'Recordings are ranked by what chat actually did, so the best minute is at the top. A sponsor pipeline and a media kit built from your real numbers turn that into a pitch.',
+    points: ['Clips ranked by hype score', 'Sponsor pipeline from prospect to won', 'Media kit from your own stats'],
+    shot: SHOTS.sponsorCrm,
+    href: '/features/sponsor-crm',
+    link: 'How the sponsor tools work',
+  },
+];
+
+function Features() {
+  return (
+    <section id="features" className="scroll-mt-24 border-t border-white/5">
+      <div className="mx-auto max-w-6xl space-y-24 px-6 py-20 sm:py-28">
+        {BLOCKS.map((b, i) => (
+          <div key={b.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal className={i % 2 === 1 ? 'lg:order-2' : ''}>
+              <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">{b.eyebrow}</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{b.title}</h2>
+              <p className="mt-4 leading-relaxed text-zinc-400">{b.body}</p>
+              <ul className="mt-5 space-y-2.5">
+                {b.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" strokeWidth={2.5} aria-hidden />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <Link href={b.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                {b.link}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </div>
-
-            <InlineSignup
-              className="mt-8"
-              source="home-app"
-              heading="Join the early-access list"
-              blurb="Free, email only, not a purchase. You get the beta builds before the public launch and a short build-log email about once a month."
-              cta="Join the list"
-            />
+            </Reveal>
+            <Reveal className={i % 2 === 1 ? 'lg:order-1' : ''}>
+              <ProductShot shot={b.shot} sizes="(max-width: 1024px) 100vw, 560px" />
+            </Reveal>
           </div>
+        ))}
 
-          <div>
-            <ProductShot shot={SHOTS.dashboard} sizes="(max-width: 1024px) 100vw, 640px" />
-          </div>
+        <Reveal className="text-center">
+          <Link href="/features" className={BTN_GHOST}>
+            All {FEATURE_COUNT} features — AI Sidekick, Brand Guard, Chat Archive and more
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const PROOF = [
+  { icon: Cpu, stat: '~1.8%', label: 'CPU in the developer’s benchmark, next to a running game' },
+  { icon: ShieldCheck, stat: '0', label: 'accounts, cloud servers or telemetry — chat and audio stay on your PC' },
+  { icon: Workflow, stat: '3', label: 'chat platforms: YouTube, Twitch and Kick' },
+  { icon: Sparkles, stat: 'Local', label: 'AI through Ollama on your own GPU — optional, never a cloud bill' },
+];
+
+function Proof() {
+  return (
+    <section className="border-t border-white/5 bg-white/[0.015]">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF.map(({ icon: Icon, stat, label }) => (
+            <Reveal key={label}>
+              <div className="h-full rounded-2xl border border-white/10 p-6">
+                <Icon className="h-5 w-5 text-cyan-400" aria-hidden />
+                <p className="mt-4 text-3xl font-semibold tracking-tight text-white">{stat}</p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-400">{label}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+const ROWS: { label: string; us: string; subs: string }[] = [
+  { label: 'What you pay', us: `$${licencePrice} once`, subs: 'Every month, for as long as you stream' },
+  { label: 'Over three years', us: `$${licencePrice}`, subs: '$180 for a single $5/month tool' },
+  { label: 'Stops working if you stop paying', us: 'No', subs: 'Yes' },
+  { label: 'Needs an account', us: 'No', subs: 'Yes' },
+  { label: 'Runs with the internet down', us: 'Yes', subs: 'Rarely' },
+  { label: 'Your chat leaves your PC', us: 'Never', subs: 'Usually' },
+];
+
+function Compare() {
+  return (
+    <section className="border-t border-white/5">
+      <div className="mx-auto max-w-4xl px-6 py-20 sm:py-24">
+        <Reveal className="text-center">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Buy it once. Keep it.</h2>
+          <p className="mx-auto mt-3 max-w-xl text-zinc-400">
+            Looking for a Streamlabs alternative without the monthly bill? Here is the difference in
+            one table.{' '}
+            <Link href="/vs/streamlabs" className="text-cyan-400 underline underline-offset-2">
+              Full comparison
+            </Link>
+            .
+          </p>
+        </Reveal>
+        <Reveal>
+          <div className="mt-10 overflow-x-auto">
+            <table className="w-full min-w-[520px] border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th className="border-b border-white/15 px-4 py-3" />
+                  <th className="border-b border-cyan-400/40 bg-cyan-400/[0.06] px-4 py-3 text-left font-semibold text-cyan-300">streamerOS</th>
+                  <th className="border-b border-white/15 px-4 py-3 text-left font-semibold text-zinc-300">Subscription tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row" className="border-b border-white/5 px-4 py-3.5 text-left font-medium text-zinc-300">{r.label}</th>
+                    <td className="border-b border-white/5 bg-cyan-400/[0.03] px-4 py-3.5 text-zinc-100">{r.us}</td>
+                    <td className="border-b border-white/5 px-4 py-3.5 text-zinc-400">{r.subs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const NOTES = [
+  { ok: true, text: 'The trial is the full app, not a demo. Decide on a real stream.' },
+  { ok: true, text: 'No card to start, so nothing can charge you when the trial ends.' },
+  { ok: false, text: 'Windows 10 and 11 only — no macOS or Linux.' },
+  { ok: false, text: 'It works alongside OBS Studio; it does not replace it.' },
+  { ok: false, text: 'The installer is not code-signed yet, so SmartScreen warns. The SHA-256 is published on the download page.' },
+];
+
+function HonestNotes() {
+  return (
+    <section className="border-t border-white/5">
+      <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+        <Reveal>
+          <h2 className="text-2xl font-semibold tracking-tight">Straight answers before you install.</h2>
+          <ul className="mt-6 space-y-3">
+            {NOTES.map((n) => (
+              <li key={n.text} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
+                {n.ok ? (
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" strokeWidth={2.5} aria-hidden />
+                ) : (
+                  <X className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" strokeWidth={2.5} aria-hidden />
+                )}
+                {n.text}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-zinc-500">
+            Built by one developer,{' '}
+            <Link href="/about" className="text-zinc-300 underline underline-offset-2">
+              Yaseen Khatib
+            </Link>
+            . How to check what the app does:{' '}
+            <Link href="/trust" className="text-zinc-300 underline underline-offset-2">
+              trust &amp; verification
+            </Link>
+            .
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const FAQ: FaqEntry[] = [
+  {
+    q: 'How much does streamerOS cost?',
+    a: `It is free for 7 days with every feature, no card and no account. To keep it, a licence is $${licencePrice}, paid once — it never expires. The optional Care Plan is $${carePlanPrice} a year for new versions, priority support and feature requests; it does not renew unless you ask.`,
+  },
+  {
+    q: 'Is it a Streamlabs or OBS replacement?',
+    a: 'It is a companion to OBS Studio, not a replacement: OBS still does the encoding and streaming. streamerOS replaces the extra tools around it — overlays, scene automation, a software stream deck, Super Chat tracking, clip finding and sponsor tracking — with one app you pay for once.',
+  },
+  {
+    q: 'Will it slow down my stream?',
+    a: 'It is built to stay light: about 1.8% CPU in the developer’s own benchmark next to a running game. The optional local AI uses your GPU through Ollama; without a GPU, everything except the AI features still works.',
+  },
+  {
+    q: 'Which platforms does it support?',
+    a: 'It reads chat from YouTube, Twitch and Kick, and controls OBS Studio 28 or later over WebSocket v5. It runs on Windows 10 and 11.',
+  },
+  {
+    q: 'How do I buy a licence?',
+    a: 'Click “Enter key” on the app’s trial banner to see your Installation ID, then send it through the order form on the Buy page or by email. You get payment details back and, once paid, a key made for your PC. It is verified offline — no account.',
+  },
+  {
+    q: 'What happens when the trial ends?',
+    a: 'Nothing is deleted and nothing is charged. The live features lock until you enter a key; your dashboard, Clip Library, Chat Archive and last stream’s report stay open, and the AI Sidekick keeps answering 10 messages a day.',
+  },
+];
+
+async function Guides() {
+  const posts = (await getAllPostMeta()).filter((p) => !p.seeAlso).slice(0, 3);
+  if (posts.length === 0) return null;
+  return (
+    <section className="border-t border-white/5">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400/80">Free guides</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Stream better, whatever you use.</h2>
+          </div>
+          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+            All guides
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </Reveal>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {posts.map((p) => (
+            <Reveal key={p.slug}>
+              <Link href={`/blog/${p.slug}`} className="block h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-cyan-400/40">
+                <h3 className="font-semibold text-zinc-100">{p.title}</h3>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{p.description}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="relative overflow-hidden border-t border-white/5">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[700px] max-w-[200vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[130px]" />
+      <div className="relative mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
+        <Reveal>
+          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Try it on your next stream.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-zinc-400">
+            Seven days, every feature, no card. If it earns its place, it is ${licencePrice} — once.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/download" className={BTN_PRIMARY}>
+              <Download className="h-4 w-4" aria-hidden />
+              Download free trial
+            </Link>
+            <Link href="/buy" className={BTN_GHOST}>
+              Buy a licence
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
 export default async function HomeContent() {
-  const posts = await getAllPostMeta();
-  const groups = groupPosts(posts);
   return (
-    <>
-      <ScrollProgress />
-      <main>
-        <Hero guideCount={posts.length} />
-        <GuideTopics groups={groups} />
-        <Reference />
-        <AppComingSoon />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <Problem />
+      <Features />
+      <Proof />
+      <Compare />
+      <Pricing />
+      <HonestNotes />
+      <FeatureFaq items={FAQ} />
+      <Guides />
+      <FinalCta />
+    </main>
   );
 }

@@ -357,13 +357,13 @@ export default function ViralMomentsGuidePage() {
               Catch every clip on your own machine.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Viral Moments ships in streamerOS v1.0 — reading chat locally,
+              Viral Moments is in streamerOS v1.0 — reading chat locally,
               privacy-preserving by design, and available right now.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

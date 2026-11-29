@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Gift, MessageSquare, Rocket, X } from 'lucide-react';
+import { Check, Download, Gift, MessageSquare, X } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import FeatureFaq from '@/components/FeatureFaq';
 import JsonLd from '@/components/JsonLd';
@@ -8,36 +8,34 @@ import ContactForm from '@/components/ContactForm';
 import { breadcrumbJsonLd, type FaqEntry } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
 
-// Beta recruitment for working streamers. Every promise here has to be one the
-// founder can keep today: a free licence (keys are minted offline), early beta
-// builds, and a direct line. The affiliate programme is deliberately NOT
-// promised with numbers — there is no checkout to pay commission from yet.
+// Feedback programme for working streamers, on the released app (v1.0 shipped
+// 29 Nov 2026). Every promise here has to be one the founder can keep today: a
+// free licence (keys are minted offline from the Installation ID) and a direct
+// line. The affiliate programme is deliberately NOT promised — there is no
+// checkout to pay commission from.
 export const metadata: Metadata = {
   title: { absolute: 'Founding Streamers Program — Free streamerOS Licence' },
   description:
-    'Windows streamers: use the streamerOS beta on real streams before the February 2027 launch, keep a free licence, and shape v1.0 with the developer.',
+    'Windows streamers: use streamerOS v1.0 on real streams, give honest feedback, and get a free licence you keep — plus a direct line to the developer.',
   alternates: { canonical: 'https://streamerosai.com/streamers' },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 const GET = [
-  { icon: Rocket, title: 'The earliest beta builds', body: 'Before founding members and before the public launch in February 2027.' },
-  { icon: Gift, title: 'A free licence, yours to keep', body: 'The full app, including the next major version. No card, no catch, nothing to pay back.' },
-  { icon: MessageSquare, title: 'A direct line to the developer', body: 'Your bug reports and requests go straight to the person building it, and decide what v1.0 fixes first.' },
+  { icon: Gift, title: 'A free licence, yours to keep', body: `The full app — normally $${siteConfig.licencePrice} — including the next major version. No card, no catch, nothing to pay back.` },
+  { icon: MessageSquare, title: 'A direct line to the developer', body: 'Your bug reports and requests go straight to the person building it, and help decide what the next update fixes first.' },
+  { icon: Download, title: 'Start today', body: 'v1.0 is out. Install the free trial now; if you are accepted, your licence key replaces the trial on the same PC.' },
 ];
 
 const ASK = [
   'You stream on Windows 10 or 11 with OBS Studio 28 or later.',
-  'You stream on Twitch or YouTube at least once a week.',
+  'You stream on YouTube, Twitch or Kick at least once a week.',
   'You use streamerOS on a few real streams and tell us honestly what broke and what was missing.',
   'If you like it, a one-line quote we may show on the site — with your name and only with your permission. Never required.',
 ];
 
 const HONEST = [
-  'It is a beta: expect bugs, and expect us to ask for details when you hit one.',
-  'The installer is not code-signed yet, so Windows may show a SmartScreen warning. The trust page explains how to check the file is ours.',
+  'It is a brand-new v1.0 from one developer: expect some bugs, and expect us to ask for details when you hit one.',
+  'The installer is not code-signed yet, so Windows shows a SmartScreen warning. The download page publishes its SHA-256 so you can check the file is ours.',
   'Windows only. There is no macOS or Linux version.',
   'streamerOS reads your chat; it never posts to it. It is not a chat bot.',
 ];
@@ -45,7 +43,7 @@ const HONEST = [
 const FAQ_ITEMS: FaqEntry[] = [
   {
     q: 'Does the Founding Streamers program cost anything?',
-    a: 'No. Accepted streamers get a free streamerOS licence, including the next major version, and the beta builds before anyone else.',
+    a: 'No. Accepted streamers get a free streamerOS licence, including the next major version. In return we ask for honest feedback after a few real streams.',
   },
   {
     q: 'Do I have to promote streamerOS on my stream?',
@@ -56,12 +54,12 @@ const FAQ_ITEMS: FaqEntry[] = [
     a: 'There is no minimum. We especially want small and mid-sized channels — roughly 10 to 500 average viewers — because that is who streamerOS is built for.',
   },
   {
-    q: 'When do beta builds go out?',
-    a: 'Before the February 2027 public launch. Accepted streamers get the date by email first.',
+    q: 'Can I start before I am accepted?',
+    a: 'Yes. streamerOS v1.0 was released on 29 November 2026, and the 7-day free trial needs no card and no account. If you are accepted, click “Enter key” on the trial banner, send us the Installation ID it shows, and we email back a licence key for that PC.',
   },
   {
     q: 'Will there be an affiliate programme?',
-    a: 'Yes, at launch. Founding streamers get first access, and the commission terms will be published then.',
+    a: 'Not at the moment. There is no online checkout to pay commission from. If an affiliate programme is set up later, founding streamers will hear about it first.',
   },
 ];
 
@@ -78,14 +76,14 @@ export default function StreamersPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-              Run streamerOS on your stream before anyone else.
+              Stream with streamerOS. Tell us the truth. Keep it free.
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-4 max-w-2xl text-zinc-400">
-              We are picking a small group of Windows streamers to use the beta on real
-              streams before the February 2027 launch — small enough that every report
-              gets a real answer. You get a free licence. We get honest feedback.
+              streamerOS v1.0 is out. We are picking a small group of working Windows
+              streamers to use it on real streams — small enough that every report gets
+              a real answer. You get a free licence. We get honest feedback.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
@@ -127,8 +125,11 @@ export default function StreamersPage() {
           ))}
         </div>
         <p className="mt-6 text-sm text-zinc-400">
-          At launch, founding streamers also get first access to the affiliate programme; its
-          terms will be published then.
+          Not a streamer we can take on? The{' '}
+          <Link href="/download" className="text-cyan-400 underline underline-offset-2">
+            7-day free trial
+          </Link>{' '}
+          has every feature, and a licence is ${siteConfig.licencePrice} once.
         </p>
       </section>
 
@@ -180,7 +181,7 @@ export default function StreamersPage() {
               nameLabel="Channel name"
               namePlaceholder="e.g. YourChannel"
               messageLabel="About your stream"
-              messagePlaceholder={'Channel link:\nPlatform (Twitch / YouTube / both):\nAverage viewers:\nHow often you stream:\nWhat you would want automated:'}
+              messagePlaceholder={'Channel link:\nPlatform (YouTube / Twitch / Kick):\nAverage viewers:\nHow often you stream:\nWhat you would want automated:'}
               submitLabel="Send application"
               successText="Application received. We’ll reply by email."
             />

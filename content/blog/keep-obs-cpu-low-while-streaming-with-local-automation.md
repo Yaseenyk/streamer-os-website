@@ -29,7 +29,7 @@ Cloud bots and web overlays often poll APIs at high frequency, spin up heavy bro
 
 ## Prerequisites
 - OBS installed with its WebSocket server enabled (v5). Note your server host, port, and password.
-- streamerOS, which launches February 2027 for Windows. Until then you can [try the live demo](https://demo.streamerosai.com) in your browser, or [pre-register](/download) to get the build on launch day.
+- streamerOS, a Windows app (v1.0 released 29 November 2026). You can [try the live demo](https://demo.streamerosai.com) in your browser, or [download the free trial](/download).
 - Optional: Ollama installed and running locally if you plan to use AI Sidekick. If you don’t need AI during the show, keep Ollama off for the lowest CPU.
 
 ## Step 1 — Connect streamerOS to OBS (once, then forget it)

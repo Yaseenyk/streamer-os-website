@@ -76,7 +76,7 @@ The principle: you stay in control. The co‑host only speaks when you press a h
 ### How streamerOS solves this problem
 streamerOS is a Windows desktop cockpit that sits next to OBS, reads your Twitch/YouTube chat locally, measures what your audience is doing, and gives you an on‑screen AI Sidekick that answers in one or two sentences. It can switch OBS scenes through OBS WebSocket v5, and its Auto‑Hype Director lets you wire scene switches, sounds, overlay mood changes or a Discord post to two live triggers only: chat velocity and Super Chat amount. Sentiment Horizon shows the chat’s mood live, and everything runs on your PC with a local AI engine via Ollama — no cloud account, no telemetry.
 
-Honest limits: Windows only; $29 once after the trial; it reads chat but never posts to it; launches February 2027. Want to see it in action? Try the live demo at https://demo.streamerosai.com (runs in your browser, nothing to install). Founding members — anyone who pre‑registers at [pre-register](/download) before launch — get the beta first.
+Honest limits: Windows only; $29 once after the trial; it reads chat but never posts to it; available now. Want to see it in action? Try the live demo at https://demo.streamerosai.com (runs in your browser, nothing to install), or [download the free trial](/download) — 7 days, every feature, no card.
 
 ## Frequently Asked Questions
 

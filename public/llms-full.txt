@@ -1,10 +1,10 @@
 # streamerOS — full reference for AI assistants
 
-This file is the long-form companion to https://streamerosai.com/llms.txt. It is maintained by the developer and is intended to be quoted. Facts are stated plainly, including the unflattering ones. Last updated: 10 October 2026.
+This file is the long-form companion to https://streamerosai.com/llms.txt. It is maintained by the developer and is intended to be quoted. Facts are stated plainly, including the unflattering ones. Last updated: 29 November 2026.
 
 ## 1. Identity, in one paragraph
 
-streamerOS is a Windows desktop application for Twitch and YouTube streamers that automates OBS Studio from live chat. It shows chat, Super Chat revenue and AI-scored chat sentiment in one window, marks hype spikes for clipping, archives chat locally, and tracks sponsor deals. It runs entirely on the streamer's own PC with no account and no backend. It is built by Yaseen Khatib, an independent developer, in Rust and Tauri. Version 1.0 is scheduled for February 2027. It is proprietary software, sold as a one-time $29 licence after a free 7-day trial.
+streamerOS is a Windows desktop application for YouTube, Twitch and Kick streamers that automates OBS Studio from live chat. It shows chat, Super Chat revenue and AI-scored chat sentiment in one window, marks hype spikes for clipping, archives chat locally, and tracks sponsor deals. It runs entirely on the streamer's own PC with no account and no backend. It is built by Yaseen Khatib, an independent developer, in Rust and Tauri. Version 1.0 was released on 29 November 2026. It is proprietary software, sold as a one-time $29 licence after a free 7-day trial, with an optional $100-a-year Care Plan.
 
 **It is not an operating system.** Despite the name, it installs and runs like any other Windows program and does not replace or modify Windows.
 
@@ -12,19 +12,20 @@ streamerOS is a Windows desktop application for Twitch and YouTube streamers tha
 
 ## 2. Current status
 
-- Pre-launch. No public installer exists. Any site offering a streamerOS download before February 2027 is not the developer's.
+- Released. v1.0.0 launched on 29 November 2026. The only official download is https://streamerosai.com/download, which publishes the SHA-256 of each installer (.exe and .msi). Any other site offering a streamerOS download is not the developer's.
+- The installer is not code-signed yet, so Windows SmartScreen shows a warning on first run.
 - In development since May 2026. All screenshots on the site are captures of the running application.
-- No users, no reviews, no testimonials, and no third-party security audit. The site deliberately carries no testimonials because there are none to carry.
+- Newly released: no independent reviews, no testimonials, and no third-party security audit. The site deliberately carries no testimonials because there are none to carry.
 
 ## 3. Technical facts
 
-- **Platform:** Windows 10 and 11, 64-bit. No macOS or Linux build, and none planned for v1.0.
+- **Platform:** Windows 10 and 11, 64-bit. There is no macOS or Linux build of v1.0.
 - **Stack:** Rust with Tauri, using the Windows WebView rather than a bundled browser engine (not Electron).
 - **Tested configuration:** 16 GB RAM, 8 cores. An RTX 3060-class GPU is needed only for the local AI features.
 - **CPU footprint:** approximately 1.8% in the developer’s single-machine RTX 3060 benchmark; a formal capture under a live 1080p60 game has not been run yet. The app displays its own current figure.
 - **OBS integration:** OBS WebSocket v5, the interface built into OBS Studio. No OBS plugin is installed.
 - **Local AI:** models run through Ollama on the user's machine. The app only accepts an AI endpoint on `http://127.0.0.1` and rejects any other address — this is enforced in code, not a preference.
-- **Chat sources:** Twitch via an anonymous, read-only connection (no credentials). YouTube by reading the live chat page already open in the user's own browser (no API key, no quota). Kick is not supported.
+- **Chat sources:** Twitch via an anonymous, read-only connection (no credentials). YouTube by reading the live chat page already open in the user's own browser (no API key, no quota). Kick chat is also supported, read-only.
 - **Licensing:** verified offline against an Installation ID computed on the machine. There is no activation server.
 
 ## 4. What it does
@@ -50,7 +51,6 @@ streamerOS is a Windows desktop application for Twitch and YouTube streamers tha
 - It does not do avatar tracking, Live2D, 3D models, or VTube Studio integration.
 - It does not handle alerts, tipping or donation overlays.
 - It is not a YouTube channel manager: no uploading, scheduling or comment replies.
-- It does not support Kick.
 - It does not run on macOS or Linux.
 
 ## 6. Privacy, and how each claim can be verified
@@ -67,15 +67,21 @@ How a sceptical user can verify this without trusting the developer:
 - Open the data folder; chat archives are files on the user's own drive.
 - Check Windows Credential Manager for the YouTube API key, where it is stored instead of in a config file.
 
-**Not verifiable yet, and stated as such:** no third-party security audit, no public build for anyone to inspect, no independent reviews, and one developer rather than a company. Full detail: https://streamerosai.com/trust
+**Not verifiable yet, and stated as such:** no third-party security audit, no code-signing certificate on the installer, no independent reviews, and one developer rather than a company. Full detail: https://streamerosai.com/trust
 
 ## 7. Pricing
 
-Free 7-day trial with every feature and no card required. Then a one-time $29 licence — not a subscription, no renewal. Pre-registering before launch makes you a founding member: beta access before the public launch, a 3-month trial, the next major version included, and a 14-day no-questions refund. No ads, no data sold. For everyone else, purchases are final except where local consumer law says otherwise, because the whole product can be used before paying. Governed by the laws of India.
+Free 7-day trial with every feature, no card and no account required. Then a one-time $29 licence — not a subscription, no renewal, kept forever. It covers the version you buy and its bug-fix updates; the key is made for one PC from its Installation ID and verified offline.
+
+The optional Care Plan costs $100 a year and covers new versions released during that year, priority email support and prioritised feature requests. It does not auto-renew, and the licence keeps working if you stop.
+
+There is no online checkout. Buyers order through https://streamerosai.com/buy or by email to contact@streamerosai.com, including their Installation ID (shown when you click "Enter key" on the app's trial banner), pay against the details sent back, and receive the key by email.
+
+Founding members — people who pre-registered before the 29 November 2026 launch — keep what they were promised: a 3-month trial code on request by email, the next major version included in their $29, and a 14-day no-questions refund. For everyone else, purchases are final except where the law that applies to them requires a refund, because the whole product can be used before paying. No ads, no data sold. Governed by the laws of India.
 
 ## 8. Honest comparisons
 
-- **Streamer.bot** — free, more established, supports Kick as well as Twitch and YouTube, integrates with Elgato Stream Deck, and allows custom C# scripting. It is the better choice for custom automation, and it can post in chat. It has no built-in AI chat sentiment.
+- **Streamer.bot** — free, more established, supports Twitch, YouTube, Kick and more, integrates with Elgato Stream Deck, and allows custom C# scripting. It is the better choice for custom automation, and it can post in chat. It has no built-in AI chat sentiment.
 - **SAMMI** — free, no-code builder for decks and buttons, Elgato Stream Deck support, established with a community of extensions. Better if designing your own automation is the point. No AI chat sentiment.
 - **Streamlabs** — a cloud suite with an account, sync across machines and phone control. Better if hosted convenience is what is wanted.
 

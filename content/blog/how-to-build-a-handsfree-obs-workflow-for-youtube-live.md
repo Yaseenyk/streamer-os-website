@@ -19,7 +19,7 @@ You’ll wire OBS once with [OBS Bridge](/features/obs-bridge), then design smar
 
 ## Before you start
 - Windows PC with OBS (WebSocket v5 server enabled). OBS features require the WebSocket server to be on.
-- streamerOS, which launches February 2027 for Windows. Until then you can [try the live demo](https://demo.streamerosai.com) in your browser, or [pre-register](/download) to get the build on launch day.
+- streamerOS, a Windows app (v1.0 released 29 November 2026). You can [try the live demo](https://demo.streamerosai.com) in your browser, or [download the free trial](/download).
 - YouTube live stream plan: decide your core scenes (Gameplay, Facecam, BRB, Alerts).
 - Optional: Ollama running locally if you want to use the AI Sidekick or other AI features.
 - Tip: Spin up an unlisted test stream to tune thresholds without an audience.

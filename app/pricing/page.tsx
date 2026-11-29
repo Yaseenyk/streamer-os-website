@@ -12,26 +12,27 @@ export const metadata: Metadata = {
   // Root layout applies the `%s · streamerOS` template.
   title: 'Pricing — $29 Once, Not a Subscription',
   description:
-    'streamerOS costs $29 one time. Free unrestricted trial first — 7 days, ' +
-    'or 3 months if you pre-register before the February 2027 launch.',
+    'streamerOS costs $29 one time after a free 7-day trial with every feature. ' +
+    'An optional $100/year Care Plan adds new versions and priority support.',
   alternates: { canonical: `${SITE_URL}/pricing` },
-  // Pre-launch page for an app that is not out yet (planned February 2027):
-  // kept for visitors, kept out of search and the sitemap (19 Nov 2026).
-  robots: { index: false, follow: true },
 };
 
 const FAQ_ITEMS: FaqEntry[] = [
   {
     q: 'Is streamerOS a subscription?',
-    a: 'No. A licence is $29, paid once, and it does not renew. There is no monthly plan, no annual plan and no seat count — the pricing page you are reading is the whole pricing model.',
+    a: 'No. A licence is $29, paid once, and it never expires or stops working. The only yearly option is the Care Plan ($100/year), and it is optional: it adds new versions released during your year, priority email support and prioritised feature requests. It does not renew unless you ask, and if you stop, your licence keeps working.',
   },
   {
     q: 'What do I get in the free trial?',
-    a: 'Everything, with no card required — the Live Cockpit, Auto-Hype Director and OBS control, the Clip Library and Shorts Factory, the AI Sidekick with Creator Memory, the Viral Engine, Aura overlays, Brand Guard, and the sponsor CRM and media kit. It runs 7 days as standard, or 3 months if you pre-register before launch.',
+    a: 'Everything, with no card required — the Live Cockpit, Auto-Hype Director and OBS control, the Clip Library and Shorts Factory, the AI Sidekick with Creator Memory, the Viral Engine, Aura overlays, Brand Guard, and the sponsor CRM and media kit. It runs 7 days from first launch. Founding members who pre-registered before launch can ask for a 3-month code.',
   },
   {
     q: 'What happens when the trial ends?',
     a: 'The features that act during a live stream — OBS control and automation, the live chat monitors, overlays, Shorts Factory, Brand Guard and the AI’s actions — lock until you enter a licence key. Your own data does not: the dashboard with your imported analytics, the Clip Library, the Chat Archive and your last stream’s report stay open, and the AI Sidekick keeps answering up to 10 messages a day. Nothing is deleted, and nothing is charged — there is no card on file.',
+  },
+  {
+    q: 'How do I buy?',
+    a: 'There is no online checkout yet. Click “Enter key” on the app’s trial banner to see your Installation ID, then send it through the order form on the Buy page (or by email). You get payment details back, and once paid, a key made for that PC.',
   },
   {
     q: 'Do I need an account to buy or run it?',
@@ -39,11 +40,11 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Does the $29 licence cover every feature?',
-    a: 'Yes. Every feature in the launch build is included — Shorts Factory, Brand Guard and Creator Memory too — with no add-ons. Founding members get the next major version included as well. For everyone else a future major version may be a separate purchase; it will never become a subscription.',
+    a: 'Yes. Every feature in the version you buy is included — Shorts Factory, Brand Guard and Creator Memory too — with no add-ons, plus bug-fix updates to that version. New versions come with the optional Care Plan. Founding members get the next major version included either way.',
   },
   {
     q: 'What is a founding member?',
-    a: 'Anyone who pre-registers before the February 2027 launch. Founding members get the beta before the public launch, a 3-month trial instead of 7 days, the next major version included in their $29 licence, a 14-day no-questions refund, and a short build-log email about once a month until launch. Pre-registering is free and needs no card.',
+    a: 'Anyone who pre-registered before the 29 November 2026 launch. Founding members get a 3-month trial instead of 7 days (email us for the code), the next major version included in their $29 licence, and a 14-day no-questions refund.',
   },
   {
     q: 'Can I use one licence on more than one PC?',
@@ -54,7 +55,7 @@ const FAQ_ITEMS: FaqEntry[] = [
 // Framed around the business model rather than feature checklists: the question
 // a $29 one-time purchase has to answer is "versus renting it" and "versus free".
 const MODEL_ROWS = [
-  { label: 'What you pay', streameros: '$29 once', subscription: 'Every month, forever', free: 'Nothing' },
+  { label: 'What you pay', streameros: '$29 once (Care Plan optional)', subscription: 'Every month, forever', free: 'Nothing' },
   { label: 'Stops working if you stop paying', streameros: 'No', subscription: 'Yes', free: 'No' },
   { label: 'Needs an account', streameros: 'No', subscription: 'Yes', free: 'Usually' },
   { label: 'Runs with the network unplugged', streameros: 'Yes', subscription: 'No', free: 'Rarely' },
@@ -89,9 +90,8 @@ export default function PricingPage() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Try the whole cockpit free first — every feature, no card. Pre-register
-              before the February 2027 launch and that trial runs three months instead of
-              seven days.
+              Try the whole cockpit free for 7 days — every feature, no card. Keep it for
+              $29 once, and add the optional Care Plan only if you want every new version.
             </p>
           </Reveal>
         </div>
@@ -206,19 +206,24 @@ export default function PricingPage() {
         <div className="mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Become a founding member.
+              Try it on your next stream.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Pre-register before launch and you get the beta first, a 3-month trial,
-              the next major version included in your $29, and a 14-day refund. No card.
+              7 days, every feature, no card. Decide with the real thing.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="/download"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300"
               >
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                href="/buy"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-zinc-100 transition hover:border-white/30 hover:bg-white/5"
+              >
+                Buy a licence
               </Link>
             </div>
           </Reveal>

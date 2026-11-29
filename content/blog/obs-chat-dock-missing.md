@@ -107,7 +107,7 @@ separate Windows app that reads Twitch chat (anonymously, read-only) and YouTube
 chat (from the page in your own browser, no API key) and sorts it as it lands,
 with every line saved to a [local archive](/features/chat-archive). It runs
 beside OBS, not inside it, so it does not depend on the dock at all. It is $29
-once after a free trial and launches February 2027.
+once after a free trial, and available now.
 
 ## Frequently Asked Questions
 

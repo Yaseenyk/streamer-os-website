@@ -6,7 +6,8 @@ type WidgetsProps = { isOpen: boolean; onClose: () => void };
 
 /**
  * One deferred step for everything that is not needed to paint or read the page:
- * the pre-registration dialog and the support chat button. They share a single
+ * the email-signup dialog (pre-registration before launch) and the support chat
+ * button. They share a single
  * chunk (components/Widgets.tsx), requested once, at the first of: a user
  * interaction, the browser going idle after load (3 s cap), or the dialog being
  * opened. Until then a CSS-only placeholder holds the chat button's spot, so

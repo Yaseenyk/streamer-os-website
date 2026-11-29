@@ -4,7 +4,7 @@ import type { Shot } from '@/components/ProductShot';
 // screen — a screen reader should get the same information a sighted visitor
 // does, not the marketing line that happens to sit next to it.
 //
-// Captured from the product repo in simulation mode; see
+// Main shots recaptured from v1.0 (29 Nov 2026) in demo mode; see
 // public/screenshots/README.md for how to retake them.
 //
 // Slots whose file does not exist yet are safe in <Screenshot> and
@@ -15,18 +15,16 @@ export const SHOTS = {
   dashboard: {
     src: '/screenshots/dashboard.webp',
     width: 1600,
-    height: 968,
-    alt: 'The streamerOS cockpit during a live stream, with chat triage, super chat revenue, live sentiment, an AI producer digest and the OBS scene switcher side by side',
+    height: 1000,
+    alt: 'The streamerOS cockpit during a live stream: chat triage with Super Chats and a membership milestone, stream revenue, engagement prompts, top chatters, the Sentiment Horizon dial, the AI Producer and the OBS scene switcher',
     caption: 'The cockpit, mid-stream',
-    mobile: { src: '/screenshots/dashboard-m.webp', width: 880, height: 1253 },
   },
   autoDirector: {
     src: '/screenshots/auto-director.webp',
     width: 1600,
-    height: 993,
-    alt: 'The Auto-Hype Director node canvas with a chat velocity trigger connected through an AND gate into an OBS scene switch action',
+    height: 1000,
+    alt: 'The Auto-Hype Director node canvas: a chat velocity trigger above 5 connected through an AND gate to an action that switches OBS to the Hype Cam scene',
     caption: 'Trigger, logic, action — no scripting',
-    mobile: { src: '/screenshots/auto-director-m.webp', width: 880, height: 305 },
   },
   viralMoments: {
     src: '/screenshots/viral-moments.webp',
@@ -39,42 +37,37 @@ export const SHOTS = {
   obsBridge: {
     src: '/screenshots/obs-bridge.webp',
     width: 1600,
-    height: 395,
-    alt: 'The streamerOS OBS Bridge with a connected OBS instance and five scenes synced into a stream deck',
+    height: 413,
+    alt: 'The streamerOS OBS Bridge connected to OBS at 1.8% CPU next to the game, with five scenes synced into a stream deck and Just Chatting marked live',
     caption: 'Connected over WebSocket v5',
-    mobile: { src: '/screenshots/obs-bridge-m.webp', width: 700, height: 258 },
   },
   clipLibrary: {
     src: '/screenshots/clip-library.webp',
     width: 1600,
-    height: 425,
-    alt: 'The streamerOS Clip Library listing local recordings ranked by hype score, with per-clip chat peaks and event counts',
+    height: 467,
+    alt: 'The streamerOS Clip Library listing local recordings ranked by hype score, each with chat speed and event counts',
     caption: 'Ranked by what chat actually did',
-    mobile: { src: '/screenshots/clip-library-m.webp', width: 880, height: 729 },
   },
   sponsorCrm: {
     src: '/screenshots/sponsor-crm.webp',
     width: 1600,
-    height: 587,
-    alt: 'The streamerOS sponsor pipeline with leads across prospect, contacted, negotiating and won stages and a running open-pipeline total',
+    height: 1000,
+    alt: 'The streamerOS sponsor pipeline with leads across prospect, contacted, negotiating and won, and a running open-pipeline total',
     caption: 'Every deal, every stage',
-    mobile: { src: '/screenshots/sponsor-crm-m.webp', width: 880, height: 968 },
   },
   chatArchive: {
     src: '/screenshots/chat-archive.webp',
     width: 1600,
-    height: 459,
-    alt: 'The streamerOS Chat Archive searching saved stream chat held locally on the machine',
+    height: 1000,
+    alt: 'The streamerOS Chat Archive with saved streams on the left and a past stream’s chat open, filterable by viewers, members and Super Chats, with export',
     caption: 'Your chat history, on your disk',
-    mobile: { src: '/screenshots/chat-archive-m.webp', width: 880, height: 562 },
   },
   aura: {
     src: '/screenshots/aura.webp',
     width: 1600,
-    height: 993,
-    alt: 'The Aura Studio overlay gallery showing vibe-reactive OBS overlays with the active one highlighted',
-    caption: 'Overlays that react to the room',
-    mobile: { src: '/screenshots/aura-m.webp', width: 880, height: 515 },
+    height: 1000,
+    alt: 'The Aura Studio templates board: name lower thirds, a Starting Soon screen, a subscriber goal bar, a like-and-subscribe reminder and a webcam frame, each ready to send to OBS',
+    caption: 'Overlays and scenes, ready for OBS',
   },
 
   // Panel-level detail — the individual widgets, cropped out of the cockpit.

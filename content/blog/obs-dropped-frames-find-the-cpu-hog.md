@@ -72,7 +72,7 @@ The lesson for a streamer is not about speech models. It is that the thing eatin
 5. **Change one thing, then sample again.** I would not have trusted the fix without the second run.
 6. **Be suspicious of your own tools first.** I am saying this about software I wrote.
 
-If you are budgeting CPU headroom on a modest PC, the [low-CPU OBS settings guide](/blog/best-obs-settings-for-low-cpu-streaming) is the next stop. streamerOS launches in February 2027 and the pre-registration box below is how you hear about it; its CPU numbers live on the [performance page](/features/performance), and until the RTX benchmark is done I will not claim more than that page says.
+If you are budgeting CPU headroom on a modest PC, the [low-CPU OBS settings guide](/blog/best-obs-settings-for-low-cpu-streaming) is the next stop. streamerOS is available now and the box below links to the free trial; its CPU numbers live on the [performance page](/features/performance), and until the RTX benchmark is done I will not claim more than that page says.
 
 ## Frequently asked questions
 

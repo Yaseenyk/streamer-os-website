@@ -65,7 +65,7 @@ export default function LowEndPcPage() {
           'If OBS and your game are already fighting for the CPU before any companion app is running, streamerOS saves you what the other app was costing — not more.',
           'The published requirements are Windows 10 or 11 with 16 GB of RAM and 8 cores. Most of that headroom is for your game and OBS, not for streamerOS, but it is the configuration it is tested against.',
           'The local AI features — chat sentiment, the AI Sidekick, Brand Guard — run models on your own machine and want an RTX 3060-class GPU. On weaker hardware you can run the cockpit and the automation, but those features are out of reach.',
-          'It is Windows only. There is no macOS or Linux build, and none planned for v1.0.',
+          'It is Windows only. There is no macOS or Linux build of v1.0.',
           'It cannot fix a bad upload. If your bitrate is dropping frames on the network side, no local app changes that.',
         ],
       }}
@@ -89,7 +89,7 @@ export default function LowEndPcPage() {
       ]}
       cta={{
         heading: 'Give the machine back to the game',
-        body: 'streamerOS v1.0 arrives in February 2027 for Windows 10 and 11.',
+        body: 'streamerOS v1.0 is out now for Windows 10 and 11. Try every feature free for 7 days, then $29 once.',
       }}
     />
   );

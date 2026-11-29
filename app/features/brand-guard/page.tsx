@@ -65,7 +65,7 @@ const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: 'Is Brand Guard included in the $29 licence?',
-    a: 'Yes. streamerOS is free for 7 days, then $29 once, and the licence includes Brand Guard. It is not an add-on or a separate tier. It ships at launch in February 2027.',
+    a: 'Yes. streamerOS is free for 7 days, then $29 once, and the licence includes Brand Guard. It is not an add-on or a separate tier, and it is in v1.0, available now.',
   },
 ];
 
@@ -399,14 +399,14 @@ export default function BrandGuardGuidePage() {
               Take the sponsor read with a second pair of ears.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              Brand Guard ships at launch in February 2027. Free for 7 days, then
+              Brand Guard is in streamerOS v1.0, available now. Free for 7 days, then
               $29 once — Brand Guard is included, and your voice is transcribed on
               your PC, not in the cloud.
             </p>
             <LaunchBadge className="mt-8" />
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <PreRegisterButton className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#05070A] transition hover:bg-cyan-300">
-                Get the beta
+                Download free trial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </PreRegisterButton>
               <Link

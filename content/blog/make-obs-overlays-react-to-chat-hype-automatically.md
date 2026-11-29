@@ -24,7 +24,7 @@ If you also want the app to auto-switch scenes on spikes, you can add Auto-Hype 
 
 ## Requirements
 - Windows PC with OBS installed and its WebSocket server enabled (v5).
-- streamerOS, which launches February 2027 for Windows. Until then you can [try the live demo](https://demo.streamerosai.com) in your browser, or [pre-register](/download) to get the build on launch day.
+- streamerOS, a Windows app (v1.0 released 29 November 2026). You can [try the live demo](https://demo.streamerosai.com) in your browser, or [download the free trial](/download).
 - Twitch or YouTube chat connected to OBS/stream as usual.
 - Optional: If you plan to use mood-based reactions, enable Live Chat Sentiment in streamerOS. AI features require Ollama running locally.
 
