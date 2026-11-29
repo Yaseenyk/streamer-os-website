@@ -43,6 +43,14 @@ const COMPARISONS: Comparison[] = [
       'Streamer.bot wins on custom automation: free, established, a chat bot that posts, Stream Deck, and C# when you need it.',
   },
   {
+    name: 'streamerOS vs StreamerFriend',
+    href: '/vs/streamerfriend',
+    summary:
+      'A web dashboard for chat questions and mood, against a local app that acts on the mood in OBS.',
+    theirStrength:
+      'StreamerFriend wins on ranking viewer questions and spotting spam waves, in any browser, free to start.',
+  },
+  {
     name: 'streamerOS vs SAMMI',
     href: '/vs/sammi',
     summary:

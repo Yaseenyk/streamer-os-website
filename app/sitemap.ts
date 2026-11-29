@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Commercial pages, indexable since the v1.0 launch (29 Nov 2026).
     { url: `${BASE_URL}/download`, changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/pricing`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/chat-sentiment`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/vs/streamerfriend`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/obs-overlays`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/stream-deck-alternative`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/buy`, changeFrequency: 'monthly', priority: 0.7 },

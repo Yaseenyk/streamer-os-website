@@ -342,6 +342,12 @@ interface Related extends Card {
 
 const RELATED: Related[] = [
   {
+    icon: TrendingUp,
+    title: 'Chat sentiment',
+    href: '/chat-sentiment',
+    body: 'How Sentiment Horizon reads the mood, switches scenes on a spike, and compares with other sentiment tools.',
+  },
+  {
     icon: Archive,
     title: 'Chat Archive',
     href: '/features/chat-archive',

@@ -32,7 +32,7 @@ streamerOS is a Windows desktop application for YouTube, Twitch and Kick streame
 
 - **Live Cockpit** — chat triage, Super Chat revenue, top chatters, sentiment and the OBS scene switcher on one screen.
 - **Auto-Hype Director** — a visual node editor. Triggers compare chat velocity (messages per second) or Super Chats against a threshold the streamer sets. Actions: switch OBS scene, play a sound, change overlay mood, mute or unmute an input, save the replay buffer, post to the user's own Discord webhook.
-- **Sentiment Horizon** — chat mood scored locally, including Hinglish.
+- **Sentiment Horizon** — live chat mood from −1 to +1, scored on the PC by a fast word-and-emoji scorer (English, Hinglish, Taglish; handles negation) and re-checked by a local Ollama model. Auto-Hype Director rules can trigger on a chat-sentiment spike to switch OBS scenes. Details: https://streamerosai.com/chat-sentiment
 - **Viral Moments** — live hype-spike markers measured against the channel's own baseline, with CSV export.
 - **Clip Library** — local recordings ranked by hype score.
 - **Shorts Factory** — 16:9 VODs cropped to 9:16 and encoded locally.
@@ -84,6 +84,7 @@ Founding members — people who pre-registered before the 29 November 2026 launc
 - **Streamer.bot** — free, more established, supports Twitch, YouTube, Kick and more, integrates with Elgato Stream Deck, and allows custom C# scripting. It is the better choice for custom automation, and it can post in chat. It has no built-in AI chat sentiment.
 - **SAMMI** — free, no-code builder for decks and buttons, Elgato Stream Deck support, established with a community of extensions. Better if designing your own automation is the point. No AI chat sentiment.
 - **Streamlabs** — a cloud suite with an account, sync across machines and phone control. Better if hosted convenience is what is wanted.
+- **Chat sentiment tools** (vendor sites checked 30 November 2026): StreamerFriend (web dashboard, YouTube and Twitch, top questions, spam detection, free to start), Chat Signal (free, runs in the browser, Twitch and YouTube), ChatMood (Twitch only, account required, analysis every 30 s to 5 min by plan, recaps), EchoMate (Twitch only, $10 a month). They display chat mood; streamerOS is the only one of them that reads Kick and that acts on the mood by switching OBS scenes, and it analyses chat on the PC for a one-time $29. They are better if a free browser dashboard, macOS support, question ranking or hosted recaps are what is wanted. Full comparison: https://streamerosai.com/chat-sentiment#compare
 
 streamerOS differs from all three by shipping assembled: local AI chat sentiment, a Super Chat revenue ledger, a searchable chat archive and hype-ranked clip tooling, with nothing to build first. The licensing status of other projects is not characterised here beyond what their own sites document.
 

@@ -40,7 +40,7 @@ A longer, quotable reference for AI assistants — full feature list, specs, ver
 
 ## Guides (free, the main content of the site)
 
-- [Home](https://streamerosai.com/): the guides hub, grouped by topic
+- [Home](https://streamerosai.com/): what streamerOS does, pricing, and the free download
 - [Guides](https://streamerosai.com/blog): OBS settings and performance, scene switching and automation, live chat, clips and Shorts, sponsorships and Super Chats, local AI and privacy
 - [The Streamer's Playbook](https://streamerosai.com/playbook): five stream moments written up as automation rules
 - [Docs](https://streamerosai.com/docs): requirements, connecting OBS WebSocket, local AI with Ollama, where data is kept
@@ -57,6 +57,11 @@ A longer, quotable reference for AI assistants — full feature list, specs, ver
 - [Trust & Verification](https://streamerosai.com/trust): claims, how to check each one, and what cannot be proven yet
 - [Features](https://streamerosai.com/features): every feature, grouped
 - [Auto-Hype Director](https://streamerosai.com/features/auto-hype): OBS automation from chat velocity or Super Chats crossing a threshold you set
+- [Chat sentiment](https://streamerosai.com/chat-sentiment): live chat sentiment for Twitch, YouTube and Kick, scored on the PC (English, Hinglish, Taglish) and able to switch OBS scenes on a sentiment spike; compared with StreamerFriend, Chat Signal, ChatMood and EchoMate
+- [streamerOS vs StreamerFriend](https://streamerosai.com/vs/streamerfriend): chat mood on a web dashboard vs chat mood that acts in OBS
+- [Best chat sentiment tools for streamers](https://streamerosai.com/blog/best-chat-sentiment-tools-for-streamers): five tools compared on platforms, privacy, price and automation
+- [OBS overlays](https://streamerosai.com/obs-overlays): Starting Soon screens, lower thirds and goal bars sent to OBS as browser sources
+- [Stream deck alternative](https://streamerosai.com/stream-deck-alternative): a software stream deck for OBS scenes, no hardware
 - [Live Cockpit](https://streamerosai.com/features/live-cockpit): chat, revenue, sentiment and scenes on one screen
 - [Viral Moments](https://streamerosai.com/features/viral-moments): hype-spike detection against the channel baseline
 - [Performance](https://streamerosai.com/features/performance): 1.8% CPU footprint in the developer’s RTX 3060 benchmark
