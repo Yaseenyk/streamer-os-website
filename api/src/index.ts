@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
-import { embed, streamText, convertToModelMessages, type UIMessage } from 'ai';
+import { embed, embedMany, streamText, convertToModelMessages, type UIMessage } from 'ai';
 import { Index } from '@upstash/vector';
 import { ChatGuard, type GuardLimits } from './guard';
 
@@ -19,6 +19,9 @@ export interface Env {
   UPSTASH_VECTOR_REST_TOKEN: string;
   /** Secret key for hashing visitor IPs (HMAC-SHA256). Raw IPs are never stored. */
   IP_HASH_SECRET: string;
+  /** Optional READ-WRITE Upstash token, used only by /admin/reingest. The
+   *  chat path keeps the read-only UPSTASH_VECTOR_REST_TOKEN. */
+  UPSTASH_VECTOR_WRITE_TOKEN?: string;
   /** Bearer token for /admin/* (stats, unban). Unset = admin endpoints disabled. */
   ADMIN_TOKEN?: string;
   /** Edge burst limiter (wrangler.toml [[ratelimits]]). */
@@ -380,6 +383,47 @@ app.post('/admin/unban/:prefix', async (c) => {
   const prefix = c.req.param('prefix');
   if (!/^[0-9a-f]{6,64}$/.test(prefix)) return refuse(c, 400, 'bad_request', 'Invalid prefix.');
   return c.json({ unbanned: await guard(c.env).unban(prefix) });
+});
+
+// Re-index the knowledge base from inside the worker, using the worker's own
+// Upstash + Gemini secrets (Cloudflare never returns secret values, so they
+// cannot be copied to a laptop to run scripts/ingest.ts). Admin-only. Body =
+// the raw docs/knowledge-base.md. Same chunking, ids and embedding model as
+// scripts/ingest.ts; also deletes leftover `kb-N` chunks from a longer, older
+// knowledge base so stale text can never be retrieved.
+const MAX_KB_BYTES = 300_000;
+const MAX_KB_CHUNKS = 400;
+
+app.post('/admin/reingest', async (c) => {
+  if (!(await isAdmin(c))) return refuse(c, 404, 'not_found', 'Not found.');
+  const raw = await c.req.text();
+  if (!raw.trim() || raw.length > MAX_KB_BYTES) return refuse(c, 400, 'bad_request', 'Empty or too large.');
+  const chunks = raw
+    .split(/\n(?=#{2,3}\s)/)
+    .map((chunk) => chunk.trim())
+    .filter((chunk) => chunk.length > 0);
+  if (chunks.length === 0 || chunks.length > MAX_KB_CHUNKS) return refuse(c, 400, 'bad_request', 'Unexpected chunk count.');
+  // The chat path's token is read-only by design; writing needs the separate
+  // write token, set once with `npx wrangler secret put UPSTASH_VECTOR_WRITE_TOKEN`.
+  const writeToken = c.env.UPSTASH_VECTOR_WRITE_TOKEN;
+  if (!writeToken) {
+    return refuse(c, 409, 'write_token_missing', 'Set the UPSTASH_VECTOR_WRITE_TOKEN worker secret (read-write token from the Upstash console) first.');
+  }
+
+  const google = createGoogleGenerativeAI({ apiKey: c.env.GOOGLE_GENERATIVE_AI_API_KEY });
+  const { embeddings } = await embedMany({
+    model: google.textEmbeddingModel('gemini-embedding-001'),
+    values: chunks,
+    providerOptions: { google: { outputDimensionality: 768 } },
+  });
+  const index = new Index({ url: c.env.UPSTASH_VECTOR_REST_URL, token: writeToken });
+  await index.upsert(chunks.map((text, i) => ({ id: `kb-${i}`, vector: embeddings[i], metadata: { text } })));
+
+  // Remove stale chunks left by an older, longer knowledge base.
+  const stale = Array.from({ length: MAX_KB_CHUNKS }, (_, k) => `kb-${chunks.length + k}`);
+  const deleted = await index.delete(stale);
+  audit('kb_reingest', { chunks: chunks.length, stale_deleted: typeof deleted === 'object' && deleted ? (deleted as { deleted?: number }).deleted ?? 0 : deleted });
+  return c.json({ chunks: chunks.length, staleDeleted: deleted });
 });
 
 export default app;
