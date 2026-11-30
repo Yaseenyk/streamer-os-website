@@ -1,6 +1,6 @@
 {
   "version": "0.0.0",
-  "notes": "Placeholder manifest. streamerOS v1.0 launches February 2027 and no public build exists yet. The version is 0.0.0 so that no installed client ever treats this as an available update; replace it with the real version, signature and asset URL at release.",
+  "notes": "No signed update manifest is published yet. The version stays 0.0.0 so no installed client treats this as an update; download new versions from https://streamerosai.com/download.",
   "pub_date": "2026-10-10T00:00:00Z",
   "platforms": {
     "windows-x86_64": {

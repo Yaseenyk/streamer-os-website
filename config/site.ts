@@ -14,23 +14,23 @@ export const siteConfig = {
    *  the browser (static export of the app repo's `npm run build:demo`, no
    *  backend, nothing connected). Opens in a new tab. Empty → demo CTAs hide. */
   demoUrl: 'https://demo.streamerosai.com',
-  /** Windows installer (v1.0, released 29 Nov 2026). Hosted as a GitHub Release
+  /** Windows installer (v1.0.1, released 30 Nov 2026; v1.0.0 launched 29 Nov). Hosted as a GitHub Release
    *  asset on this public site repo — the app repo is private, and GitHub Pages
    *  is a poor place for a 24 MB binary that changes every version. Not
    *  code-signed yet: the download page explains SmartScreen and the checksum. */
   downloadUrl:
-    'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.0/streamerOS_1.0.0_x64-setup.exe',
+    'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.1/streamerOS_1.0.1_x64-setup.exe',
   /** Current release, shown on the download and trust pages and in JSON-LD. */
   release: {
-    version: '1.0.0',
-    date: '2026-11-29',
+    version: '1.0.1',
+    date: '2026-11-30',
     sizeMb: 24,
     /** SHA-256 of the setup .exe and the .msi, published so a download from
      *  anywhere can be checked against this site. Update with every release. */
-    sha256Exe: 'c005298025e394cb348cf25bf39f22b88564f5e2de8294a63215f31b296a61a7',
-    sha256Msi: '9cd1516b24bce3acfe27a31beea0bb377eaba08598a9a558742f4cbf2bcc55d3',
+    sha256Exe: 'ba9bb670b6bbe55b1dbe4036cdc6cdf92cee3105c12dbb339964a396619a16bc',
+    sha256Msi: '8227eb991b74364dca888028d14e92593751809961091ffeca82b452037a13f4',
     msiUrl:
-      'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.0/streamerOS_1.0.0_x64_en-US.msi',
+      'https://github.com/Yaseenyk/streamer-os-website/releases/download/v1.0.1/streamerOS_1.0.1_x64_en-US.msi',
   },
   /** No checkout yet: buying goes through the contact form on `/buy`. Keys are
    *  made per PC from the Installation ID, so the buyer sends that and gets a

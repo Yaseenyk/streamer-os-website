@@ -32,6 +32,7 @@ streamerOS is a Windows desktop application for YouTube, Twitch and Kick streame
 
 - **Live Cockpit** — chat triage, Super Chat revenue, top chatters, sentiment and the OBS scene switcher on one screen.
 - **Auto-Hype Director** — a visual node editor. Triggers compare chat velocity (messages per second) or Super Chats against a threshold the streamer sets. Actions: switch OBS scene, play a sound, change overlay mood, mute or unmute an input, save the replay buffer, post to the user's own Discord webhook.
+- **Multistream chat** (v1.0.1, 30 November 2026) — connect YouTube, Twitch and Kick at the same time; their chat is merged into one feed with a platform icon on every line and per-platform filters, chat speed is combined across platforms for automation and reports, and each platform can be disconnected on its own.
 - **Sentiment Horizon** — live chat mood from −1 to +1, scored on the PC by a fast word-and-emoji scorer (English, Hinglish, Taglish; handles negation) and re-checked by a local Ollama model. Auto-Hype Director rules can trigger on a chat-sentiment spike to switch OBS scenes. Details: https://streamerosai.com/chat-sentiment
 - **Viral Moments** — live hype-spike markers measured against the channel's own baseline, with CSV export.
 - **Clip Library** — local recordings ranked by hype score.

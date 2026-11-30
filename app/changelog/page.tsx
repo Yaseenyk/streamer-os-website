@@ -7,7 +7,7 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = {
   title: 'Changelog',
   description:
-    'streamerOS v1.0.0 release notes (29 November 2026), and a development log of when each part of the cockpit first landed.',
+    'streamerOS release notes — v1.0.1 multistream chat (30 November 2026), v1.0.0 launch (29 November 2026) — and a development log of when each part of the cockpit first landed.',
   alternates: { canonical: 'https://streamerosai.com/changelog' },
 };
 
@@ -27,6 +27,22 @@ interface Release {
 // page a sceptical buyer checks.
 const RELEASES: Release[] = [
   {
+    version: 'v1.0.1',
+    date: '2026-11-30',
+    tag: 'Update',
+    summary: 'Multistream chat: connect YouTube, Twitch and Kick at the same time and read all of it in one merged feed. Free update for every v1.0 licence.',
+    changes: [
+      'Connect YouTube, Twitch and Kick together — each platform keeps its own connection, and switching tabs in Go Live no longer stops the one already connected',
+      'One merged chat feed in Chat Triage, with a platform icon on every line and All / YouTube / Twitch / Kick filters',
+      'Twitch chat now shows each viewer’s display name, like YouTube and Kick',
+      'Chat speed is combined across platforms, so Auto-Hype Director rules, overlays and the post-stream report see your whole audience',
+      'Viral Moments follows your Go Live connections — combined speed and every platform’s hype spikes — instead of opening a second connection',
+      'The Chat Archive records which platform each message came from',
+      'Disconnect or reconnect one platform without touching the others',
+    ],
+    current: true,
+  },
+  {
     version: 'v1.0.0',
     date: '2026-11-29',
     tag: 'Launch',
@@ -44,7 +60,6 @@ const RELEASES: Release[] = [
       'Chat Archive, Sponsor CRM and the Media Kit Generator',
       'Offline licence keys tied to your PC, and a free tier that keeps your own data readable after the trial',
     ],
-    current: true,
   },
   {
     version: 'September 2026',
@@ -105,13 +120,14 @@ export default function ChangelogPage() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-              What is in v1.0.0, and a log of when each part of the cockpit first
-              landed during development.
+              What is in each release, and a log of when each part of the cockpit
+              first landed during development.
             </p>
             <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-500">
               v1.0.0, released on 29 November 2026, is the first public streamerOS
-              build. Every entry below it is a development log — the month that work
-              landed in the codebase, not a public release.
+              build; v1.0.1 followed a day later. Every entry below them is a
+              development log — the month that work landed in the codebase, not a
+              public release.
             </p>
           </Reveal>
         </div>

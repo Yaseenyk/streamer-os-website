@@ -35,7 +35,7 @@ const STEPS = [
   },
   {
     title: 'Launch and connect',
-    body: 'Open streamerOS, then connect OBS and your chat (YouTube, Twitch or Kick). Your 7-day trial starts on first launch, with every feature unlocked.',
+    body: 'Open streamerOS, then connect OBS and your chat — YouTube, Twitch, Kick, or all three at once for one merged feed. Your 7-day trial starts on first launch, with every feature unlocked.',
   },
   {
     title: 'Keep it',

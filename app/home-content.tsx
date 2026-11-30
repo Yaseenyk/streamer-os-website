@@ -56,9 +56,10 @@ function Hero() {
             One app instead of five streaming subscriptions.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-balance text-lg leading-relaxed text-zinc-400">
-            streamerOS runs next to OBS and handles the busywork: it switches scenes when chat
-            explodes, puts overlays and Starting Soon screens on stream, tracks Super Chats, finds
-            your clips and keeps your sponsor deals — on your own PC, at about 1.8% CPU.
+            streamerOS runs next to OBS and handles the busywork: it merges YouTube, Twitch and
+            Kick chat into one feed, switches scenes when chat explodes, puts overlays and Starting
+            Soon screens on stream, tracks Super Chats and finds your clips — on your own PC, at
+            about 1.8% CPU.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/download" className={BTN_PRIMARY}>
@@ -71,7 +72,7 @@ function Hero() {
             </Link>
           </div>
           <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-zinc-500">
-            {['7 days, every feature', 'No card, no account', 'YouTube · Twitch · Kick', 'Works with OBS 28+'].map((t) => (
+            {['7 days, every feature', 'No card, no account', 'YouTube + Twitch + Kick in one chat', 'Works with OBS 28+'].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-cyan-400" strokeWidth={2.5} aria-hidden />
                 {t}
@@ -266,7 +267,7 @@ function Features() {
 const PROOF = [
   { icon: Cpu, stat: '~1.8%', label: 'CPU in the developer’s benchmark, next to a running game' },
   { icon: ShieldCheck, stat: '0', label: 'accounts, cloud servers or telemetry — chat and audio stay on your PC' },
-  { icon: Workflow, stat: '3', label: 'chat platforms: YouTube, Twitch and Kick' },
+  { icon: Workflow, stat: '3-in-1', label: 'YouTube, Twitch and Kick chat, merged into one feed while you multistream' },
   { icon: Sparkles, stat: 'Local', label: 'AI through Ollama on your own GPU — optional, never a cloud bill' },
 ];
 
@@ -399,7 +400,7 @@ const FAQ: FaqEntry[] = [
   },
   {
     q: 'Which platforms does it support?',
-    a: 'It reads chat from YouTube, Twitch and Kick, and controls OBS Studio 28 or later over WebSocket v5. It runs on Windows 10 and 11.',
+    a: 'It reads chat from YouTube, Twitch and Kick — one, two or all three at once, merged into a single feed with a platform icon on every line — and controls OBS Studio 28 or later over WebSocket v5. It runs on Windows 10 and 11.',
   },
   {
     q: 'How do I buy a licence?',
