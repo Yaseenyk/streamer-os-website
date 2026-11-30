@@ -2,9 +2,11 @@
 
 > Authoritative support reference for streamerOS tier-1 customer support. The
 > website support chat answers only from this document, so every statement here
-> must be true of the released build (v1.0.0, launched 2026-11-29). Rewritten
-> 2026-09-11 against the product repository (API specification, feature code and
-> licence gates); launch, pricing and buying facts updated 2026-11-29.
+> must be true of the released build (v1.0.1, released 2026-11-30; v1.0.0
+> launched 2026-11-29). Rewritten 2026-09-11 against the product repository (API
+> specification, feature code and licence gates); launch, pricing and buying facts
+> updated 2026-11-29; multistream chat, triggers and overlay facts updated
+> 2026-11-30 for v1.0.1.
 >
 > After editing, re-ingest it into the support index (`api/scripts/ingest.ts`) —
 > the chat widget reads the index, not this file.
@@ -16,8 +18,9 @@
 ### What streamerOS Is and Who streamerOS Is For
 
 streamerOS is a desktop cockpit for live streamers on YouTube Live, Twitch and
-Kick. Version 1.0 was released on 29 November 2026 and can be downloaded at
-https://streamerosai.com/download. It runs natively on Windows 10 and 11 and sits alongside OBS Studio: it reads
+Kick. Version 1.0 was released on 29 November 2026; the current version is
+v1.0.1 (30 November 2026), a free update for every v1.0 licence that adds
+multistream chat. Download it at https://streamerosai.com/download. It runs natively on Windows 10 and 11 and sits alongside OBS Studio: it reads
 your chat, measures what your audience is doing, drives OBS for you, and helps
 with the work around the stream — clips, Shorts, upload titles, sponsors. It is
 built in Rust (on Tauri) so it can run next to a game and OBS on one machine.
@@ -182,9 +185,12 @@ password is kept in memory while the app runs and is not written to disk.
 
 The dashboard is the home screen during a stream. It shows:
 
-- **Command Center** — one-click OBS connection and YouTube chat status.
+- **Command Center** — one-click OBS connection and the status of each connected
+  chat platform (YouTube, Twitch, Kick).
 - **Chat Triage** — one chat feed with All, Viewers, Members and Super Chats
-  tabs and live counts. Regular viewer messages pass a local moderation filter
+  tabs and live counts. When more than one platform is connected, every line
+  shows a YouTube, Twitch or Kick icon and platform chips (All platforms ·
+  YouTube · Twitch · Kick) filter the feed. Regular viewer messages pass a local moderation filter
   that hides toxic and spam lines; member and Super Chat messages are always
   shown. It follows the newest message and pauses when you scroll up.
 - **Stream Revenue** — every Super Chat is recorded to a local ledger. It shows
@@ -196,6 +202,19 @@ The dashboard is the home screen during a stream. It shows:
 - **Sentiment Horizon** — see below.
 - **OBS Scene Switcher** — your scenes with the live one highlighted; one click
   switches.
+
+### Multistream Chat (v1.0.1)
+
+YouTube, Twitch and Kick can be connected at the same time from the Go Live
+panel. Each platform has its own tab and its own connection: switching tabs never
+stops a platform that is already connected, and Disconnect or Reconnect acts on
+the selected platform only. All connected platforms feed one merged chat (Chat
+Triage), the Chat Archive, Sentiment Horizon and the keyword cloud. Chat speed is
+summed across platforms, so Auto-Hype Director rules, the Aura overlay mood and
+the post-stream report react to the whole audience. Twitch lines show the
+viewer's public display name. Chat is read-only: streamerOS never posts in any
+chat. Concurrent platforms share one session, so every platform's hype spikes
+land in the same post-stream report.
 
 ### Sentiment Horizon
 
@@ -213,11 +232,16 @@ else keeps running. It resumes automatically when Ollama is back.
 
 Viral Moments measures chat velocity (messages per second) against the current
 stream's own baseline and marks every hype spike with a timestamp while you are
-live. Markers export to CSV and feed Shorts Factory.
+live. Markers export to CSV and feed Shorts Factory. While Go Live has platforms
+connected, the Viral Moments screen follows those connections (combined chat speed
+and every platform's spikes) instead of opening a second connection; its "Report
+so far" button opens the post-stream report without disconnecting anything.
 
 ### Chat Archive
 
-Every chat line from YouTube or Twitch is saved locally, grouped by stream.
+Every chat line from YouTube, Twitch or Kick is saved locally, grouped by
+stream, with the platform it came from (lines archived before v1.0.1 have no
+platform tag).
 Users can search message text and usernames, filter by message type, label a
 stream, redact a single message, delete a stream, and export a stream as a
 compressed JSON file into the workspace (and import it back). The AI Sidekick
@@ -235,7 +259,15 @@ A gallery of ready-made OBS overlays that react to the stream's vibe — Calm,
 Hype, Combat or Tense — derived from the foreground game and chat velocity, with
 an adjustable hype threshold. streamerOS serves the active overlay from the
 user's PC; add it to OBS as a Browser Source at the local address the app shows.
-Switching designs in the gallery changes what that source shows.
+Switching designs in the gallery changes what that source shows. The Templates
+board has ready-made scenes and overlays (Starting Soon, BRB and end screens,
+name lower thirds, subscriber goal bars, like-and-subscribe reminders, webcam
+frames) in several looks (Soft Minimal, Cozy Lo-fi, Neon Cyber, Pastel Moon).
+"Use template" opens one in the Aura Scene Builder; "Copy OBS URL" copies its
+local address, which you add in OBS as a Browser Source at 1920×1080. For a light
+load set the source to 30 FPS and tick "Shutdown source when not visible". The
+overlay is a browser source like any other — streamerOS does not render into OBS
+directly.
 
 ### Aura Scene Builder
 
@@ -248,12 +280,15 @@ generate a scene on request.
 
 A visual node editor for stream automation:
 
-- **Trigger nodes** compare **chat velocity** or **Super Chat** amount against a
-  threshold you set (above or below).
+- **Trigger nodes** compare **Chat Velocity** (messages per second, summed across
+  connected platforms), **Sentiment Spike** (chat mood) or **Super Chat ($)**
+  amount against a threshold you set (above or below). Chat is sampled about once
+  a second, so a rule reacts within a second or so, not in the same video frame.
 - **Logic nodes** combine triggers with **AND** or **OR**.
-- **Action nodes** can switch an OBS scene, play a sound clip from the clips
-  folder, set the Aura overlay's mood, mute or unmute an OBS audio input, save the
-  OBS replay buffer, or post a message to a Discord webhook.
+- **Action nodes**: Switch OBS Scene, Trigger Audio (a sound clip from the clips
+  folder), Trigger Aura Overlay (set the overlay's mood), Mute Audio (an OBS audio
+  input), Save OBS Clip (the replay buffer) and Discord Webhook. There is no timed
+  "return to the previous scene" action and no minimum-time-on-scene setting.
 
 Scene switches fire once when a condition becomes true rather than repeatedly,
 and sounds have a cooldown so they do not stack. Rules are saved on the PC.

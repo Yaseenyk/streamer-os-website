@@ -33,7 +33,7 @@ What sets it apart is that the reading is wired to OBS. In the Auto-Hype Directo
 
 - **Best for:** streamers on YouTube, Twitch or Kick who want automation, not just a chart.
 - **Watch out for:** Windows only; it is an install, not a browser tab.
-- [Chat sentiment in streamerOS](/chat-sentiment)
+- [Chat sentiment in streamerOS](/chat-sentiment) · [setup guide](/docs/chat-sentiment-setup)
 
 ### 2. StreamerFriend — best for catching viewer questions
 

@@ -2,6 +2,7 @@
 title: "OBS Automatic Scene Switcher Not Switching: The Cold-Start Bug"
 description: "My OBS scene automation stopped switching after a cold boot, then spammed OBS with a deleted scene name. What went wrong and the checks that fix it."
 date: "2026-11-04"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Automation"]
 ---
@@ -54,7 +55,7 @@ If you use the Advanced Scene Switcher plugin, our [macro guide](/blog/obs-advan
 5. **Read the log before the settings.** Two lines in a log told me more than an hour of clicking.
 6. **Expect revert logic to need the same test:** trigger, hold, end, and watch for the scene to return.
 
-streamerOS does this switching from chat speed, locally, over OBS's WebSocket connection. It is a Windows app, available now; the [OBS Bridge page](/features/obs-bridge) explains the connection and the box below links to the free trial. It reads one chat source at a time, which is worth knowing before you build a setup around it.
+streamerOS does this switching from chat speed, locally, over OBS's WebSocket connection. It is a Windows app, available now; the [OBS Bridge page](/features/obs-bridge) explains the connection and the box below links to the free trial. It reads YouTube, Twitch and Kick chat — one platform or all three at once, with chat speed summed across them — and the [step-by-step rule setup](/docs/auto-switch-obs-scenes-on-chat-hype) shows how to build and test a rule.
 
 ## Frequently asked questions
 

@@ -2,6 +2,7 @@
 title: "How to Auto-Clip Twitch Highlights Without Watching the VOD"
 description: "Your best moments are already marked — by chat. How to catch highlights automatically while you play, and get timestamps your editor can jump straight to."
 date: "2026-09-09"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Twitch", "Clips", "Automation"]
 ---
@@ -41,9 +42,9 @@ moments worth catching, because those are the ones where your hands are busy.
 when it spikes past your baseline it records a timestamp. You do nothing. At the
 end of the stream you have a list of moments with times attached.
 
-That third one is what streamerOS's [Viral Hook Marker](/features/viral-moments) does — live, locally,
-reading Twitch IRC and YouTube chat directly, marking spikes while you play and
-exporting the markers as CSV.
+That third one is what streamerOS's [Viral Moments](/features/viral-moments) does — live, locally,
+reading YouTube, Twitch and Kick chat directly (one platform or several at once),
+marking spikes while you play and exporting the markers as CSV.
 
 ## Markers beat finished clips
 
@@ -58,7 +59,8 @@ is a harder problem and produces mediocre results, because framing a clip
 requires knowing where it starts, which is a judgement about context. A marker
 plus your editor beats an automatic cut nearly every time.
 
-For clarity on where streamerOS sits: live spike marking, [CSV export](/features/clip-library)
+For clarity on where streamerOS sits: live spike marking with [CSV export](/features/viral-moments),
+a [Clip Library](/features/clip-library) that ranks your recordings by chat activity,
 and [Shorts Factory](/features/shorts-factory) — which crops a marked moment into a
 9:16 clip inside the app — are all in **v1.0, released 29 November 2026**. Shorts
 Factory does a centred crop, so the markers still export to your editor for

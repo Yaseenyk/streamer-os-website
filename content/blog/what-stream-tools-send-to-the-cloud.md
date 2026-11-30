@@ -2,7 +2,7 @@
 title: "What Your Stream Tools Send to the Cloud, and How to Check"
 description: "What leaves your PC when you run cloud streaming tools (chat, analytics, mic audio), how a hosted widget differs from a local one, four tests you can run, and where cloud is better."
 date: "2026-09-09"
-updated: "2026-11-16"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Privacy", "Security", "OBS Studio"]
 ---
@@ -99,12 +99,16 @@ companion app is uploading steadily while you stream, it is sending something.
 Whether that matters is your call — but now it is a decision instead of an
 assumption.
 
-The strongest version of the test: **unplug the network mid-stream.** Local
-features keep working. Cloud features stop.
+A stronger version of the test is to **unplug the network briefly** — with one
+caveat: chat itself arrives over the internet, so every chat tool goes quiet
+when you do. What the test shows is whether the tool's *logic* lives on your
+PC: a local tool keeps responding to things on the machine (switching scenes,
+reading files, its own settings) and picks chat back up when you reconnect; a
+cloud tool stops working altogether.
 
 ### Four tests to run on any tool
 
-1. **The unplug test.** Disconnect your internet and use the feature. If it still works against local things (switching scenes, reading a local file), it is local. If it stops instantly, it was never running on your machine.
+1. **The unplug test.** Disconnect your internet and use the feature. If it still works against local things (switching scenes, reading a local file), it is local. If it stops instantly, it was never running on your machine. Chat stops either way, because it comes over the internet.
 2. **The connections test.** Open Windows Resource Monitor (Network tab, Network Activity) or run `netstat -b` in an elevated terminal while the tool runs. Note which hosts it talks to. A local-first tool should talk to the platform and little else; unexpected hosts deserve a look at its privacy page.
 3. **The revoke test.** Find the tool in your Twitch or YouTube connected-apps settings. You should be able to see what access it has and remove it. If you cannot find it listed, find out why.
 4. **The export test.** Can you get your data and configuration out as a file? If leaving the tool means losing everything, you are renting.
@@ -158,7 +162,8 @@ storing your history remotely when it could keep a local database.
 That is the standard [streamerOS is built to](/features/zero-cloud): chat
 velocity, sentiment, [OBS scene automation](/features/auto-hype) and media kit
 generation all run on your PC. No account, no upload,
-nothing to breach. Pull the cable and the automation keeps running.
+nothing to breach. Drop the connection and the app keeps working on what is
+on your PC; chat picks up again when you reconnect.
 
 ## Frequently Asked Questions
 
@@ -178,5 +183,5 @@ immediately.
 **Does local-first mean less capable?**
 For sentiment, velocity, scene automation and analytics — no, modern CPUs handle
 all of it. For very large AI models or anything multi-device, cloud genuinely
-does more. The longer case for local tools is in
-[local OBS automation vs cloud](/blog/local-obs-automation-beats-cloud-for-latency-and-privacy).
+does more. Where the delay in chat-driven automation really comes from is
+covered in [how to auto-switch OBS scenes](/blog/auto-switch-obs-scenes-guide).

@@ -2,6 +2,7 @@
 title: "Read Chat on One Monitor While Streaming: 5 Setups That Work"
 description: "Five ways to read Twitch or YouTube chat on one monitor while you stream, from a pinned popout to docked chat, and which suits which game."
 date: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Twitch", "YouTube", "OBS Studio"]
 ---
@@ -86,7 +87,9 @@ the stream of messages, shows how fast chat is moving and its mood, and can swit
 your OBS scene when chat spikes. It is a Windows app that runs alongside OBS (so
 on one monitor it is another window, not an in-game overlay), available now with
 a [free trial](/download); you can also [try the live demo](https://demo.streamerosai.com)
-in your browser. For the reasoning behind watching chat speed, see
+in your browser. If you multistream, it reads YouTube, Twitch and Kick into one
+merged feed — [multistream chat](/multistream-chat) explains how. For the
+reasoning behind watching chat speed, see
 [what chat velocity is](/blog/what-is-chat-velocity).
 
 ## Which option should you pick?

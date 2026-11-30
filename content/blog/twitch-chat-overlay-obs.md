@@ -2,6 +2,7 @@
 title: "Twitch Chat Overlay in OBS: Transparent Chat Without a Plugin"
 description: "Add a Twitch chat overlay to OBS with a Browser Source: the popout URL for a quick one, a chat widget for a transparent one, and fixes for a black box."
 date: "2026-10-30"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Twitch"]
 ---
@@ -113,13 +114,13 @@ cover Kick as well.
 
 streamerOS does not render a chat overlay, and this guide would be dishonest if
 it pretended otherwise. What it does with chat is read it: Twitch chat over an
-anonymous, read-only connection and YouTube chat from the page open in your own
-browser, into a [Live Cockpit](/features/live-cockpit) beside OBS that sorts
+anonymous, read-only connection, Kick chat with no account and YouTube chat from
+your stream link — one platform or all three at once — into a [Live Cockpit](/features/live-cockpit) beside OBS that sorts
 viewers, members and Super Chats as they land, scores the mood of the room, and
 saves every line to a [local archive](/features/chat-archive). It then uses what
 it reads to act: an [automatic scene switch](/features/scene-switcher) when chat
-spikes, and [Aura Studio overlays](/features/aura-studio) that shift from Calm to
-Hype with chat's energy — those *are* Browser Sources, served from your own PC.
+spikes, and [Aura Studio overlays](/obs-overlays) — Starting Soon screens, lower
+thirds and goal bars — that you add as Browser Sources served from your own PC.
 
 So the overlay above shows your viewers the chat; streamerOS is the thing that
 watches it for you. It is a Windows app, $29 once after a free trial, available
@@ -145,7 +146,8 @@ visible" and keep the source's size modest.
 **Can I show Twitch and YouTube chat in one overlay?**
 Not with the platforms' own popout pages — each shows one platform. Some widget
 services offer a merged chat box for multistreaming; check the service's
-features.
+features. If you only need to *read* every platform in one window (not show it
+on stream), see [multistream chat](/multistream-chat).
 
 ## What to do next
 

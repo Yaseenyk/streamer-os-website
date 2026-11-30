@@ -2,6 +2,7 @@
 title: "OBS High CPU Usage? Check the Apps Around It, Like My Chat Reader"
 description: "A chat tool I built fell ten minutes behind a busy chat and starved its own CPU. How to audit the apps beside OBS before touching encoder settings."
 date: "2026-11-04"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Performance", "Optimization"]
 ---
@@ -48,6 +49,22 @@ I also added a sampler to my diagnostics that records the app's CPU and memory e
 4. **Close things one at a time** and watch OBS's CPU number in the status bar and the **Stats** dock.
 5. **Only then touch OBS settings.** If the encoder really is the problem, our guides on the [CPU usage preset](/blog/obs-cpu-usage-preset-explained) and [low-CPU OBS settings](/blog/best-obs-settings-for-low-cpu-streaming) cover it.
 
+### On a low-end PC, cut in this order
+
+1. **Move encoding to the GPU** — NVENC, AMF or Intel QuickSync. On most PCs this
+   frees more CPU than everything else combined.
+2. **Remove browser sources you do not need.** A static overlay can be a PNG
+   image instead; for the ones you keep, tick **Shutdown source when not visible**.
+3. **Close Electron apps you are not looking at,** such as a chat client open on
+   a second monitor.
+4. **Then look at your automation tool.** A native, local one is usually near the
+   bottom of the list.
+
+Then run a before-and-after test: open OBS's **Stats** dock, stream your usual
+game for five minutes and note the frames missed to encoding and rendering lag,
+add the tool, and repeat with the same game and scene. If the numbers do not
+move, the tool is free on your machine, whatever anyone claims.
+
 If OBS shows the warning about encoding being overloaded, [this fix guide](/blog/obs-encoding-overloaded-fix) tells you which counter to read. And if frames are dropping, the [dropped frames story](/blog/obs-dropped-frames-find-the-cpu-hog) shows the sampling method in use.
 
 ## What I would do again
@@ -59,7 +76,7 @@ If OBS shows the warning about encoding being overloaded, [this fix guide](/blog
 5. **Log CPU and memory during a long run.** Twenty minutes of data beat a gut feeling.
 6. **Fix the cause, not the symptom.** Capping the stall made it better; batching the work made it right.
 
-streamerOS reads one chat source at a time, on your machine, and is available now. The box below links to the free trial, and the [performance page](/features/performance) states the CPU figures I am willing to publish.
+streamerOS reads chat on your machine — YouTube, Twitch and Kick, one or all three at once — and batches its updates rather than reacting to every message. The box below links to the free trial, and the [performance page](/features/performance) states the CPU figures I am willing to publish.
 
 ## Frequently asked questions
 

@@ -2,6 +2,7 @@
 title: "OBS Advanced Scene Switcher: Setup Guide and Macro Recipes"
 description: "Advanced Scene Switcher is a free OBS plugin for Windows, macOS and Linux. Install it, build macros, copy five recipes and fix it not switching."
 date: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Automation"]
 ---
@@ -107,9 +108,11 @@ constantly or not at all; turning "chat just exploded" into a reliable trigger
 means counting messages yourself with variables or scripts.
 
 That is the gap streamerOS fills. Its Auto-Hype Director measures
-[chat velocity](/blog/what-is-chat-velocity) against your own stream's baseline
-and switches your OBS scene when chat spikes or a Super Chat crosses an amount you
-set, for Twitch and YouTube (YouTube without an API key). It runs on your PC next
+[chat velocity](/blog/what-is-chat-velocity) and switches your OBS scene when chat
+speed, the chat's mood or a Super Chat crosses a threshold you set, for YouTube,
+Twitch and Kick (YouTube without an API key) — one platform or all three at once.
+The [step-by-step setup](/docs/auto-switch-obs-scenes-on-chat-hype) takes about
+five minutes. It runs on your PC next
 to OBS and works alongside Advanced Scene Switcher — keep the plugin for your
 machine-side rules; the row-by-row comparison is on the
 [OBS scene switcher page](/features/scene-switcher). It is Windows-only, $29 once after a free trial, and it reads

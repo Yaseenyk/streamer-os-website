@@ -3,6 +3,7 @@ title: 'AI Tools for Streamers: A Free, Local Stack'
 description: The best AI tools for streamers are a local, free stack—OBS, Ollama,
   Whisper, and FFmpeg—that automates chat, clips, overlays, and titles safely.
 date: '2026-11-12'
+updated: '2026-11-30'
 author: Yaseen Khatib
 tags:
 - Guides
@@ -15,7 +16,7 @@ The best AI tools for streamers are the local, free ones you can run today: OBS 
 
 ## Which AI tools for streamers are worth running
 
-Here’s the practical setup I recommend to working Twitch and YouTube streamers:
+Here’s the practical setup I recommend to working YouTube, Twitch and Kick streamers:
 
 - OBS Studio (free): Your encoder and scene graph. Keep CPU/GPU headroom.
 - Ollama (free): Runs local language models for chat analysis and writing tasks.
@@ -62,14 +63,20 @@ If Ollama won’t start or models time out, this walk‑through helps: [How to R
 - Method A (no plugins): Bind a hotkey to toggle a “Hype” stinger or source; trigger it when your velocity/sentiment functions cross a threshold.
 - Method B (advanced): Use OBS’s hotkey system plus a lightweight companion script or tool to switch scenes when your local AI flags hype. Keep a cooldown so it doesn’t flail in busy chat.
 - Why: Viewers feel your show respond to them in real time.
-- Style ideas: [Make OBS overlays react to chat hype automatically](/blog/make-obs-overlays-react-to-chat-hype-automatically)
+- Ready-made scenes and overlays to react with: [OBS overlays, Starting Soon screens and lower thirds](/obs-overlays)
 
 4) Mark VOD highlights, then cut Shorts fast
 - Method: During or after the stream, export your hype timestamps. Use FFmpeg to slice a 60–90s window around each spike, then crop to 9:16.
 - Why: You won’t rewatch 3 hours. Let chat tell you where the moments are.
 - How to turn streams into Shorts: [How to Make YouTube Shorts From a Live Stream](/blog/how-to-make-youtube-shorts-from-a-live-stream)
 
-5) Draft titles and hashtags locally
+5) Give your stream a spoken AI co-host
+- Method: run a small local model in Ollama with a tight system prompt ("reply in one or two casual sentences; if there is no direct question, say nothing"), and send its reply to the free Windows text-to-speech voice. You pick the chat lines it sees — copy a clean viewer question, not the whole firehose — so it stays on topic.
+- Audio: capture only the TTS app as its own OBS audio source, named "Co-Host". Put a compressor and limiter on it, and optionally a ducking compressor keyed to your mic so your voice always wins. Give it a mute hotkey.
+- Keep it short: cap replies at 25–35 words. Every extra sentence adds speech delay, and a smaller model answers faster than a big one mid-fight.
+- Why: it fills dead air and answers repeat questions without you breaking flow — and because it speaks rather than posts, it never puts words in your chat.
+
+6) Draft titles and hashtags locally
 - Method: Feed your local model the game/topic and 20–40 recent chat lines. Ask for three concise titles (≤70 chars) plus 6–10 tags. Avoid “trend” prompts that claim platform‑wide data—local models don’t have that.
 - Why: You get quick, on‑brand options without leaking ideas to a third‑party tool.
 
@@ -92,7 +99,7 @@ If you’re comfortable tinkering, the free path is excellent. If you’d rather
 
 ## How this is solved in one app (Windows, local, no cloud)
 
-There’s a desktop cockpit that runs alongside OBS on Windows and keeps everything local. It reads Twitch chat anonymously and reads YouTube chat from your own browser window, measures chat velocity and sentiment on your PC, and drives OBS over WebSocket. It includes a visual Auto‑Hype Director (its only triggers are chat velocity and Super Chat amount) to switch scenes, play sounds, or set overlay mood on thresholds; Viral Moments to timestamp hype spikes; a Clip Library that ranks recordings by hype; Shorts Factory to crop/encode vertical clips; an AI Sidekick that runs locally for quick answers and actions; Aura overlays that react to the vibe; and Brand Guard for on‑PC speech checks. Honest limits: Windows only, $29 once after the trial, reads chat but never posts to it, available now. You can try the live demo in your browser at https://demo.streamerosai.com or [download the free trial](/download) — 7 days, every feature, no card.
+There’s a desktop cockpit that runs alongside OBS on Windows and keeps everything local. It reads YouTube, Twitch and Kick chat — together, in one merged feed if you multistream — without logging in to any of them, measures chat velocity and sentiment on your PC, and drives OBS over WebSocket. It includes a visual Auto‑Hype Director (triggers: chat velocity, sentiment spike and Super Chat amount) to switch scenes, play sounds, or set overlay mood on thresholds; Viral Moments to timestamp hype spikes; a Clip Library that ranks recordings by hype; Shorts Factory to crop/encode vertical clips; an AI Sidekick that runs locally for quick answers and actions; Aura overlays that react to the vibe; and Brand Guard for on‑PC speech checks. Honest limits: Windows only, $29 once after the trial (an optional $100-a-year Care Plan adds new versions), reads chat but never posts to it. Setting up the local AI part is covered in [the chat sentiment guide](/docs/chat-sentiment-setup). You can try the live demo in your browser at https://demo.streamerosai.com or [download the free trial](/download) — 7 days, every feature, no card.
 
 ### Minimal workflow to get results this week
 

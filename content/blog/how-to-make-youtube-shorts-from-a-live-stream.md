@@ -1,8 +1,9 @@
 ---
 title: How to Make YouTube Shorts From a Live Stream
-description: Record your stream in OBS, cut a 9:16 20–60s clip with a free editor,
-  export 1080x1920 H.264, and upload; YouTube treats it as a Short.
+description: Record your stream in OBS, cut a 9:16 clip (20–60 seconds works best,
+  up to 3 minutes is allowed) with a free editor, export 1080x1920 H.264, and upload.
 date: '2026-11-09'
+updated: '2026-11-30'
 author: Yaseen Khatib
 tags:
 - Guides
@@ -11,7 +12,7 @@ tags:
 - YouTube
 ---
 
-Record your stream to a high‑quality VOD in OBS, then cut a 20–60 second vertical (9:16) moment with a free editor like CapCut, DaVinci Resolve, Shotcut or FFmpeg. Export at 1080×1920 H.264 with your original frame rate, and upload; if it’s vertical and under 60s, YouTube classifies it as a Short.
+Record your stream to a high‑quality VOD in OBS, then cut a 20–60 second vertical (9:16) moment with a free editor like CapCut, DaVinci Resolve, Shotcut or FFmpeg. Export at 1080×1920 H.264 with your original frame rate, and upload. Since 15 October 2024 a vertical or square video up to 3 minutes long counts as a Short, but 20–60 seconds is still what holds attention for stream moments.
 
 That’s the whole flow. Below is each step in detail, why each step matters, and faster ways to find the best moments.
 
@@ -72,7 +73,7 @@ Use whatever you’re fastest in. The core steps are identical across editors.
 
 General editing tips:
 
-- Length: 20–40 seconds is a sweet spot; under 60 seconds to qualify as a Short.
+- Length: 20–40 seconds is a sweet spot. Shorts can run up to 3 minutes, but a stream moment rarely earns that much.
 - Hook: Start with action. Cut breath and lobby time.
 - Framing: Fill the frame with the subject. Empty space reads as “nothing’s happening.”
 - Audio: Keep game and voice clear; music lower than live mix.
@@ -87,7 +88,7 @@ General editing tips:
 
 ### 6) Upload so YouTube recognizes it as a Short
 
-- Keep it vertical (9:16) and under 60 seconds. Those two things are what matter.
+- Keep it vertical (9:16 or square) and no longer than 3 minutes. Those two things are what make it a Short.
 - Title: Clear and human, front‑load the moment (“1v4 clutch with 2HP”).
 - Description/hashtags: Helpful but optional for discovery. Don’t bury the hook under tags.
 
@@ -120,7 +121,7 @@ Two easy next steps: try the live demo in your browser at https://demo.streamero
 ## Frequently Asked Questions
 
 - What’s the best length for a YouTube Short from a stream?
-  - Under 60 seconds to qualify as a Short; 20–40 seconds tends to hold attention. Cut anything that isn’t setup or payoff.
+  - Anything up to 3 minutes qualifies as a Short, but 20–40 seconds tends to hold attention. Cut anything that isn’t setup or payoff.
 
 - Do I need to download my YouTube VOD to make a Short?
   - You can use your local OBS recording (usually best) or download the VOD from YouTube Studio. Mobile in‑app tools can work in a pinch, but desktop editors give you full control of framing and audio.

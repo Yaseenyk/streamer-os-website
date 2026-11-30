@@ -2,6 +2,7 @@
 title: "OBS Timer Plugin: The Built-In Countdown Script vs Ashmanix"
 description: "OBS ships a countdown timer script under Tools → Scripts. When it is enough, when the Ashmanix Countdown Timer plugin is better, and how to set each up."
 date: "2026-10-30"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Automation"]
 ---
@@ -124,7 +125,8 @@ screen, a rule can do that instead of a clock: Advanced Scene Switcher's Timer
 condition cuts to your main scene after the interval, and
 [streamerOS](/features/scene-switcher) switches scenes on the other end of the
 stream — when chat spikes — rather than on a schedule. Timers are for viewers;
-automation is for the switch itself.
+automation is for the switch itself. If you also need the Starting Soon screen
+itself, [here is how to add one to OBS](/docs/starting-soon-screen-obs).
 
 ## Frequently Asked Questions
 

@@ -1,22 +1,24 @@
 ---
-title: "OBS Adaptive Quantization (Psycho Visual Tuning): On or Off?"
-description: "OBS Adaptive Quantization, called Psycho Visual Tuning before OBS 31: what it and Look-ahead change, what they cost, and a ten-minute on/off test."
+title: "OBS Adaptive Quantization (Psycho Visual Tuning) and Look-ahead: On or Off?"
+description: "Leave Adaptive Quantization (called Psycho Visual Tuning before OBS 31) on; leave Look-ahead off unless your GPU has headroom. What each NVENC checkbox does, what it costs, and a ten-minute test."
 date: "2026-09-09"
-updated: "2026-10-22"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Optimization", "Performance"]
 ---
 
-**Short answer: leave Psycho Visual Tuning on, and leave Look-ahead on, unless
-your GPU is the bottleneck.** If the game drops frames only while you stream,
-turn Look-ahead off first, then Psycho Visual Tuning. In OBS 31 and newer, Psycho
+**Short answer: leave Psycho Visual Tuning on, and treat Look-ahead as
+optional.** Look-ahead is off by default in OBS's NVENC settings; turn it on only
+if your GPU has headroom and you want a little more quality on content with
+sudden changes. If the game drops frames only while you stream, turn Look-ahead
+off first, then Psycho Visual Tuning. In OBS 31 and newer, Psycho
 Visual Tuning is the checkbox labelled **Adaptive Quantization**. It is the same
 setting under a new name.
 
 | Setting | Leave on when | Turn off when |
 |---|---|---|
 | Psycho Visual Tuning / Adaptive Quantization | GPU has headroom, fast-motion games | GPU is maxed out |
-| Look-ahead | GPU has headroom, frequent scene cuts | GPU is maxed out, or you need the lowest latency |
+| Look-ahead (off by default) | Optional: GPU has headroom, frequent scene cuts | GPU is maxed out, or you need the lowest latency |
 
 If you have opened OBS's output settings and wondered what **Psycho Visual
 Tuning** is, you are in good company. It is checked by default on NVENC, it has
@@ -45,9 +47,9 @@ We are much less sensitive to:
 * high-frequency noise, like grass or foliage in motion
 
 With the setting on, the encoder spends more of your limited bitrate where the
-eye is sensitive and less where it is not. Concretely it turns on features like
-adaptive quantisation and look-ahead, letting the encoder decide bit allocation
-per region rather than treating the frame uniformly.
+eye is sensitive and less where it is not. Concretely it is adaptive
+quantisation: the encoder decides bit allocation per region rather than treating
+the frame uniformly. Look-ahead is a separate checkbox, covered below.
 
 The result at a fixed bitrate is a stream that **looks** better in motion — the
 usual visible win is less mush during fast camera movement — without using any
@@ -82,7 +84,7 @@ So the short version:
 | Setting | What it does | Cost | Default call |
 | --- | --- | --- | --- |
 | Psycho Visual Tuning (AQ) | Spends bits where the eye notices | Low | On |
-| Look-ahead | Plans bits a few frames ahead | Medium, adds latency | On with headroom, off when GPU-bound |
+| Look-ahead | Plans bits a few frames ahead | Medium, adds latency | Off by default; optional with headroom |
 
 ## The cost
 
@@ -188,9 +190,10 @@ On, for the same reason. In OBS 31 and newer, Adaptive Quantization is the same
 checkbox that used to be called Psycho Visual Tuning.
 
 **Should Look-ahead be on or off?**
-On if the GPU has headroom. It is the more expensive of the two and adds a few
-frames of latency, so it is the first one to turn off when the game drops frames
-while streaming.
+It is off by default, and off is a fine choice. Turn it on only if the GPU has
+clear headroom; it is the more expensive of the two and adds a few frames of
+latency, so it is the first one to turn off when the game drops frames while
+streaming.
 
 **Why can't I find Psycho Visual Tuning in OBS?**
 Either you are on OBS 31 or newer, where it is called Adaptive Quantization, or

@@ -2,7 +2,7 @@
 title: "Sponsors for Small Streamers: Get Them at 20 Viewers"
 description: "You do not need thousands of viewers. Which brands work with small channels, what to send them, what to charge, and the deals to turn down."
 date: "2026-09-09"
-updated: "2026-10-22"
+updated: '2026-11-30'
 author: "Yaseen Khatib"
 tags: ["Guides", "Growth", "Monetization", "Sponsorship"]
 ---
@@ -78,6 +78,23 @@ Three channels bring those brands to you, and it pays to work all three:
 * **Direct outreach** has the highest ceiling: a short, specific email to whoever
   runs influencer or partnership marketing at a brand you already use.
 
+### Categories that buy small-streamer sponsorships
+
+A short, specific list of 20–40 brands beats a directory of a thousand. Start
+with the three to five categories that overlap what you stream, write down the
+brands you or your chat already mention in each, and check each brand's current
+programme on its own site.
+
+| Category | What they usually buy | Who fits |
+| --- | --- | --- |
+| Gaming and creator gear (keyboards, mice, capture cards, webcams, lighting, chairs) | On-stream reads, panels, giveaways, ambassadorships | Setup and tech talkers, competitive and sim streamers |
+| PC parts (SSDs, RAM, coolers, cases, boutique prebuilts) | Build showcases, launch streams, affiliate plus bonus | Builders, modders, cozy build streams |
+| Game publishers and indie studios | Launch-week streams, preview keys, paid hours with talking points | Genre specialists, variety streamers, speedrunners |
+| Energy drinks, hydration, snacks | Long-form reads, panel links, seasonal codes | Long streams, subathons, charity marathons |
+| Software and creator tools | Tutorials, "how I stream" segments, pinned codes | Educational streams, VTubers, art and music |
+| Broad-appeal services (VPNs, password managers, meal kits) | CPA or hybrid deals | Adult audiences that convert on practical services |
+| Local and regional businesses | "Presented by" packages, store credit plus a fee | Esports clubs, regional-language streams, IRL |
+
 **How many followers do you need?** There is no threshold. A few hundred engaged
 viewers who match a brand's niche are worth more to that brand than a larger,
 passive audience.
@@ -114,6 +131,19 @@ does not work that way at the bottom. Two anchors:
 
 For the CPM maths and a worked package price, see [how much to charge for a
 stream sponsorship](/blog/how-much-to-charge-for-stream-sponsorships).
+
+### Deal types, and when each makes sense
+
+| Deal type | When to use it | Risk and reward |
+| --- | --- | --- |
+| Affiliate only (code or link) | Evergreen, low-effort products; early relationships | Low risk for the brand, unpredictable income for you |
+| Flat fee | Launches, dated reads, when you need guaranteed pay | Stable for you; the brand carries the performance risk |
+| Hybrid (flat fee plus code or CPA) | The usual fair middle for small channels | Some certainty plus upside if your audience buys |
+| Product plus a small fee | Local or niche brands; test campaigns | A good start; move to paid once it works |
+
+If a brand wants specific deliverables on specific dates, anchor on a flat fee
+and add a performance kicker. If it is evergreen, an affiliate deal can work —
+set a date to revisit it as a hybrid once you have shown sales.
 
 Never quote a number you would resent delivering. The first deal sets the
 anchor for every renewal.

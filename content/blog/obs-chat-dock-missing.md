@@ -2,6 +2,7 @@
 title: "OBS Chat Dock Missing? How to Get Twitch or YouTube Chat Back"
 description: "The OBS chat dock only appears after you connect your account in Settings → Stream. The six reasons it goes missing, in order, plus a browser dock fallback."
 date: "2026-10-30"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Twitch"]
 ---
@@ -22,7 +23,7 @@ pasting a stream key, OBS signs you in and adds docks for that service. For
 Twitch, forum threads on the OBS site list them as Chat, Stream Information and
 Twitch Activity Feed. YouTube gets its own chat and stream-information docks.
 
-Those docks live under the top-level **Docks** menu (in OBS 28 and later; older
+Those docks live under the top-level **Docks** menu (in OBS 30 and later; older
 versions had them under **View → Docks**). Every cause of a missing chat dock is
 a break somewhere in that chain.
 
@@ -103,8 +104,9 @@ the problem is the game's display mode, not OBS: see
 A chat dock shows you messages. It does not tell you who is a member, which
 message is a Super Chat, whether the room is turning, or how fast chat is moving
 against normal. streamerOS's [Live Cockpit](/features/live-cockpit) is a
-separate Windows app that reads Twitch chat (anonymously, read-only) and YouTube
-chat (from the page in your own browser, no API key) and sorts it as it lands,
+separate Windows app that reads Twitch chat (anonymously, read-only), Kick chat
+(no account) and YouTube chat (from your stream link, no API key) — together in one
+merged feed if you multistream — and sorts it as it lands,
 with every line saved to a [local archive](/features/chat-archive). It runs
 beside OBS, not inside it, so it does not depend on the dock at all. It is $29
 once after a free trial, and available now.
@@ -112,7 +114,7 @@ once after a free trial, and available now.
 ## Frequently Asked Questions
 
 **Where is the chat dock in OBS?**
-Under the **Docks** menu in OBS 28 and later (**View → Docks** in older
+Under the **Docks** menu in OBS 30 and later (**View → Docks** in older
 versions). It is only listed when a Twitch or YouTube account is connected under
 Settings → Stream.
 

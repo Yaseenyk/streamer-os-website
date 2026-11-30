@@ -1,7 +1,8 @@
 ---
-title: "OBS CPU Usage Preset: When veryfast Is Right (and When Not)"
+title: "OBS x264 CPU Usage Preset: Which One to Use, and When veryfast Is Wrong"
 description: "The OBS x264 CPU Usage Preset explained: what each preset costs your CPU, why veryfast is the default, which way to move when frames drop, and the setting that saves more."
 date: "2026-09-09"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Optimization", "Performance"]
 ---
@@ -32,7 +33,7 @@ The trade in one line: **CPU time in, quality-per-bit out.**
 | `superfast` | Very low | Weak CPUs, or CPU already saturated by the game |
 | `veryfast` | Low | **OBS default** — the balance point most setups want |
 | `faster` / `fast` | Moderate | Spare cores and a bitrate worth filling |
-| `medium` and slower | High to absurd | Local recording only, never live |
+| `medium` and slower | High to absurd | Local recording, or live only from a dedicated streaming PC |
 
 ## Why `veryfast` is the default
 

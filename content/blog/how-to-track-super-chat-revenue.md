@@ -2,6 +2,7 @@
 title: "YouTube Super Chat Tracker: See Your Revenue Live"
 description: "How to track Super Chats on YouTube: where Studio shows the revenue, how much YouTube takes (you keep 70%), and how to see a live running total mid-stream."
 date: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["YouTube", "Monetization", "Guides"]
 ---
@@ -80,7 +81,8 @@ Seeing the total live is only useful if it changes what you do:
 If you want the live total without the spreadsheet, streamerOS reads your YouTube
 chat on your own PC — no API key — and totals Super Chat revenue as it arrives,
 per currency, on its [Live Cockpit](/features/live-cockpit). It can also switch
-your OBS scene when a Super Chat crosses an amount you set. It is a Windows app,
+your OBS scene when a Super Chat crosses an amount you set. The setup is in
+[how to track Super Chats live](/docs/track-super-chats). It is a Windows app,
 available now, $29 once after a free trial.
 
 ## Frequently Asked Questions

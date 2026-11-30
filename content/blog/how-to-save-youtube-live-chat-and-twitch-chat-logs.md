@@ -2,6 +2,7 @@
 title: "How to Save YouTube Live Chat and Twitch Chat Logs"
 description: "Save chat from past streams with a chat downloader while the replay exists, or record every message live from now on. Steps for YouTube and Twitch."
 date: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "YouTube", "Twitch"]
 ---
@@ -61,8 +62,9 @@ Ways to do that:
   messages from the moment you press start; they cannot reach back to earlier
   messages.
 * **A desktop app that archives chat by stream.** streamerOS does this: it saves
-  every YouTube and Twitch chat line to a local database on your PC, grouped by
-  stream, so you can search by message or username, label streams, remove a
+  every YouTube, Twitch and Kick chat line to a local database on your PC, grouped
+  by stream and tagged with its platform ([connecting each platform](/docs/multistream-chat-youtube-twitch-kick)
+  takes a minute), so you can search by message or username, label streams, remove a
   single message and export a stream's chat as a file. Nothing is uploaded. It
   records from the moment it is running, so it cannot recover streams from before
   you started using it. It is a Windows app, available now — the

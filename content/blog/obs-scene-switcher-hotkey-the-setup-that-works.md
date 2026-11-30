@@ -3,6 +3,7 @@ title: 'How to Set an OBS Scene Switcher Hotkey'
 description: In OBS, assign a scene switcher hotkey in Settings > Hotkeys by setting
   “Switch to Scene” for each scene, then enable global hotkeys so it works in-game.
 date: '2026-11-16'
+updated: '2026-11-30'
 author: Yaseen Khatib
 tags:
 - Guides
@@ -11,7 +12,7 @@ tags:
 - Twitch
 ---
 
-To set an OBS scene switcher hotkey, open Settings > Hotkeys, find each scene’s Switch-to entry, click in the empty field, and press the key combo you want. Repeat for every scene you plan to switch to. If you want those hotkeys to work while your game is in focus, turn on the OBS Advanced option that keeps hotkeys active when OBS isn’t the foreground app. Test once live: tap the combo and confirm the Program scene changes.
+To set an OBS scene switcher hotkey, open Settings > Hotkeys, find each scene’s Switch-to entry, click in the empty field, and press the key combo you want. Repeat for every scene you plan to switch to. By default OBS keeps hotkeys working while your game is in focus (Settings → Advanced → Hotkeys → Hotkey Focus Behavior is set to "Never disable hotkeys"), so you normally do not need to change anything. Test once live: tap the combo and confirm the Program scene changes.
 
 ## Setting an OBS scene switcher hotkey
 
@@ -26,8 +27,8 @@ Here’s the reliable setup that most streamers use.
 - Scroll to each scene. Next to its Switch-to action, click the empty field and press your chosen combo. OBS will show it in the box.
 - Optional: also bind Show/Hide for key sources you might need to toggle fast (webcam, alert browser source, music source). This keeps your fingers on one pattern.
 
-3) Make hotkeys work while gaming (1 minute)
-- In OBS’s Advanced settings, enable the option that keeps hotkeys active when OBS isn’t focused. Different OBS versions word this slightly differently; look for hotkey focus behavior.
+3) Check hotkeys work while gaming (1 minute)
+- Open Settings → Advanced → Hotkeys and confirm Hotkey Focus Behavior is "Never disable hotkeys" (the default). If someone changed it to disable hotkeys when OBS is not in focus, switch it back.
 - Press Apply/OK.
 
 4) Test and lock it in (2 minutes)
@@ -46,7 +47,7 @@ Practical key choices that avoid conflicts
 
 ### Troubleshooting hotkeys that don’t fire
 - Game or overlay conflict: If the combo does nothing, your game/overlay may be stealing it. Try adding another modifier (Shift) or pick a different number row.
-- OBS not allowed to listen in the background: Revisit OBS Advanced hotkey focus behavior and enable background hotkeys.
+- Hotkeys only work when OBS is focused: Settings → Advanced → Hotkeys → Hotkey Focus Behavior has been changed from the default; set it back to "Never disable hotkeys".
 - Keyboard layout surprises: If you stream in a layout that moves punctuation (e.g., international layouts), prefer number keys and letters.
 - NumLock off: Numpad binds won’t fire consistently with NumLock disabled.
 - Multiple instances: If you somehow have two OBS windows, only one will hear the hotkey. Close the duplicate.
@@ -56,7 +57,7 @@ If you want more than “press key, switch to scene,” these are solid and free
 
 - Advanced Scene Switcher plugin: Build timers, window/title/idle triggers, and macros that end in a scene switch. It’s a great companion when you want automatic behavior alongside your manual hotkeys. See our setup and recipes: [OBS Advanced Scene Switcher: Setup Guide and Macro Recipes](/blog/obs-advanced-scene-switcher-guide)
 
-- Macro/automation apps: SAMMI and Streamer.bot can call OBS scene switches and let one hotkey trigger a whole sequence (mute mic, play a stinger, then switch). If you’re deciding between them, start here: /vs/sammi and /vs/streamer-bot
+- Macro/automation apps: SAMMI and Streamer.bot can call OBS scene switches and let one hotkey trigger a whole sequence (mute mic, play a stinger, then switch). If you’re deciding between them, start with [streamerOS vs SAMMI](/vs/sammi) and [streamerOS vs Streamer.bot](/vs/streamer-bot).
 
 - AutoHotkey (Windows): Create a single key that sends different OBS hotkeys depending on context, or remap an awkward three-key combo to something your hand likes. Keep scripts simple so they don’t fight your games.
 
@@ -79,7 +80,7 @@ When to prefer plugins or automation over more hotkeys
 Hotkeys are perfect for deliberate cuts and when timing is part of your style. Automation covers the rest: idle timers for BRB, switching on window focus, or moving to Gameplay when you unpause. Use hotkeys as the manual override that always wins, and automation for the boring parts. Keep both simple.
 
 ## How streamerOS helps with scene switching (Windows only)
-streamerOS sits next to OBS on Windows 10/11 and controls scenes over OBS WebSocket v5. In its live cockpit, your OBS scenes show up with the live one highlighted, and one click switches — no extra dock. Its Auto-Hype Director can also switch scenes automatically on two honest triggers you set: chat velocity or Super Chat amount. The app reads your chat locally and never posts to it.
+streamerOS sits next to OBS on Windows 10/11 and controls scenes over OBS WebSocket v5. In its live cockpit, your OBS scenes show up with the live one highlighted, and one click switches — no extra dock. The same scenes appear as an on-screen [stream deck](/docs/stream-deck-for-obs-scenes) — useful if you were about to buy a [hardware deck](/stream-deck-alternative) just for scene switching. Its Auto-Hype Director can also switch scenes automatically on triggers you set: chat velocity, chat mood (a sentiment spike) or Super Chat amount. The app reads your chat locally and never posts to it.
 
 Limits and details: Windows only; available now. After the trial, a licence is $29 one time — not a subscription. Want to see it first? Try the live demo in your browser at https://demo.streamerosai.com, or [download the free trial](/download).
 

@@ -1,8 +1,8 @@
 ---
-title: "Best OBS Settings for a Low-End PC (Low CPU, 2026)"
-description: "Best OBS settings for a low-end PC: the encoder, resolution, downscale filter, FPS and bitrate to use, plus the other tools that steal frames."
+title: "Best OBS Settings for a Low-End PC: Encoder, Resolution and Bitrate (2026)"
+description: "OBS settings for a low-end PC: encode on the GPU (NVENC H.264, AMD or Intel QuickSync), then resolution, downscale filter, FPS and bitrate — plus the apps beside OBS that steal frames."
 date: "2026-07-06"
-updated: "2026-10-30"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Optimization", "Performance"]
 ---
@@ -28,11 +28,11 @@ Your encoder choice decides everything. Get this right and the rest is fine-tuni
 
 - **x264 (CPU)** — Encodes on your processor. Great quality per bitrate, but it fights your game for the exact same cores. On a weak PC this is the number one cause of encoding overload.
 - **NVENC (NVIDIA GPU)** — Encodes on a dedicated chip on your GPU. Near-zero CPU cost and, on modern cards, quality that rivals x264 "medium." **This is the default answer for low-CPU streaming.**
-- **AV1 (NVENC on RTX 40-series+, or AMD/Intel)** — Same GPU offload, but ~30% more efficient. You get 1080p that looks like 1440p at the same bitrate. Use it if your card and platform support it.
+- **HEVC or AV1 (RTX 40-series and newer, recent AMD and Intel)** — Same GPU offload and more efficient at the same bitrate, but only where the platform accepts it. Standard Twitch ingest is H.264; Twitch takes HEVC/AV1 only through its Enhanced Broadcasting beta. YouTube accepts both.
 
-**The rule:** if you have a dedicated GPU, encode on it. Set OBS to **Output → Output Mode: Advanced → Encoder: NVENC HEVC/AV1** (or your AMD/Intel equivalent) and hand your CPU back to the game. If the GPU then becomes the bottleneck, [Psycho Visual Tuning, Look-ahead and Adaptive Quantization](/blog/obs-psycho-visual-tuning-explained) are the NVENC options to revisit.
+**The rule:** if you have a GPU encoder, use it. For Twitch, set OBS to **Output → Output Mode: Advanced → Encoder: NVIDIA NVENC H.264** (or the AMD or Intel QuickSync H.264 equivalent) and hand your CPU back to the game. If the GPU then becomes the bottleneck, [Psycho Visual Tuning, Look-ahead and Adaptive Quantization](/blog/obs-psycho-visual-tuning-explained) are the NVENC options to revisit.
 
-Only fall back to x264 if you're on integrated graphics with no hardware encoder — and if so, use the `veryfast` preset, not `medium`.
+Most integrated graphics have a hardware encoder too — Intel's is QuickSync — so try that before x264. Only fall back to x264 if there is no hardware encoder at all, and then use the `veryfast` preset, not `medium`.
 
 ---
 
@@ -83,7 +83,7 @@ Your chat bot, alert system, dashboard, deck software, and analytics overlays al
 
 So after you tune OBS, audit everything else on the machine and ask: *is this tool built to be lightweight, or is it a browser wearing a costume?*
 
-This is exactly why we built [streamerOS](/features) as a **local-first Windows tool** — no cloud round-trips, no bloated web wrapper. It's [profiled to stay under a tiny CPU budget](/features/performance) so it monitors your chat, hype, and channel health without ever competing with OBS for frames. If it stays near the 1.8% CPU from the developer's benchmark, OBS gets to keep the cores it needs.
+This is exactly why we built [streamerOS](/features) as a **local-first Windows tool** — no cloud round-trips, no bloated web wrapper. It's [profiled to stay under a tiny CPU budget](/features/performance) so it monitors your chat and hype without competing with OBS for frames. If it stays near the 1.8% CPU from the developer's benchmark, OBS gets to keep the cores it needs.
 
 The best OBS settings in the world can't save you if the software sitting next to OBS is eating your headroom. Pick local-first, lightweight tools and the whole stack breathes.
 

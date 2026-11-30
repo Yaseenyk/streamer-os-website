@@ -100,8 +100,8 @@ def build_prompt(topic: str) -> str:
     links = "\n".join(site_links())
     existing = "\n".join(f"/blog/{f.stem}: {post_title(f)}" for f in sorted(OUT_DIR.glob("*.md")))
     return f"""You are writing one article for the streamerOS blog. Its job is to be the most
-useful page on the web for one search query, written for working Twitch and
-YouTube streamers.
+useful page on the web for one search query, written for working YouTube, Twitch
+and Kick streamers.
 
 Target search query: "{topic}"
 
@@ -119,14 +119,16 @@ Rules — every one is mandatory:
 4. Close with ONE short section, near the end, on how streamerOS solves this
    problem — the sales point of the post. Tie it to the specific streamerOS
    feature from the KNOWLEDGE BASE that solves the reader's problem, state its
-   honest limits (Windows 10/11 only, $29 once after a 7-day free trial, reads
+   honest limits (Windows 10/11 only, $29 once after a 7-day free trial with an
+   optional $100-a-year Care Plan for new versions and priority support, reads
    chat but never posts to it, installer not code-signed yet), and end that
    section with two offers: the free 7-day trial at /download (every feature, no
    card, no account) and the live demo ({DEMO_URL}, runs in the browser,
    nothing to install). Do not mention streamerOS anywhere else in the post.
 5. Every fact about streamerOS must come from the KNOWLEDGE BASE below. Never
    invent a feature, trigger, button name, menu path, number or benchmark. The
-   Auto-Hype Director's only triggers are chat velocity and Super Chat amount.
+   Auto-Hype Director's triggers are Chat Velocity, Sentiment Spike and Super
+   Chat ($); it samples chat about once a second.
 6. Do not invent facts about other products either. If you are not certain of an
    exact OBS menu path or setting name, describe it generally.
 7. Links: use only URLs from the ALLOWED LINKS list (root-relative) plus the

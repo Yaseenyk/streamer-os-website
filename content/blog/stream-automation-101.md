@@ -2,7 +2,7 @@
 title: "Stream Automation 101: What to Automate First"
 description: "A way to decide what to automate on stream: score each chore, start with scene switching, keep chat human, and test before you trust it live."
 date: "2026-07-06"
-updated: "2026-11-15"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Automation", "OBS Studio", "Workflow"]
 ---
@@ -59,7 +59,7 @@ The best clips happen when you are too busy to grab them. Automation here does n
 
 ### 3. Reactive overlays
 
-An overlay that responds to chat energy makes a stream feel alive, and you cannot drive it by hand in the moment. Build it last because it is decoration, not function. [Make OBS overlays react to chat hype](/blog/make-obs-overlays-react-to-chat-hype-automatically) walks through it.
+An overlay that responds to chat energy makes a stream feel alive, and you cannot drive it by hand in the moment. Build it last because it is decoration, not function. Ready-made scenes and overlays you can drop in as browser sources are on the [OBS overlays page](/obs-overlays).
 
 ## What stays manual
 

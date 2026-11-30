@@ -1,8 +1,8 @@
 ---
-title: "How to Auto-Switch OBS Scenes, Including From Chat Activity"
-description: "Auto-switch OBS scenes: the built-in switcher, Advanced Scene Switcher and chat-activity options, plus three rules that stop misfires."
+title: "How to Auto-Switch OBS Scenes: by Window, by Plugin, or by Chat Activity"
+description: "Three ways to switch OBS scenes automatically — the built-in switcher (window focus), the free Advanced Scene Switcher plugin, and switching when chat gets busy — plus the three rules that stop misfires."
 date: "2026-09-09"
-updated: "2026-10-22"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Automation"]
 ---
@@ -110,7 +110,10 @@ you; steep if you just want a couple of rules. There is a side-by-side in
 
 **A ready-made rule editor.** streamerOS's [Auto-Hype Director](/features/auto-hype)
 is one: it [connects over WebSocket v5](/features/obs-bridge) and switches a
-scene when chat velocity or a Super Chat amount crosses a threshold you set.
+scene when chat velocity, the chat's mood (a sentiment spike) or a Super Chat
+amount crosses a threshold you set. If you multistream, chat speed is summed
+across YouTube, Twitch and Kick. The step-by-step setup is in
+[how to switch OBS scenes when chat gets hype](/docs/auto-switch-obs-scenes-on-chat-hype).
 It runs locally and is a paid Windows app, so try the free options above first
 if your rules are machine-side. A side-by-side of what it does and does not
 switch on, against the plugin, is on the
@@ -178,8 +181,12 @@ the same menu as a separate entry.
 No. Rule-based tools cover the common cases without code.
 
 **Will automation add lag to my scene switches?**
-Not if the decision is made locally. A cloud round trip does add visible delay
-at exactly the wrong moment; a local tool switches in the same frame.
+A little, and it is worth knowing where it comes from. Chat itself reaches you
+over the internet, so every chat-driven tool sees a message a moment after the
+viewer sends it. Tools that measure chat speed then sample it — typically about
+once a second — before deciding. The command to OBS is the cheap part when the
+tool runs on the same PC; a cloud service adds a round trip on top. Expect a
+switch within a second or two of chat taking off, not in the same frame.
 
 **What if the automation fires at a bad time?**
 Keep a manual override on a hotkey, and use cooldowns. Automation should reduce

@@ -2,7 +2,7 @@
 title: "What Is Chat Velocity? The Clip-Worthy Metric"
 description: "How fast your chat moves is the clearest live signal of a hype moment. What it measures, and how to use it to catch clips as they happen."
 date: "2026-07-06"
-updated: "2026-10-22"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Analytics", "Engagement", "Clipping"]
 ---
@@ -68,7 +68,7 @@ The biggest payoff. Instead of scrubbing a three-hour VOD hunting for highlights
 
 ### 2. Trigger scene automation
 
-A velocity spike is a signal you can *act* on, not just record. You can wire a spike to fire an event in your production — flip to a hype scene, drop a "CLIP IT" overlay, roll a celebration animation. streamerOS can [trigger OBS scene switches](/features/auto-hype) directly from a velocity spike, so your stream visually reacts to the room without you touching a single button mid-play.
+A velocity spike is a signal you can *act* on, not just record. You can wire a spike to fire an event in your production — flip to a hype scene, drop a "CLIP IT" overlay, roll a celebration animation. streamerOS can [trigger OBS scene switches](/features/auto-hype) directly from a velocity spike, so your stream visually reacts to the room without you touching a single button mid-play — [the five-minute setup](/docs/auto-switch-obs-scenes-on-chat-hype) is step by step.
 
 ### 3. Read the room
 

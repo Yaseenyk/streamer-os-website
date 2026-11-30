@@ -389,8 +389,8 @@ export default function ObsBridgeGuidePage() {
               </Link>
             </li>
             <li>
-              <Link href="/blog/optimizing-desktop-ipc-obs-websocket-latency" className="text-cyan-400 underline underline-offset-2">
-                Where scene-switch lag comes from
+              <Link href="/docs/auto-switch-obs-scenes-on-chat-hype" className="text-cyan-400 underline underline-offset-2">
+                Step by step: switch OBS scenes when chat gets hype
               </Link>
             </li>
             <li>

@@ -2,6 +2,7 @@
 title: "How to Set Up OBS WebSocket on Windows (2026)"
 description: "OBS WebSocket setup on Windows: enable v5, find your port and password, confirm it works, and fix the three usual connection failures."
 date: "2026-09-09"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Automation"]
 ---
@@ -78,8 +79,8 @@ for a hotkey. streamerOS [uses this exact connection](/features/obs-bridge) — 
 [installation guide](/docs/installation) covers the OBS side in the same order as
 above — it
 discovers OBS on the machine, connects over v5, and drives [scene changes from
-chat velocity](/features/auto-hype) and game
-telemetry, all locally, with no cloud in the path.
+chat velocity](/features/auto-hype), chat mood and Super Chats, all locally, with
+no cloud in the path.
 
 ## Frequently Asked Questions
 

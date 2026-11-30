@@ -2,6 +2,7 @@
 title: "NVENC vs x264 (2026): Use NVENC Unless You Have a Second PC"
 description: "NVENC or x264 for streaming? The short answer, when each one wins, settings for both, and a quick test to see which your PC can carry."
 date: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Optimization", "Performance"]
 ---
@@ -74,8 +75,9 @@ In OBS: **Settings → Output → Output Mode: Advanced → Streaming**.
 * Preset: start at **P5** and move toward P4 if you see encoding lag, or P6 if you
   have headroom.
 * Tuning: **High Quality**.
-* Look-ahead and Psycho Visual Tuning (called Adaptive Quantization in newer OBS
-  versions): leave them on unless your GPU is the bottleneck. They are explained in
+* Psycho Visual Tuning (called Adaptive Quantization in newer OBS versions): leave
+  it on unless your GPU is the bottleneck. Look-ahead is off by default; it is
+  optional if your GPU has headroom. Both are explained in
   [Psycho Visual Tuning & Adaptive Quantization: On or Off?](/blog/obs-psycho-visual-tuning-explained).
 
 **x264 (single PC):**

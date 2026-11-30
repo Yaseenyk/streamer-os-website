@@ -2,6 +2,7 @@
 title: "How to Organise Your Streaming Folders: VODs, Clips, Exports"
 description: "A folder structure that survives a year of streaming, keeps VODs off your system drive, and means you can actually find the clip you remember from March."
 date: "2026-09-09"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Workflow", "OBS Studio"]
 ---
@@ -86,9 +87,8 @@ keep them in `analytics\`. Two reasons:
   reconstruct it after the fact.
 
 This is exactly what streamerOS's [media kit generator](/features/media-kit)
-reads — local CSV exports
-from a watched folder, turned into a branded PDF, with nothing uploaded
-anywhere. But the folder is worth keeping whether or not you use a tool, because
+reads — the CSV exports in a folder in your workspace, read when you generate
+the kit and turned into a branded PDF, with nothing uploaded anywhere. But the folder is worth keeping whether or not you use a tool, because
 the data disappears if you do not.
 
 ## Housekeeping that takes five minutes a month

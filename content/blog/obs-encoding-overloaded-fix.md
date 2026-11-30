@@ -1,8 +1,8 @@
 ---
-title: "OBS 'Encoding Overloaded': What It Means and How to Fix It"
-description: "OBS encoding overloaded: how to tell encoding lag from rendering lag in View > Stats, then a four-step fix order and what will not help."
+title: "OBS 'Encoding Overloaded': Read One Counter, Then Fix It in Four Steps"
+description: "OBS says encoding is overloaded: check whether Stats shows skipped frames (encoder) or missed frames (rendering), then fix it in four steps — GPU encoder first — and skip what will not help."
 date: "2026-09-09"
-updated: "2026-10-22"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Optimization", "Performance"]
 ---

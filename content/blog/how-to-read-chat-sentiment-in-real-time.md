@@ -2,7 +2,7 @@
 title: "Twitch Chat Sentiment Analysis: Read Your Chat's Mood Live"
 description: "How Twitch and YouTube chat sentiment analysis works, why emotes make it hard, and how to read the room live so you can change course before viewers leave."
 date: "2026-07-06"
-updated: "2026-10-23"
+updated: "2026-11-30"
 author: "Yaseen Khatib"
 tags: ["Guides", "Analytics", "Engagement", "Local AI"]
 ---
@@ -67,8 +67,11 @@ Running the analysis **locally** solves both. Your chat stays on your computer, 
 
 ## How streamerOS Reads Sentiment for You
 
-This is built into [streamerOS](/features) today, and it is what drives the
-[Auto-Hype Director](/features/auto-hype).
+This is built into [streamerOS](/features) today, and it can drive the
+[Auto-Hype Director](/features/auto-hype) through a Sentiment Spike trigger.
+Setting it up is covered in [the chat sentiment guide](/docs/chat-sentiment-setup),
+and [chat sentiment tools compared](/blog/best-chat-sentiment-tools-for-streamers)
+puts it next to the alternatives.
 
 streamerOS classifies your live chat sentiment in real time as messages roll in, giving you an at-a-glance read on where the room's head is at without pulling your focus off the stream. Across a session it also tracks the **peak** and **lowest** sentiment points — so when you review, you can see exactly when the room lit up and when it sagged, and tie those moments back to what you were doing on screen.
 

@@ -2,6 +2,7 @@
 title: "YouTube Super Chat Requirements: 6-Point Eligibility Checklist"
 description: "Can you turn on Super Chat? You need YPP, to be 18+, an eligible country, a linked AdSense account, live chat on, and a stream not made for kids or age-restricted."
 date: '2026-11-02'
+updated: '2026-11-30'
 author: Yaseen Khatib
 tags:
 - YouTube
@@ -91,7 +92,7 @@ Tip: if you also want your chat on screen, use your browser’s pop‑out chat a
 
 ## How this is solved in streamerOS
 
-The Auto‑Hype Director can react to fan funding without cloud bots: its triggers are chat velocity and Super Chat amount, so you can, for example, cut to a “Thank You” scene when a Super Chat ≥ a threshold arrives, or play a local sound with a cooldown so it never stacks. The Live Cockpit also records every Super Chat into a local ledger with exact per‑currency totals. It reads your YouTube chat from the browser on your PC and never posts to chat.
+The Auto‑Hype Director can react to fan funding without cloud bots: its triggers are chat velocity, chat mood (sentiment spike) and Super Chat amount, so you can, for example, cut to a “Thank You” scene when a Super Chat ≥ a threshold arrives, or play a local sound with a cooldown so it never stacks. The Live Cockpit also records every Super Chat into a local ledger with exact per‑currency totals — the setup is in [how to track Super Chats live](/docs/track-super-chats). It reads your YouTube chat from the browser on your PC and never posts to chat.
 
 Honest limits: Windows only; $29 one‑time after the free trial; available now. See a live demo in your browser (nothing to install): https://demo.streamerosai.com — or [download the free trial](/download).
 
