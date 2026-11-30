@@ -1,0 +1,72 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Connect Twitch Chat to streamerOS (No Login)",
+  description: "Connect Twitch chat to streamerOS by typing your channel name — anonymous and read-only, no Twitch login or OAuth. Works alongside YouTube and Kick.",
+  alternates: { canonical: "https://streamerosai.com/docs/connect-twitch-chat" },
+  openGraph: { title: "How to Connect Twitch Chat to streamerOS (No Login)", description: "Connect Twitch chat to streamerOS by typing your channel name — anonymous and read-only, no Twitch login or OAuth. Works alongside YouTube and Kick.", url: "https://streamerosai.com/docs/connect-twitch-chat" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Connect Twitch Chat to streamerOS (No Login)",
+  "description": "Connect Twitch chat to streamerOS by typing your channel name — anonymous and read-only, no Twitch login or OAuth. Works alongside YouTube and Kick.",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open Go Live → Twitch",
+      "text": "Click Go Live and select the Twitch tab."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Type your channel",
+      "text": "Enter your channel name. streamerOS normalises the input and refuses anything that is not a valid Twitch login before connecting."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect",
+      "text": "Click connect. The tab turns green on the first message; chat appears in Chat Triage with a Twitch icon when more than one platform is connected."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Connect Twitch chat", path: "/docs/connect-twitch-chat" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Connect Twitch Chat to streamerOS (No Login)
+
+To connect Twitch chat, open **Go Live**, select the **Twitch** tab, type your channel name (`name`, `#name`, `@name` or a twitch.tv link) and connect. streamerOS joins your chat **anonymously and read-only** — no Twitch login, no OAuth, nothing stored — and shows each viewer's display name. It can run at the same time as YouTube and Kick.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Open Go Live → Twitch
+
+Click Go Live and select the Twitch tab.
+
+### 2. Type your channel
+
+Enter your channel name. streamerOS normalises the input and refuses anything that is not a valid Twitch login before connecting.
+
+### 3. Connect
+
+Click connect. The tab turns green on the first message; chat appears in Chat Triage with a Twitch icon when more than one platform is connected.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| Stays connecting | Channel offline or a typo | Check the name; the connection retries on its own after a drop |
+| Want the bot to reply in chat | streamerOS is read-only by design | Use a chat bot for posting; streamerOS never posts as you |
+
+## Related
+
+- [Multistream chat](/docs/multistream-chat-youtube-twitch-kick)
+- [Auto-switch scenes on hype](/docs/auto-switch-obs-scenes-on-chat-hype)

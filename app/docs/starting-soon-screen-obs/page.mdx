@@ -1,0 +1,92 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Add a Starting Soon Screen (and Lower Thirds) to OBS",
+  description: "Pick a Starting Soon, BRB or end screen, lower third or goal bar in streamerOS Aura Studio, edit it, and add it to OBS as a browser source — served from your own PC.",
+  alternates: { canonical: "https://streamerosai.com/docs/starting-soon-screen-obs" },
+  openGraph: { title: "How to Add a Starting Soon Screen (and Lower Thirds) to OBS", description: "Pick a Starting Soon, BRB or end screen, lower third or goal bar in streamerOS Aura Studio, edit it, and add it to OBS as a browser source — served from your own PC.", url: "https://streamerosai.com/docs/starting-soon-screen-obs" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Add a Starting Soon Screen (and Lower Thirds) to OBS",
+  "description": "Pick a Starting Soon, BRB or end screen, lower third or goal bar in streamerOS Aura Studio, edit it, and add it to OBS as a browser source — served from your own PC.",
+  "totalTime": "PT5M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open Aura Studio",
+      "text": "Go to Aura Studio in the sidebar and stay on the Templates tab. Filter by Scenes, Layouts, Lower thirds or Bars & goals, and by look (Soft Minimal, Cozy Lo-fi, Neon Cyber, Pastel Moon)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Use a template",
+      "text": "Click Use template on Starting Soon (or BRB, an end screen, a name lower third or a subscriber goal bar). It opens in the Aura Scene editor."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Edit it",
+      "text": "Change the text — your name, socials, the message — and the colours."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Copy the OBS URL",
+      "text": "Click Copy OBS URL."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Add it in OBS",
+      "text": "In OBS: + under Sources → Browser → paste the URL, set width 1920 and height 1080. For a light load, set FPS to 30 and tick Shutdown source when not visible."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Add a Starting Soon screen to OBS", path: "/docs/starting-soon-screen-obs" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Add a Starting Soon Screen (and Lower Thirds) to OBS
+
+To add a Starting Soon screen to OBS with streamerOS, open **Aura Studio → Templates**, choose a Starting Soon template and click **Use template**. Edit the text and colours in the Scene editor, click **Copy OBS URL**, then in OBS add a **Browser source** at **1920×1080** with that URL. The overlay is served from your own PC, so there is no overlay subscription or hosted account.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Open Aura Studio
+
+Go to Aura Studio in the sidebar and stay on the Templates tab. Filter by Scenes, Layouts, Lower thirds or Bars & goals, and by look (Soft Minimal, Cozy Lo-fi, Neon Cyber, Pastel Moon).
+
+### 2. Use a template
+
+Click Use template on Starting Soon (or BRB, an end screen, a name lower third or a subscriber goal bar). It opens in the Aura Scene editor.
+
+### 3. Edit it
+
+Change the text — your name, socials, the message — and the colours.
+
+### 4. Copy the OBS URL
+
+Click Copy OBS URL.
+
+### 5. Add it in OBS
+
+In OBS: + under Sources → Browser → paste the URL, set width 1920 and height 1080. For a light load, set FPS to 30 and tick Shutdown source when not visible.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| Blank browser source | streamerOS is not running | The overlay is served by the app on your PC; keep it open while streaming |
+| Overlay uses CPU in other scenes | Source keeps rendering | Tick Shutdown source when not visible in the browser source |
+
+## Related
+
+- [OBS overlays](/obs-overlays)
+- [Aura Studio](/features/aura-studio)

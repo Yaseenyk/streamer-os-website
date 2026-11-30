@@ -1,0 +1,94 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Connect YouTube Live Chat Without an API Key",
+  description: "Read your YouTube Live chat in streamerOS by pasting your stream link — no Google account, no API key, no quota. Super Chats and memberships are recognised automatically.",
+  alternates: { canonical: "https://streamerosai.com/docs/connect-youtube-live-chat" },
+  openGraph: { title: "How to Connect YouTube Live Chat Without an API Key", description: "Read your YouTube Live chat in streamerOS by pasting your stream link — no Google account, no API key, no quota. Super Chats and memberships are recognised automatically.", url: "https://streamerosai.com/docs/connect-youtube-live-chat" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Connect YouTube Live Chat Without an API Key",
+  "description": "Read your YouTube Live chat in streamerOS by pasting your stream link — no Google account, no API key, no quota. Super Chats and memberships are recognised automatically.",
+  "totalTime": "PT2M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Go live on YouTube",
+      "text": "Start your stream so the live chat exists."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Open Go Live → YouTube",
+      "text": "Click Go Live in streamerOS; the YouTube tab is selected by default."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Paste your stream link",
+      "text": "Under Open chat for me, paste the link to your live stream (or the video id) and click Open & connect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Wait for the green dot",
+      "text": "The tab turns green when the first chat arrives. Chat then fills Chat Triage, the Chat Archive and the sentiment dial."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Alternative: a chat that is already open",
+      "text": "If you already have YouTube Studio or the live chat open in a browser, use Scan for open YouTube windows and pick it."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Connect YouTube Live chat", path: "/docs/connect-youtube-live-chat" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Connect YouTube Live Chat Without an API Key
+
+To connect YouTube Live chat in streamerOS, open **Go Live**, stay on the **YouTube** tab, paste your stream link and click **Open & connect**. streamerOS reads the live chat in a hidden window on your PC — **no Google account, API key or quota** — and recognises Super Chats and memberships. If that reader cannot attach within 20 seconds it switches to a Chrome window by itself.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Go live on YouTube
+
+Start your stream so the live chat exists.
+
+### 2. Open Go Live → YouTube
+
+Click Go Live in streamerOS; the YouTube tab is selected by default.
+
+### 3. Paste your stream link
+
+Under Open chat for me, paste the link to your live stream (or the video id) and click Open & connect.
+
+### 4. Wait for the green dot
+
+The tab turns green when the first chat arrives. Chat then fills Chat Triage, the Chat Archive and the sentiment dial.
+
+### 5. Alternative: a chat that is already open
+
+If you already have YouTube Studio or the live chat open in a browser, use Scan for open YouTube windows and pick it.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| No chat after 20 s | Stream not live yet, or chat disabled | Check chat is on; streamerOS falls back to a Chrome window automatically |
+| Chat stops when the Chrome window is minimised | Chrome pauses minimised windows | Restore it or move it to another screen — streamerOS shows a notice when this happens |
+| Want the exact subscriber count | Optional | Add a YouTube Data API key; it is stored in Windows Credential Manager |
+
+## Related
+
+- [Multistream chat](/docs/multistream-chat-youtube-twitch-kick)
+- [Track Super Chats](/docs/track-super-chats)
+- [For YouTube Live](/for/youtube-live)

@@ -35,6 +35,7 @@ const APP: FooterLink[] = [
   { label: 'Download free trial', href: '/download' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Buy a licence', href: '/buy' },
+  { label: 'Multistream chat', href: '/multistream-chat' },
   { label: 'Chat sentiment', href: '/chat-sentiment' },
   { label: 'OBS overlays', href: '/obs-overlays' },
   { label: 'Stream deck alternative', href: '/stream-deck-alternative' },

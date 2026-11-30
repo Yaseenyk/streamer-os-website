@@ -1,0 +1,114 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Switch OBS Scenes Automatically When Chat Gets Hype",
+  description: "Switch OBS scenes automatically when Twitch, YouTube or Kick chat speeds up, the mood spikes or a Super Chat lands — a trigger → logic → action rule in streamerOS, no scripts or plugins.",
+  alternates: { canonical: "https://streamerosai.com/docs/auto-switch-obs-scenes-on-chat-hype" },
+  openGraph: { title: "How to Switch OBS Scenes Automatically When Chat Gets Hype", description: "Switch OBS scenes automatically when Twitch, YouTube or Kick chat speeds up, the mood spikes or a Super Chat lands — a trigger → logic → action rule in streamerOS, no scripts or plugins.", url: "https://streamerosai.com/docs/auto-switch-obs-scenes-on-chat-hype" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Switch OBS Scenes Automatically When Chat Gets Hype",
+  "description": "Switch OBS scenes automatically when Twitch, YouTube or Kick chat speeds up, the mood spikes or a Super Chat lands — a trigger → logic → action rule in streamerOS, no scripts or plugins.",
+  "totalTime": "PT5M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Connect OBS",
+      "text": "Open OBS with its WebSocket server on (Tools → WebSocket Server Settings). streamerOS finds it on 127.0.0.1:4455; paste the password from Show Connect Info if OBS asks."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect your chat",
+      "text": "Click Go Live and connect YouTube, Twitch or Kick — or several. Chat speed is measured on your PC and summed across platforms."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Open the Auto-Hype Director",
+      "text": "Go to Auto-Director in the sidebar. The canvas has Add node buttons for Trigger, Logic and Action."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Add a Trigger",
+      "text": "Add a Trigger node and choose Chat Velocity, then set the condition, e.g. greater than 5 (messages per second). Other triggers: Sentiment Spike (chat mood) and Super Chat ($) (a paid message above an amount)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Add Logic (optional)",
+      "text": "Add a Logic node set to AND or OR to combine two triggers — e.g. chat velocity above 5 AND a Super Chat."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Add the Action",
+      "text": "Add an Action node, choose Switch OBS Scene and pick your hype scene from the list (it shows your real OBS scenes). Other actions: Trigger Audio, Trigger Aura Overlay, Mute Audio, Save OBS Clip, Discord Webhook."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "Connect and save",
+      "text": "Wire Trigger → Logic → Action, name the rule and click Save Rule. It runs while chat is connected; turn it off any time from the same screen."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Auto-switch OBS scenes on chat hype", path: "/docs/auto-switch-obs-scenes-on-chat-hype" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Switch OBS Scenes Automatically When Chat Gets Hype
+
+To switch OBS scenes automatically when chat gets hype, create a rule in streamerOS's **Auto-Hype Director**: a **Chat Velocity** trigger (for example, more than 5 messages per second), optional logic, and a **Switch OBS Scene** action pointing at your hype scene. streamerOS reads your chat on your PC and tells OBS to cut over OBS WebSocket v5 — no scripts, no OBS plugin. It works with YouTube, Twitch and Kick, and with all three at once (the speed is combined).
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Connect OBS
+
+Open OBS with its WebSocket server on (Tools → WebSocket Server Settings). streamerOS finds it on 127.0.0.1:4455; paste the password from Show Connect Info if OBS asks.
+
+### 2. Connect your chat
+
+Click Go Live and connect YouTube, Twitch or Kick — or several. Chat speed is measured on your PC and summed across platforms.
+
+### 3. Open the Auto-Hype Director
+
+Go to Auto-Director in the sidebar. The canvas has Add node buttons for Trigger, Logic and Action.
+
+### 4. Add a Trigger
+
+Add a Trigger node and choose Chat Velocity, then set the condition, e.g. greater than 5 (messages per second). Other triggers: Sentiment Spike (chat mood) and Super Chat ($) (a paid message above an amount).
+
+### 5. Add Logic (optional)
+
+Add a Logic node set to AND or OR to combine two triggers — e.g. chat velocity above 5 AND a Super Chat.
+
+### 6. Add the Action
+
+Add an Action node, choose Switch OBS Scene and pick your hype scene from the list (it shows your real OBS scenes). Other actions: Trigger Audio, Trigger Aura Overlay, Mute Audio, Save OBS Clip, Discord Webhook.
+
+### 7. Connect and save
+
+Wire Trigger → Logic → Action, name the rule and click Save Rule. It runs while chat is connected; turn it off any time from the same screen.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| Nothing switches | OBS not connected, or the threshold is higher than your chat | Check OBS Link shows Connected; lower the velocity threshold (a 10K-sub stream is often 1–3 msg/s) |
+| It switches back and forth | The threshold sits right at your normal chat speed | Raise it, or add an AND condition so two things must be true |
+| Scene list is empty | OBS disconnected after the rule was made | Reconnect OBS; the action keeps the scene name |
+
+## Related
+
+- [Auto-Hype Director](/features/auto-hype)
+- [Multistream chat](/docs/multistream-chat-youtube-twitch-kick)
+- [Chat sentiment](/chat-sentiment)

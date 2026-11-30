@@ -1,0 +1,82 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Use Your OBS Scenes as an On-Screen Stream Deck",
+  description: "Turn every OBS scene into an on-screen button in streamerOS — click to cut live, see which scene is on air — a software stream deck with no hardware.",
+  alternates: { canonical: "https://streamerosai.com/docs/stream-deck-for-obs-scenes" },
+  openGraph: { title: "How to Use Your OBS Scenes as an On-Screen Stream Deck", description: "Turn every OBS scene into an on-screen button in streamerOS — click to cut live, see which scene is on air — a software stream deck with no hardware.", url: "https://streamerosai.com/docs/stream-deck-for-obs-scenes" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Use Your OBS Scenes as an On-Screen Stream Deck",
+  "description": "Turn every OBS scene into an on-screen button in streamerOS — click to cut live, see which scene is on air — a software stream deck with no hardware.",
+  "totalTime": "PT2M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Connect OBS",
+      "text": "Turn on the OBS WebSocket server (Tools → WebSocket Server Settings); streamerOS connects on 127.0.0.1:4455."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Open OBS Bridge",
+      "text": "Go to OBS Bridge in the sidebar. The OBS Connection card shows the scene count; the Stream Deck shows one button per scene."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Cut live",
+      "text": "Click a scene button to switch the program feed. The live scene is marked LIVE."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Relabel a button",
+      "text": "Use the pencil on a button to give it a clearer label in streamerOS."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Use your OBS scenes as a stream deck", path: "/docs/stream-deck-for-obs-scenes" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Use Your OBS Scenes as an On-Screen Stream Deck
+
+streamerOS turns your OBS scenes into an **on-screen stream deck**: connect OBS and open **OBS Bridge**, and every scene appears as a button in the **Stream Deck** — click one to cut live, with the live scene marked. The same buttons are on the Dashboard's **OBS Scene Switcher**. No hardware and no OBS plugin are needed.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Connect OBS
+
+Turn on the OBS WebSocket server (Tools → WebSocket Server Settings); streamerOS connects on 127.0.0.1:4455.
+
+### 2. Open OBS Bridge
+
+Go to OBS Bridge in the sidebar. The OBS Connection card shows the scene count; the Stream Deck shows one button per scene.
+
+### 3. Cut live
+
+Click a scene button to switch the program feed. The live scene is marked LIVE.
+
+### 4. Relabel a button
+
+Use the pencil on a button to give it a clearer label in streamerOS.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| Buttons missing | OBS disconnected | Reconnect OBS; the deck refreshes from OBS's scene list |
+| Need physical keys | This deck is on screen | Keep a hardware deck for tactile keys; see the comparison |
+
+## Related
+
+- [Stream deck alternative](/stream-deck-alternative)
+- [OBS Bridge](/features/obs-bridge)

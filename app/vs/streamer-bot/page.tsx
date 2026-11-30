@@ -50,8 +50,13 @@ const ROWS: Row[] = [
   },
   {
     label: 'Platforms it watches',
-    streameros: { verdict: 'yes', note: 'YouTube, Twitch and Kick (read-only)' },
+    streameros: { verdict: 'yes', note: 'YouTube, Twitch and Kick at once, merged into one chat feed (read-only)' },
     streamerbot: { verdict: 'yes', note: 'Twitch, YouTube, Kick and more' },
+  },
+  {
+    label: 'Chat speed and mood combined across platforms',
+    streameros: { verdict: 'yes', note: 'Built in: rules see the whole multistream audience' },
+    streamerbot: { verdict: 'partial', note: 'Possible by building your own actions or C#' },
   },
   {
     label: 'Controls OBS without plugins',

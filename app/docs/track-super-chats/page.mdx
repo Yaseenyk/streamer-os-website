@@ -1,0 +1,82 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Track YouTube Super Chats Live (Totals by Currency)",
+  description: "See every YouTube Super Chat totalled live in streamerOS, per currency or converted to USD, EUR, GBP, JPY or INR — and trigger OBS scenes from a Super Chat.",
+  alternates: { canonical: "https://streamerosai.com/docs/track-super-chats" },
+  openGraph: { title: "How to Track YouTube Super Chats Live (Totals by Currency)", description: "See every YouTube Super Chat totalled live in streamerOS, per currency or converted to USD, EUR, GBP, JPY or INR — and trigger OBS scenes from a Super Chat.", url: "https://streamerosai.com/docs/track-super-chats" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Track YouTube Super Chats Live (Totals by Currency)",
+  "description": "See every YouTube Super Chat totalled live in streamerOS, per currency or converted to USD, EUR, GBP, JPY or INR — and trigger OBS scenes from a Super Chat.",
+  "totalTime": "PT2M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Connect YouTube chat",
+      "text": "Go Live → YouTube → paste your stream link → Open & connect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Watch Stream Revenue",
+      "text": "The Dashboard's Stream Revenue panel counts Super Chats and totals them. Pick a display currency with the INR / USD / EUR / GBP / JPY buttons (converted at approximate rates; the exact per-currency amounts are kept)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "See each Super Chat",
+      "text": "Open the Super tab in Chat Triage to see every Super Chat with its amount, colour-coded by tier."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Optional: react in OBS",
+      "text": "In Auto-Director add a Super Chat ($) trigger with a minimum amount and a Switch OBS Scene or Trigger Audio action."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Track Super Chats live", path: "/docs/track-super-chats" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Track YouTube Super Chats Live (Totals by Currency)
+
+streamerOS totals YouTube **Super Chats live** in the cockpit's **Stream Revenue** panel as soon as YouTube chat is connected. It keeps the exact per-currency amounts and can show an approximate total in **USD, EUR, GBP, JPY or INR**. Super Chats are pinned in Chat Triage's **Super** tab, and an Auto-Hype Director rule with a **Super Chat ($)** trigger can switch your OBS scene when one lands.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Connect YouTube chat
+
+Go Live → YouTube → paste your stream link → Open & connect.
+
+### 2. Watch Stream Revenue
+
+The Dashboard's Stream Revenue panel counts Super Chats and totals them. Pick a display currency with the INR / USD / EUR / GBP / JPY buttons (converted at approximate rates; the exact per-currency amounts are kept).
+
+### 3. See each Super Chat
+
+Open the Super tab in Chat Triage to see every Super Chat with its amount, colour-coded by tier.
+
+### 4. Optional: react in OBS
+
+In Auto-Director add a Super Chat ($) trigger with a minimum amount and a Switch OBS Scene or Trigger Audio action.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| A typed price showed up as revenue | Fixed in v1.0 | Implausible amounts are ignored; update to the latest version |
+| Totals differ from YouTube Studio | Conversion uses approximate rates | Use the per-currency figures for exact amounts |
+
+## Related
+
+- [Connect YouTube chat](/docs/connect-youtube-live-chat)
+- [Live Cockpit](/features/live-cockpit)

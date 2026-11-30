@@ -1,0 +1,92 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to See the Mood of Your Chat Live (Local AI Sentiment)",
+  description: "Turn on live chat sentiment in streamerOS: install Ollama, download a model from the app, and Sentiment Horizon scores Twitch, YouTube and Kick chat on your PC — English and Hinglish.",
+  alternates: { canonical: "https://streamerosai.com/docs/chat-sentiment-setup" },
+  openGraph: { title: "How to See the Mood of Your Chat Live (Local AI Sentiment)", description: "Turn on live chat sentiment in streamerOS: install Ollama, download a model from the app, and Sentiment Horizon scores Twitch, YouTube and Kick chat on your PC — English and Hinglish.", url: "https://streamerosai.com/docs/chat-sentiment-setup" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to See the Mood of Your Chat Live (Local AI Sentiment)",
+  "description": "Turn on live chat sentiment in streamerOS: install Ollama, download a model from the app, and Sentiment Horizon scores Twitch, YouTube and Kick chat on your PC — English and Hinglish.",
+  "totalTime": "PT10M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install Ollama",
+      "text": "Install Ollama for Windows from ollama.com and leave it running. streamerOS talks to it on your PC at 127.0.0.1:11434."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Download a model",
+      "text": "In streamerOS's model settings, download the default model (llama3.2, about 2 GB). Progress is shown in the app — no command line."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect chat",
+      "text": "Go Live → connect YouTube, Twitch and/or Kick."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the dial",
+      "text": "On the Dashboard, Sentiment Horizon shows the score, the label (negative → positive) and when the AI last checked."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Optional: act on it",
+      "text": "Add an Auto-Director rule with a Sentiment Spike trigger."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Set up chat sentiment (local AI)", path: "/docs/chat-sentiment-setup" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to See the Mood of Your Chat Live (Local AI Sentiment)
+
+To see your chat's mood live, connect chat in streamerOS and install **Ollama** (local AI) on your PC. The **Sentiment Horizon** dial then scores the last minute of chat from −1 to +1: a fast on-device scorer keeps it moving and the local model re-checks it, in English, Hinglish and Taglish. Nothing is sent to a cloud service, and an Auto-Hype Director **Sentiment Spike** trigger can switch OBS scenes on it.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Install Ollama
+
+Install Ollama for Windows from ollama.com and leave it running. streamerOS talks to it on your PC at 127.0.0.1:11434.
+
+### 2. Download a model
+
+In streamerOS's model settings, download the default model (llama3.2, about 2 GB). Progress is shown in the app — no command line.
+
+### 3. Connect chat
+
+Go Live → connect YouTube, Twitch and/or Kick.
+
+### 4. Read the dial
+
+On the Dashboard, Sentiment Horizon shows the score, the label (negative → positive) and when the AI last checked.
+
+### 5. Optional: act on it
+
+Add an Auto-Director rule with a Sentiment Spike trigger.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| "AI busy" or offline notice | Ollama is loading the model or not running | Start Ollama; the dial holds its last reading meanwhile |
+| No GPU | The model is slower on CPU | It still works; an RTX 3060-class GPU is recommended |
+
+## Related
+
+- [Chat sentiment](/chat-sentiment)
+- [Best chat sentiment tools](/blog/best-chat-sentiment-tools-for-streamers)

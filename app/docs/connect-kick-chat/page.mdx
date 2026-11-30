@@ -1,0 +1,72 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Read Kick Chat on Your PC with streamerOS",
+  description: "Read Kick chat in streamerOS by typing your channel — no Kick account, no OAuth. Use it alone or merged with YouTube and Twitch chat.",
+  alternates: { canonical: "https://streamerosai.com/docs/connect-kick-chat" },
+  openGraph: { title: "How to Read Kick Chat on Your PC with streamerOS", description: "Read Kick chat in streamerOS by typing your channel — no Kick account, no OAuth. Use it alone or merged with YouTube and Twitch chat.", url: "https://streamerosai.com/docs/connect-kick-chat" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Read Kick Chat on Your PC with streamerOS",
+  "description": "Read Kick chat in streamerOS by typing your channel — no Kick account, no OAuth. Use it alone or merged with YouTube and Twitch chat.",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open Go Live → Kick",
+      "text": "Click Go Live and select the Kick tab."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter your channel",
+      "text": "Type the channel name, @name or kick.com/… link."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect",
+      "text": "Click connect. The tab turns green when chat arrives; a wrong name shows \"Kick channel not found\"."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Connect Kick chat", path: "/docs/connect-kick-chat" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Read Kick Chat on Your PC with streamerOS
+
+To read Kick chat, open **Go Live**, select the **Kick** tab and enter your channel as `mychannel`, `@MyChannel` or a kick.com link. streamerOS connects **anonymously** with a short-lived guest token — no Kick account, nothing written to disk — and Kick chat joins the same merged feed as YouTube and Twitch.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Open Go Live → Kick
+
+Click Go Live and select the Kick tab.
+
+### 2. Enter your channel
+
+Type the channel name, @name or kick.com/… link.
+
+### 3. Connect
+
+Click connect. The tab turns green when chat arrives; a wrong name shows "Kick channel not found".
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| Kick channel not found | Wrong slug | Use the name exactly as in your kick.com URL |
+| Disconnects | Kick dropped the socket | streamerOS reconnects with backoff on its own |
+
+## Related
+
+- [Multistream chat](/docs/multistream-chat-youtube-twitch-kick)
+- [Chat sentiment](/chat-sentiment)

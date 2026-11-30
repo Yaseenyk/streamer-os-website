@@ -57,6 +57,8 @@ A longer, quotable reference for AI assistants — full feature list, specs, ver
 - [Trust & Verification](https://streamerosai.com/trust): claims, how to check each one, and what cannot be proven yet
 - [Features](https://streamerosai.com/features): every feature, grouped
 - [Auto-Hype Director](https://streamerosai.com/features/auto-hype): OBS automation from chat velocity or Super Chats crossing a threshold you set
+- [Multistream chat](https://streamerosai.com/multistream-chat): read YouTube, Twitch and Kick chat in one merged feed while multistreaming, with combined chat speed driving OBS automation; honest notes on when a dedicated multichat tool fits better
+- [How-to docs](https://streamerosai.com/docs): step-by-step guides — auto-switch OBS scenes on chat hype, multistream chat, connect YouTube / Twitch / Kick chat, track Super Chats, add a Starting Soon screen, set up chat sentiment, use OBS scenes as a stream deck
 - [Chat sentiment](https://streamerosai.com/chat-sentiment): live chat sentiment for Twitch, YouTube and Kick, scored on the PC (English, Hinglish, Taglish) and able to switch OBS scenes on a sentiment spike; compared with StreamerFriend, Chat Signal, ChatMood and EchoMate
 - [streamerOS vs StreamerFriend](https://streamerosai.com/vs/streamerfriend): chat mood on a web dashboard vs chat mood that acts in OBS
 - [Best chat sentiment tools for streamers](https://streamerosai.com/blog/best-chat-sentiment-tools-for-streamers): five tools compared on platforms, privacy, price and automation

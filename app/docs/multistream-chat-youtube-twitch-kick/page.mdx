@@ -1,0 +1,104 @@
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export const metadata = {
+  title: "How to Read YouTube, Twitch and Kick Chat in One Window",
+  description: "Multistreaming? Connect YouTube, Twitch and Kick chat at the same time in streamerOS and read them in one merged feed with platform icons and filters — on your own PC, no account.",
+  alternates: { canonical: "https://streamerosai.com/docs/multistream-chat-youtube-twitch-kick" },
+  openGraph: { title: "How to Read YouTube, Twitch and Kick Chat in One Window", description: "Multistreaming? Connect YouTube, Twitch and Kick chat at the same time in streamerOS and read them in one merged feed with platform icons and filters — on your own PC, no account.", url: "https://streamerosai.com/docs/multistream-chat-youtube-twitch-kick" },
+};
+
+export const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Read YouTube, Twitch and Kick Chat in One Window",
+  "description": "Multistreaming? Connect YouTube, Twitch and Kick chat at the same time in streamerOS and read them in one merged feed with platform icons and filters — on your own PC, no account.",
+  "totalTime": "PT5M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open Go Live",
+      "text": "Click Go Live. The panel has three tabs — YouTube, Twitch, Kick — each with a status dot (green = connected, amber = connecting)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect YouTube",
+      "text": "On the YouTube tab, paste your stream link and click Open & connect. streamerOS reads the live chat in the background; no Google account or API key is needed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect Twitch",
+      "text": "Switch to the Twitch tab — YouTube stays connected — type your channel name and connect. The connection is anonymous and read-only."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Connect Kick",
+      "text": "Switch to the Kick tab, type your channel name, @name or kick.com link, and connect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Read the merged feed",
+      "text": "On the Dashboard, Chat Triage shows every platform in one list with a platform icon per line. Use the platform chips to see one platform, and the All / Viewers / Members / Super tabs as usual."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Disconnect one platform",
+      "text": "Open Go Live, pick that platform's tab and click Disconnect. The other platforms keep flowing."
+    }
+  ]
+};
+
+<JsonLd data={breadcrumbJsonLd([{ name: "Docs", path: "/docs" }, { name: "Multistream chat (YouTube + Twitch + Kick)", path: "/docs/multistream-chat-youtube-twitch-kick" }])} />
+<JsonLd data={howToJsonLd} />
+
+# How to Read YouTube, Twitch and Kick Chat in One Window
+
+To read YouTube, Twitch and Kick chat in one window while multistreaming, open **Go Live** in streamerOS and connect each platform from its tab — the others keep running when you switch tabs. Chat Triage then shows **one merged feed** with a YouTube, Twitch or Kick icon on every line and filter chips (All platforms · YouTube · Twitch · Kick). Chat is read on your PC with no account or login, and you can disconnect one platform without touching the others. Added in v1.0.1.
+
+> Works in streamerOS v1.0.1 for Windows 10 and 11. [Download the free trial](/download) — 7 days with every feature, no card, no account.
+
+## Steps
+
+### 1. Open Go Live
+
+Click Go Live. The panel has three tabs — YouTube, Twitch, Kick — each with a status dot (green = connected, amber = connecting).
+
+### 2. Connect YouTube
+
+On the YouTube tab, paste your stream link and click Open & connect. streamerOS reads the live chat in the background; no Google account or API key is needed.
+
+### 3. Connect Twitch
+
+Switch to the Twitch tab — YouTube stays connected — type your channel name and connect. The connection is anonymous and read-only.
+
+### 4. Connect Kick
+
+Switch to the Kick tab, type your channel name, @name or kick.com link, and connect.
+
+### 5. Read the merged feed
+
+On the Dashboard, Chat Triage shows every platform in one list with a platform icon per line. Use the platform chips to see one platform, and the All / Viewers / Members / Super tabs as usual.
+
+### 6. Disconnect one platform
+
+Open Go Live, pick that platform's tab and click Disconnect. The other platforms keep flowing.
+
+## If it does not work
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| A tab stays amber | The channel is offline or the name is wrong | Check the channel is live; Kick shows "channel not found" for a wrong name |
+| YouTube chat pauses | The legacy Chrome window is minimised | Restore it or move it to a second screen; the in-app reader avoids this |
+| Same messages twice | One platform connected twice (e.g. a second app reading it) | Connect each platform once in Go Live |
+
+## Related
+
+- [Connect YouTube chat](/docs/connect-youtube-live-chat)
+- [Connect Twitch chat](/docs/connect-twitch-chat)
+- [Connect Kick chat](/docs/connect-kick-chat)
