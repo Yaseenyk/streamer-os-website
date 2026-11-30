@@ -13,13 +13,10 @@ name: AI Blogger
 # published) when a post breaks its checks. Read new posts after they go live
 # and fix or remove any that are wrong.
 on:
-  # Paused 19 Nov 2026 for the AdSense review; owner re-enables.
-  # Nothing publishes on a schedule while this is commented out. A manual run
-  # (workflow_dispatch) still works, so a reviewed post can be pushed by hand.
-  # To re-enable, uncomment the two schedule lines below (Thursdays only), or use
-  # "0 9 * * 1,4" for Mondays and Thursdays.
-  # schedule:
-  #   - cron: "0 9 * * 4" # Thursdays, 09:00 UTC
+  # Paused 19 Nov 2026 for the AdSense review; re-enabled by the owner on 1 Dec 2026 (weekly, Thursdays).
+  # To pause again, comment out the two schedule lines. A manual run (workflow_dispatch) always works.
+  schedule:
+    - cron: "0 9 * * 4" # Thursdays, 09:00 UTC
   workflow_dispatch: {}
 
 # Needed so the workflow can push the generated post back to the repo.
