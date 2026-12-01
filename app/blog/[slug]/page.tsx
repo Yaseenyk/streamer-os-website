@@ -9,6 +9,7 @@ import LocalVsCloudDiagram from '@/components/LocalVsCloudDiagram';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import InlineSignup from '@/components/InlineSignup';
+import CodeBlock from '@/components/CodeBlock';
 import { getAllPostMeta, getPostBySlug, getPostSlugs } from '@/lib/posts';
 import { getBlogCta, getRelatedPosts } from '@/lib/blog-cta';
 import { SITE_URL, siteConfig } from '@/config/site';
@@ -122,11 +123,7 @@ const markdownComponents: Components = {
   td: ({ children }) => (
     <td className="border-b border-white/5 px-4 py-2.5 align-top text-slate-300">{children}</td>
   ),
-  pre: ({ children }) => (
-    <pre className="mt-6 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/60 p-4 font-mono text-xs leading-relaxed text-slate-300">
-      {children}
-    </pre>
-  ),
+  pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
   code: ({ className, children }) => {
     const text = Array.isArray(children) ? children.join('') : String(children ?? '');
     const isBlock = text.includes('\n') || (typeof className === 'string' && className.startsWith('language-'));
