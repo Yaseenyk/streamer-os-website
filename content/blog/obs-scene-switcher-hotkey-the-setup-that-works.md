@@ -1,9 +1,9 @@
 ---
-title: 'How to Set an OBS Scene Switcher Hotkey'
-description: In OBS, assign a scene switcher hotkey in Settings > Hotkeys by setting
-  “Switch to Scene” for each scene, then enable global hotkeys so it works in-game.
+title: 'How to Switch Scenes in OBS With Hotkeys (Step by Step)'
+description: Switch scenes in OBS with a hotkey. Open Settings > Hotkeys, set “Switch
+  to Scene” for each scene, then check it works while your game is in focus.
 date: '2026-11-16'
-updated: '2026-11-30'
+updated: '2026-12-23'
 author: Yaseen Khatib
 tags:
 - Guides

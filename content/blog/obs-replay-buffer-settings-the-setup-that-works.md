@@ -1,7 +1,8 @@
 ---
-title: 'OBS Replay Buffer Settings, Hotkeys and Fixes'
-description: "OBS Replay Buffer settings: starting length, encoder and format, hotkeys, safety checks, and fixes for silent replays or a greyed-out Save button."
+title: 'Best OBS Replay Buffer Settings (Length, Hotkey, Fixes)'
+description: "The best OBS Replay Buffer settings: a 30 to 90 second buffer, your recording encoder, MKV and a Save Replay hotkey. How to enable it, change the time, and fix silent replays or a greyed-out Save button."
 date: '2026-10-23'
+updated: '2026-12-23'
 author: Yaseen Khatib
 tags:
 - OBS Studio

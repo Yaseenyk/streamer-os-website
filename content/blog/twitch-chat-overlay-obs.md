@@ -1,19 +1,20 @@
 ---
-title: "Twitch Chat Overlay in OBS: Transparent Chat Without a Plugin"
-description: "Add a Twitch chat overlay to OBS with a Browser Source: the popout URL for a quick one, a chat widget for a transparent one, and fixes for a black box."
+title: "Transparent Twitch Chat Overlay for OBS (Free, No Plugin)"
+description: "Get a transparent Twitch chat overlay in OBS: add a Browser Source with a chat widget URL, which draws no background. Or use the popout URL for a quick dark one. Plus fixes for a black box."
 date: "2026-10-30"
-updated: "2026-11-30"
+updated: "2026-12-23"
 author: "Yaseen Khatib"
 tags: ["Guides", "OBS Studio", "Twitch"]
 ---
 
-**To put a Twitch chat overlay in OBS, add a Browser Source and give it either
-your channel's popout chat URL or a chat widget URL from an overlay service.**
-The popout URL takes thirty seconds and shows chat exactly as Twitch draws it,
-dark background included. A chat widget is the route to a transparent chat
-overlay with your own fonts and colours, because it is built to be composited
-over video. No OBS plugin is needed for either. The same Browser Source steps
-work for a YouTube or Kick chat overlay with that platform's chat URL.
+**For a transparent Twitch chat overlay in OBS, add a Browser Source and paste a
+chat widget URL from an overlay service such as StreamElements, Streamlabs or
+KapChat.** A widget draws nothing behind the messages, so chat sits over your
+video with your own fonts and colours, with no CSS and no OBS plugin. If you only
+need chat on screen fast, use your channel's popout chat URL instead: it takes
+thirty seconds and shows chat exactly as Twitch draws it, dark background
+included. The same Browser Source steps work for a YouTube or Kick chat overlay
+with that platform's chat URL.
 
 ## What an OBS chat overlay is, and what it is not
 
