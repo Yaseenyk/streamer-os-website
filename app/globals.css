@@ -126,3 +126,6 @@
   }
   .sos-progress { display: none; }
 }
+
+/* Docs: a heading that carries its own anchor link must not look like a link (cyan and underlined headings drew dead taps, Dec 2026). */
+.prose :is(h1, h2, h3, h4) a { color: inherit; text-decoration: none; }

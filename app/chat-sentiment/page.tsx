@@ -205,7 +205,9 @@ export default function ChatSentimentPage() {
             </p>
           </Reveal>
           <Reveal>
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-white/10">
+            {/* phones: the table is wider than the screen; visitors tapped it trying to see the other columns (Pulse, Dec 2026) */}
+            <p className="mt-8 text-center text-sm text-zinc-400 md:hidden">Swipe the table sideways to see the other tools →</p>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-white/10 md:mt-10">
               <table className="w-full min-w-[880px] border-collapse text-sm">
                 <thead>
                   <tr className="bg-white/[0.02]">
