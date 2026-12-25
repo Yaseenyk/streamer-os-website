@@ -1,7 +1,6 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { createOpenAI } from '@ai-sdk/openai';
 import { embed, embedMany, streamText, convertToModelMessages, type UIMessage } from 'ai';
 import { Index } from '@upstash/vector';
 import { ChatGuard, type GuardLimits } from './guard';
@@ -11,10 +10,11 @@ export { ChatGuard };
 // Secrets/bindings are injected by Wrangler at runtime (set via `wrangler secret`
 // in production, or a local `.dev.vars` file for `wrangler dev`).
 export interface Env {
-  // Answers the question. Set with `wrangler secret put OPENAI_API_KEY`.
-  OPENAI_API_KEY: string;
-  // Still required: the retrieval half runs on Gemini — see the embed call.
+  // One Google key does both halves: it answers the question (Gemini, since 25 Dec 2026 when the OpenAI key stopped working) and
+  // embeds the query for retrieval. Set with `wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY`.
   GOOGLE_GENERATIVE_AI_API_KEY: string;
+  /** Optional: the Gemini model that answers. Default gemini-2.5-flash. */
+  CHAT_MODEL?: string;
   UPSTASH_VECTOR_REST_URL: string;
   UPSTASH_VECTOR_REST_TOKEN: string;
   /** Secret key for hashing visitor IPs (HMAC-SHA256). Raw IPs are never stored. */
@@ -280,7 +280,6 @@ app.post('/chat', async (c) => {
   // On Workers, secrets live on c.env (process.env is not populated), so the
   // providers must be constructed with the key explicitly.
   const google = createGoogleGenerativeAI({ apiKey: env.GOOGLE_GENERATIVE_AI_API_KEY });
-  const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
   const index = new Index({ url: env.UPSTASH_VECTOR_REST_URL, token: env.UPSTASH_VECTOR_REST_TOKEN });
 
   // Embedding stays on Gemini and must: the Upstash index was built with
@@ -336,7 +335,7 @@ ${context}${retrievalNote}`;
 
   const started = Date.now();
   const result = streamText({
-    model: openai('gpt-5.5'),
+    model: google(env.CHAT_MODEL || 'gemini-2.5-flash'),
     system,
     messages: await convertToModelMessages(messages),
     maxOutputTokens: num(env.MAX_OUTPUT_TOKENS, 600),

@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-06-08"
 compatibility_flags = ["nodejs_compat"]
 
-# Plain settings (not secrets). Secrets — OPENAI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY,
+# Plain settings (not secrets). Secrets — GOOGLE_GENERATIVE_AI_API_KEY (answers and retrieval; OPENAI_API_KEY is no longer used),
 # UPSTASH_VECTOR_REST_URL/TOKEN, IP_HASH_SECRET, ADMIN_TOKEN — are set with
 # `npx wrangler secret put <NAME>`.
 [vars]

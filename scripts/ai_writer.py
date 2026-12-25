@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Autonomous AI blog writer for the streamerOS marketing site.
 
-Reads the top search query from ``topics.txt``, asks OpenAI to write the most
+Reads the top search query from ``topics.txt``, asks Gemini (or OpenAI) to write the most
 useful answer to it (rules in ``build_prompt``, facts only from
 ``docs/knowledge-base.md``), checks the output, then writes it to
 ``content/blog/<slug>.md`` with the frontmatter the Next.js site's
@@ -9,7 +9,8 @@ useful answer to it (rules in ``build_prompt``, facts only from
 ``topics.txt``.
 
 Env:
-  OPENAI_API_KEY     (required)  OpenAI API key.
+  GEMINI_API_KEY     (preferred) Google Gemini key; used when set (GEMINI_MODEL, default gemini-3-flash-preview).
+  OPENAI_API_KEY     (fallback)  OpenAI API key, used only when GEMINI_API_KEY is empty.
   OPENAI_MODEL       (optional)  Defaults to ``gpt-5``.
   OPENAI_MAX_TOKENS  (optional)  Output token cap. Defaults to 16384.
 """
@@ -23,8 +24,10 @@ import pathlib
 import re
 import sys
 
+import urllib.error
+import urllib.request
+
 import yaml
-from openai import OpenAI
 
 SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
 ROOT = SCRIPTS_DIR.parent
@@ -222,12 +225,103 @@ def as_list(value) -> list[str]:
     return []
 
 
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/models"
+# Measured 25 Dec 2026 on the free tier: gemini-3-flash-preview writes the 900-1,400 words the prompt asks for (1,036 on a test), gemini-2.5-flash
+# stays at 540-770 even after a retry. Preview models get retired, so a "not found" falls back to gemini-2.5-flash (the length gate then decides).
+GEMINI_DEFAULT_MODEL = "gemini-3-flash-preview"
+GEMINI_FALLBACK_MODEL = "gemini-2.5-flash"
+MIN_WORDS = 800  # the prompt asks for 900-1,400; below this the post is too thin to publish
+
+
+def _gemini_generate(topic: str, api_key: str, extra: str = "") -> dict:
+    """Write the post with Gemini's REST API (no SDK) and return the parsed JSON object."""
+    import time
+
+    model_name = os.environ.get("GEMINI_MODEL", GEMINI_DEFAULT_MODEL).strip()
+    max_tokens = int(os.environ.get("GEMINI_MAX_TOKENS", os.environ.get("OPENAI_MAX_TOKENS", "16384")))
+    # Gemini's response schema has no additionalProperties.
+    schema = {k: v for k, v in POST_SCHEMA.items() if k != "additionalProperties"}
+    body = {
+        "systemInstruction": {
+            "parts": [{"text": "Write in normal, correctly capitalised English. Follow every instruction in the user's message exactly."}]
+        },
+        "contents": [{"parts": [{"text": build_prompt(topic) + extra}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": schema,
+            "maxOutputTokens": max_tokens,
+            "thinkingConfig": {"thinkingBudget": 2048},
+        },
+    }
+    data = None
+    last = ""
+    for attempt in range(4):
+        req = urllib.request.Request(
+            f"{GEMINI_API}/{model_name}:generateContent",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            text = exc.read().decode("utf-8", "replace")[:300]
+            last = f"HTTP {exc.code}: {text}"
+            if exc.code == 404 and model_name != GEMINI_FALLBACK_MODEL:
+                print(f"{model_name} not found; using {GEMINI_FALLBACK_MODEL}.")
+                model_name = GEMINI_FALLBACK_MODEL
+                continue
+            if exc.code in (429, 500, 502, 503, 504) and "limit: 0" not in text:
+                time.sleep(5 * (attempt + 1))
+                continue
+            sys.exit(f"ERROR: Gemini request failed: {last}")
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last = str(exc)
+            time.sleep(5 * (attempt + 1))
+    if data is None:
+        sys.exit(f"ERROR: Gemini kept failing: {last}")
+
+    cand = (data.get("candidates") or [{}])[0]
+    if cand.get("finishReason") == "MAX_TOKENS":
+        sys.exit("ERROR: response truncated — raise GEMINI_MAX_TOKENS.")
+    parts = (cand.get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+    if not text:
+        sys.exit(f"ERROR: Gemini returned an empty response (finishReason: {cand.get('finishReason')}).")
+    try:
+        # strict=False: Gemini may put raw line breaks inside JSON strings
+        return json.loads(text, strict=False)
+    except json.JSONDecodeError as exc:
+        sys.exit(f"ERROR: could not parse structured output: {exc}")
+
+
 def generate(topic: str) -> dict:
     # .strip() guards against a trailing newline/space in the key (a common
     # paste artifact in CI secrets) that makes httpx reject the auth header.
+    gemini_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if gemini_key:
+        # The prompt asks for 900-1,400 words and Gemini often delivers less, with nothing else checking it. Ask again once, with the count.
+        data = _gemini_generate(topic, gemini_key)
+        words = len(str(data.get("body_markdown") or "").split())
+        if words < MIN_WORDS:
+            print(f"Draft is {words} words (minimum {MIN_WORDS}); asking for a longer one.")
+            data = _gemini_generate(
+                topic,
+                gemini_key,
+                f"\n\nIMPORTANT: a previous draft was only {words} words. The article body must be 1,000 to 1,300 words: "
+                "add concrete steps, settings to check and what each one changes. Do not pad with filler.",
+            )
+            words = len(str(data.get("body_markdown") or "").split())
+            if words < MIN_WORDS:
+                sys.exit(f"ERROR: article is {words} words (minimum {MIN_WORDS}); not publishing.")
+        return data
+
     api_key = (os.environ.get("OPENAI_API_KEY") or "").strip()
     if not api_key:
-        sys.exit("ERROR: OPENAI_API_KEY is not set.")
+        sys.exit("ERROR: neither GEMINI_API_KEY nor OPENAI_API_KEY is set.")
+    from openai import OpenAI  # only needed on the OpenAI path
+
     model_name = os.environ.get("OPENAI_MODEL", "gpt-5").strip()
     max_tokens = int(os.environ.get("OPENAI_MAX_TOKENS", "16384"))
 
