@@ -115,3 +115,7 @@ Largely yes for scenes: OBS's built-in switcher and the free Advanced Scene Swit
 
 **How do I know automation is working, not just running?**
 Compare your tally before and after. If you still alt-tab as often, it is not doing its job. Also watch your VOD for any misfires you did not notice live.
+
+
+## How to troubleshoot automation setup
+When your rules fail live, do not panic and disable everything. First, check your resource usage to ensure your hardware is not dropping frames due to conflicting background processes. Second, verify that your hotkeys and triggers match your current scene names exactly, as a single renamed source will break an entire workflow. Always keep a manual fallback ready so you can instantly override any misbehaving rule while live.
